@@ -26,3 +26,4 @@ Resources:
 
 Merci à Lucca pour l'accueil !
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/46f08de4-a69e-4248-8cef-af63763febc8" />
