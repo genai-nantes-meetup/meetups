@@ -1,0 +1,558 @@
+/* ════════════════════════════════════════════════════════════════
+   RIKIKI · thème « thug-riso » (talk « Le port impossible », 12/2026)
+   DA du trailer THUG2 de Louis (bible-details.md §2 à §5) :
+   deux encres, noir #231F20 et orange #EE7000, sur papier #F3F1EC ;
+   rouge #DA4729 réservé au signal (tampons, WARNING).
+   Titres : Antonio 700 (pochoir condensé, +0,05 cap d'approche).
+   Texte et données : Archivo (wdth 82, wght 850 pour les accroches).
+   Polices OFL embarquées dans ./fonts. Aucun asset du jeu.
+   Noms sémantiques identiques à rikiki.css : seules les valeurs changent.
+   La grammaire (bandes, tampons, carte WARNING…) est dans thug-riso-deck.css.
+   ════════════════════════════════════════════════════════════════ */
+
+@font-face { font-family: 'Antonio'; src: url('./fonts/Antonio.ttf') format('truetype'); font-weight: 100 700; font-display: block; }
+@font-face { font-family: 'Archivo'; src: url('./fonts/Archivo.ttf') format('truetype'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+
+:root {
+  /* ─────────────────────────────────────────────────────────────
+     LAYER 1 · PALETTE (private, theme-internal)
+     ───────────────────────────────────────────────────────────── */
+  --rik-palette-paper-0:   #fbfaf7;
+  --rik-palette-paper-50:  #f3f1ec;
+  --rik-palette-paper-100: #e9e5dc;
+  --rik-palette-paper-200: #d6d0c4;
+
+  --rik-palette-ink-500:   #6e6866;
+  --rik-palette-ink-700:   #3d3839;
+  --rik-palette-ink-900:   #231f20;
+
+  --rik-palette-night-900: #231f20;
+  --rik-palette-night-800: #2b2627;
+  --rik-palette-night-700: #342e2f;
+  --rik-palette-night-600: #3d3738;
+  --rik-palette-night-500: #474041;
+  --rik-palette-night-400: #524a4b;
+  --rik-palette-night-100: #f3f1ec;
+
+  --rik-palette-mango-700: #a34d00;
+  --rik-palette-mango-500: #ee7000;
+  /* The -100 step is the status FILL, and a fill has to be seen: measured
+     against the page it must clear a CIE76 delta E of 10, which lands every
+     hue at an alpha of 0.18. Enforced by scripts/theme-contrast.test.mjs. */
+  --rik-palette-mango-200: rgba(238, 112, 0, 0.50);
+  --rik-palette-mango-100: rgba(238, 112, 0, 0.18);
+  --rik-palette-mango-50:  rgba(238, 112, 0, 0.06);
+
+  /* Rikiki status tints · saturated, presence. bg alpha 0.18, border 0.70 */
+  --rik-palette-ember-500: #da4729;
+  --rik-palette-ember-200: rgba(218, 71, 41, 0.70);
+  --rik-palette-ember-100: rgba(218, 71, 41, 0.18);
+
+  --rik-palette-helico-500: #231f20;
+  --rik-palette-helico-200: rgba(35, 31, 32, 0.70);
+  --rik-palette-helico-100: rgba(35, 31, 32, 0.18);
+
+  --rik-palette-warm-500:  #ee7000;
+  --rik-palette-warm-200:  rgba(238, 112, 0, 0.65);
+  --rik-palette-warm-100:  rgba(238, 112, 0, 0.18);
+
+  --rik-palette-orchid-500: #a34d00;
+  --rik-palette-lime-500:   #f4b871;
+  --rik-palette-canary-500: #ee7000;
+
+  /* ─────────────────────────────────────────────────────────────
+     LAYER 2 · SEMANTIC (consumer-facing, BEM)
+     ───────────────────────────────────────────────────────────── */
+
+  /* Surfaces */
+  --rik-surface-page:                 var(--rik-palette-paper-50);
+  --rik-surface-raised:               var(--rik-palette-paper-100);
+  --rik-surface-raised--strong:       var(--rik-palette-paper-0);
+  --rik-surface-sunken:               var(--rik-palette-paper-100);
+  --rik-surface-tint:                 rgba(35, 31, 32, 0.04);
+  --rik-surface-tint--strong:         rgba(35, 31, 32, 0.07);
+  --rik-surface-inverse:              var(--rik-palette-night-900);
+  --rik-surface-inverse--soft:        var(--rik-palette-night-800);
+  --rik-surface-inverse--soft-2:      var(--rik-palette-night-700);
+  --rik-surface-inverse--soft-3:      var(--rik-palette-night-600);
+  --rik-surface-inverse--soft-4:      var(--rik-palette-night-500);
+  --rik-surface-inverse--soft-5:      var(--rik-palette-night-400);
+  --rik-surface-inverse__overlay:     rgba(243, 241, 236, 0.05);
+
+  /* Text */
+  --rik-text-default:                 var(--rik-palette-ink-900);
+  --rik-text-default--muted:          var(--rik-palette-ink-700);
+  /* Text-grade · ink-500 measured 4.30:1 on the page, under AA body text.
+     Measured, not eyeballed · scripts/theme-contrast.test.mjs re-checks it. */
+  --rik-text-default--faint:          #75706c;
+  --rik-text-inverse:                 var(--rik-palette-night-100);
+  --rik-text-inverse--muted:          rgba(243, 241, 236, 0.72);
+  --rik-text-inverse--faint:          rgba(243, 241, 236, 0.55);
+  --rik-text-inverse--ghost:          rgba(243, 241, 236, 0.32);
+
+  /* Borders */
+  --rik-border-default:               var(--rik-palette-paper-200);
+  --rik-border-default--subtle:       rgba(35, 31, 32, 0.06);
+  --rik-border-inverse:               rgba(243, 241, 236, 0.12);
+
+  /* Accent (brand) */
+  --rik-accent:                       var(--rik-palette-mango-500);
+  --rik-accent--soft:                 var(--rik-palette-mango-100);
+  --rik-accent--faint:                var(--rik-palette-mango-50);
+  --rik-accent--strong:               var(--rik-palette-mango-700);
+  /* Dark on accent · paper-0 on mango-500 measured 2.98:1. ink-900 gives 5.09. */
+  --rik-accent__on:                   var(--rik-palette-ink-900);
+
+  /* Status · success */
+  --rik-status-success:               var(--rik-palette-helico-500);
+  --rik-status-success__bg:           var(--rik-palette-helico-100);
+  --rik-status-success__border:       var(--rik-palette-helico-200);
+
+  /* Status · danger */
+  --rik-status-danger:                var(--rik-palette-ember-500);
+  --rik-status-danger__bg:            var(--rik-palette-ember-100);
+  --rik-status-danger__border:        var(--rik-palette-ember-200);
+
+  /* Status · warn (uses the warm tone, distinct from accent) */
+  --rik-status-warn:                  var(--rik-palette-warm-500);
+  --rik-status-warn__bg:              var(--rik-palette-warm-100);
+  --rik-status-warn__border:          var(--rik-palette-warm-200);
+
+  /* Status · info (low-emphasis accent variant) */
+  --rik-status-info:                  var(--rik-palette-mango-500);
+  --rik-status-info__text:            var(--rik-palette-mango-700);
+  --rik-status-info__bg:              var(--rik-palette-mango-100);
+  --rik-status-info__bg--mid:         rgba(238, 112, 0, 0.12);
+  --rik-status-info__bg--strong:      rgba(238, 112, 0, 0.20);
+  --rik-status-info__border:          var(--rik-palette-mango-200);
+
+  /* Interactive */
+  --rik-interactive-bg:               transparent;
+  --rik-interactive-bg--hover:        rgba(35, 31, 32, 0.04);
+  --rik-interactive-bg--active:       rgba(35, 31, 32, 0.07);
+  --rik-interactive-bg--selected:     var(--rik-accent--soft);
+  --rik-interactive-fg:               var(--rik-accent);
+  --rik-interactive-fg--hover:        var(--rik-accent--strong);
+
+  /* Focus ring */
+  --rik-focus-ring:                   var(--rik-accent);
+  --rik-focus-ring--width:            2px;
+  --rik-focus-ring--offset:           2px;
+
+  /* Link · mango-500 on paper is 2.81:1 (fails WCAG AA for body text).
+     Default link uses mango-700 (≥4.5:1); hover bumps to the brighter
+     accent for visual feedback. */
+  --rik-link:                         var(--rik-accent--strong);
+  --rik-link--hover:                  var(--rik-accent);
+  --rik-link--visited:                var(--rik-palette-orchid-500);
+
+  /* Selection */
+  --rik-selection__bg:                var(--rik-accent);
+  --rik-selection__text:              var(--rik-palette-paper-0);
+
+  /* Decorative palette (when a slide explicitly needs a hue) */
+  --rik-decor-orchid:                 var(--rik-palette-orchid-500);
+  --rik-decor-lime:                   var(--rik-palette-lime-500);
+  --rik-decor-canary:                 var(--rik-palette-canary-500);
+
+  /* Default vertical distribution of a slide body · a per-slide `spread`
+     attribute overrides it. Density is usually a per-slide judgement, which is
+     why this is a theme default and not a deck-level attribute. */
+
+  /* Text-grade tone companions · the plain tones are surface/decoration colors
+     and several of them sit under WCAG AA on the page. Anything that renders
+     TEXT in a tone (deck-punch, deck-stat) must route here instead.
+     Measured, not eyeballed · src/shared/contrast.test.ts fails if a value
+     drifts under the large-text threshold. */
+  --rik-status-success__text:       #231f20;
+  --rik-status-warn__text:          var(--rik-palette-warm-500);
+  --rik-status-danger__text:        var(--rik-palette-ember-500);
+  --rik-accent__text:               #a34d00;
+  --rik-decor-orchid__text:         var(--rik-palette-orchid-500);
+  --rik-decor-lime__text:           #a34d00;
+  --rik-decor-canary__text:         #a34d00;
+
+  /* Elevation */
+  --rik-elevation-1:                  none;
+  --rik-elevation-2:                  none;
+  --rik-elevation-3:                  14px 14px 0 rgba(35, 31, 32, 0.9);
+
+  /* Motion */
+  --rik-motion-fast:                  120ms;
+  --rik-motion-base:                  200ms;
+  --rik-motion-slow:                  400ms;
+  --rik-motion__ease-out:             cubic-bezier(0.16, 1, 0.3, 1);
+  --rik-motion__ease-in-out:          cubic-bezier(0.65, 0, 0.35, 1);
+  --rik-motion__ease-spring:          cubic-bezier(0.16, 1, 0.3, 1); /* jamais de rebond élastique */
+
+  /* Z-index scale */
+  --rik-z-base:                       0;
+  --rik-z-sticky:                     200;
+  --rik-z-overlay:                    300;
+  --rik-z-modal:                      400;
+  --rik-z-toast:                      500;
+  --rik-z-tooltip:                    600;
+
+  /* Typography · families */
+  --rik-font-sans:                    'Archivo', 'Arial Narrow', sans-serif;
+  --rik-font-display:                 'Antonio', 'Archivo', 'Arial Narrow', sans-serif;
+  --rik-font-mono:                    'Archivo', ui-monospace, monospace;
+
+  /* Typography · body scale · modular ratio 1.25 (major third) from 1rem.
+     html root-size is constant (`canvas-h × 0.0235` ≈ 25px); the deck-root
+     transform scales the whole canvas to fit, so rems never touch the viewport.
+     New `--rik-text-*` aliases follow a documented t-shirt scale; the
+     historical `--rik-font-size-*` names map to the same values for back-compat. */
+  --rik-text-2xs:                     0.64rem;     /* 1 / 1.25^2 */
+  --rik-text-xs:                      0.8rem;      /* 1 / 1.25 */
+  --rik-text-sm:                      1rem;
+  --rik-text-base:                    1.25rem;     /* 1.25 */
+  --rik-text-md:                      1.563rem;    /* 1.25^2 */
+  --rik-text-lg:                      1.953rem;    /* 1.25^3 */
+  --rik-text-xl:                      2.441rem;    /* 1.25^4 */
+  --rik-text-2xl:                     3.052rem;    /* 1.25^5 */
+  --rik-text-3xl:                     3.815rem;    /* 1.25^6 */
+  --rik-text-4xl:                     4.768rem;    /* 1.25^7 */
+
+  /* Semantic sizes · the roles, mapped onto the raw scale above.
+     The step between a statement and the reading size is the one axis ADR-002
+     leaves free, and it used to be spent on nothing: a slide title was 1.56x
+     the body, which is not two sizes but one size in two weights, and it is
+     why the decks read flat from the back of a room. The title is 2.44x now
+     and a chapter title 3.05x, both held under the clipping budget that
+     e2e/slide-budget.spec.ts measures.
+
+     Legacy names · kept aligned to the new scale.
+     Fixed in 2026-05-20: --rik-font-size-mega was smaller than -big · the
+     order is now monotonic (strong < big < mega < hook < stat). */
+  /* Both of these used to sit under the legibility floor · the 8H rule puts
+     the smallest readable text at 1/50 of the screen height, which is 21.6px
+     on the 1080 canvas, and they resolved to 16.2px (1/66) and 20.3px (1/53).
+     A size nobody in the room can read is not a quiet tier, it is a tier that
+     is not there, and it was the size the micro-label tier lived at.
+     scripts/type-scale.test.mjs holds the floor now. */
+  --rik-font-size-xs:                 var(--rik-text-sm);
+  --rik-font-size-sm:                 var(--rik-text-sm);
+  --rik-font-size-body:               var(--rik-text-base);  /* ≈32px · sized for projection */
+  --rik-font-size-lead:               var(--rik-text-md);
+  --rik-font-size-h2:                 var(--rik-text-md);
+  --rik-font-size-h1:                 var(--rik-text-2xl);
+  --rik-font-size-section:            var(--rik-text-3xl);
+  --rik-font-size-display:            var(--rik-text-2xl);
+  --rik-font-size-mono:               0.88rem;
+  --rik-font-size-mono-sm:            var(--rik-text-xs);
+
+  /* Display-class · big numbers, hook punchlines */
+  --rik-font-size-strong:             var(--rik-text-base);   /* 1.25rem */
+  --rik-font-size-big:                var(--rik-text-lg);     /* 1.953rem */
+  --rik-font-size-mega:               var(--rik-text-2xl);    /* 3.052rem · now > big */
+  --rik-font-size-hook:               clamp(2.2rem, 4.5cqw, 3.8rem);
+  --rik-font-size-stat:               clamp(3.5rem, 7cqw, 5.5rem);
+
+  /* Spacing */
+  --rik-space-hair:                   4px;
+  --rik-space-2xs:                    6px;
+  --rik-space-1:                      0.5rem;
+  --rik-space-2:                      0.75rem;
+  --rik-space-3:                      1rem;
+  --rik-space-4:                      1.5rem;
+  --rik-space-5:                      2.25rem;
+  --rik-space-6:                      3.5rem;
+
+  /* Radius */
+  --rik-radius-xs:                    0;
+  --rik-radius-sm:                    0;
+  --rik-radius-md:                    0;
+  --rik-radius-lg:                    0;
+  --rik-radius-pill:                  9999px;
+
+  /* Icon sizes */
+  --rik-icon-xs:                      16px;
+  --rik-icon-sm:                      22px;
+  --rik-icon-md:                      28px;
+  --rik-icon-lg:                      40px;
+  --rik-icon-xl:                      56px;
+  --rik-icon-2xl:                     72px;
+
+  /* Opacity scale */
+  --rik-opacity-faint:                0.5;
+  --rik-opacity-soft:                 0.7;
+
+  /* Slide layout */
+  --rik-slide-padding-y:              3.5rem;
+  --rik-slide-padding-x:              4rem;
+  --rik-title-block:                  4.5rem;
+
+  /* Slide-title voice · the four values the two shipped themes disagreed on,
+     each of them written twice in a light-DOM rule the other theme copied and
+     edited. A theme carries VALUES; the rule that consumes them is written
+     once. scripts/theme-parity.test.mjs keeps the two files structurally
+     identical so the next divergence cannot be silent. */
+  --rik-title-weight:                 700;
+  --rik-title-tracking:               0.05em;
+  --rik-title-leading:                0.95;
+  --rik-rule-weight:                  4px;
+
+  /* Code surface + syntax (BEM elements under "code") */
+  --rik-code__bg:                     #231f20;
+  --rik-code__border:                 #232325;
+  --rik-code__text:                   #f4f4f5;
+  --rik-code__syntax-comment:         #8b95a0;
+  --rik-code__syntax-keyword:         #c792ea;
+  --rik-code__syntax-string:          #c3e88d;
+  --rik-code__syntax-number:          #f78c6c;
+  --rik-code__syntax-type:            #ffcb6b;
+  --rik-code__syntax-property:        #80cbc4;
+  --rik-code__syntax-function:        #82aaff;
+}
+
+/* Reduced motion · zero out durations and replace the spring ease with a
+   linear out-curve. Per Yannick: the spring overshoot (1.8) is a vestibular
+   trigger. WCAG 2.3.3 compliance. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rik-motion-fast:                  0ms;
+    --rik-motion-base:                  0ms;
+    --rik-motion-slow:                  0ms;
+    --rik-motion__ease-spring:          var(--rik-motion__ease-out);
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Minimal reset (don't override the padding of slotted components)
+   ──────────────────────────────────────────────────────────────── */
+/* Scoped to the deck subtree · a host page that imports this theme to show an
+   embedded deck keeps its own box model and its own heading margins. */
+deck-root, deck-root *, deck-root *::before, deck-root *::after { box-sizing: border-box; }
+deck-root h1, deck-root h2, deck-root h3, deck-root h4, deck-root p,
+deck-root ul, deck-root ol, deck-root li, deck-root blockquote, deck-root pre,
+deck-root table, deck-root td, deck-root th, deck-root figure,
+deck-root dl, deck-root dd { margin: 0; padding: 0; }
+/* The rem baseline and the no-scroll reset are injected globally by deck-root
+   (theme-independent · see _injectGlobals). The theme only owns the page surface
+   and the type below. */
+/* Page surface · only when the deck IS the page. An embedded deck must not
+   repaint the document around it. */
+html:has(> body > deck-root), html:has(> body > deck-root) body {
+  background: var(--rik-surface-page);
+}
+html:has(> body > deck-root) body {
+  margin: 0;
+  font-family: var(--rik-font-sans);
+  color: var(--rik-text-default);
+}
+
+::selection { background: var(--rik-selection__bg); color: var(--rik-selection__text); }
+
+/* ────────────────────────────────────────────────────────────────
+   Light-DOM helpers (apply to slotted children of deck-* hosts)
+   ──────────────────────────────────────────────────────────────── */
+deck-root .accent { color: var(--rik-accent); }
+deck-root .accent-danger { color: var(--rik-status-danger); }
+deck-root .accent-warn { color: var(--rik-status-warn); }
+deck-root .accent-success { color: var(--rik-status-success); }
+deck-root .accent-orchid { color: var(--rik-decor-orchid); }
+deck-root .accent-lime { color: var(--rik-decor-lime); }
+
+deck-root .sub {
+  font-size: var(--rik-font-size-h2);
+  color: var(--rik-text-inverse--muted);
+  line-height: 1.45;
+  max-width: 60ch;
+}
+deck-root .display {
+  font-family: var(--rik-font-display);
+  font-size: clamp(3rem, 7cqw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+deck-root .display.danger { color: var(--rik-status-danger); }
+deck-root .caption.on-dark { color: var(--rik-text-inverse--muted); font-size: var(--rik-font-size-lead); }
+deck-root .lead {
+  font-size: var(--rik-font-size-lead);
+  color: var(--rik-text-default--faint);
+  line-height: 1.5;
+  max-width: 75ch;
+}
+
+/* Slide titles (h1 in light DOM, slotted) */
+deck-feature > h1,
+deck-split > h1,
+deck-root deck-feature-cards > h1 {
+  font-family: var(--rik-font-display);
+  font-size: var(--rik-font-size-h1);
+  font-weight: var(--rik-title-weight);
+  color: var(--rik-text-default);
+  letter-spacing: var(--rik-title-tracking);
+  line-height: var(--rik-title-leading);
+  margin-bottom: var(--rik-space-4);
+  padding-bottom: var(--rik-space-2);
+  border-bottom: var(--rik-rule-weight) solid var(--rik-accent);
+  display: inline-block;
+  align-self: flex-start;
+}
+deck-root deck-cover > h1 {
+  font-family: var(--rik-font-display);
+  font-size: clamp(3.6rem, 9cqw, 8.5rem);
+  font-weight: 900;
+  color: var(--rik-text-inverse);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--rik-space-4);
+}
+deck-root deck-section > h1 {
+  font-family: var(--rik-font-display);
+  font-size: var(--rik-font-size-section);
+  font-weight: 900;
+  color: var(--rik-accent);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  text-align: center;
+}
+deck-root deck-section > h1 em {
+  color: var(--rik-text-inverse--muted);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Slotted sub-headings */
+deck-root deck-cover > .sub, deck-root deck-cover > p.sub {
+  display: block;
+  font-size: var(--rik-font-size-h2);
+  color: var(--rik-text-inverse--muted);
+  margin-bottom: var(--rik-space-6);
+  max-width: 60ch;
+  line-height: 1.45;
+}
+
+deck-feature > .lead,
+deck-split > .lead,
+deck-root deck-feature-cards > .lead {
+  display: block;
+  font-size: var(--rik-font-size-lead);
+  color: var(--rik-text-default--faint);
+  line-height: 1.5;
+  margin-bottom: var(--rik-space-4);
+  max-width: 75ch;
+}
+
+/* Inline code in light DOM (slotted) */
+deck-root deck-feature code, deck-root deck-split code, deck-root deck-feature-cards code, deck-root deck-md code {
+  font-family: var(--rik-font-mono);
+  font-size: var(--rik-font-size-mono-sm);
+  background: var(--rik-surface-tint);
+  padding: 2px 6px;
+  border-radius: var(--rik-radius-sm);
+  color: var(--rik-text-default);
+}
+deck-root deck-code code { all: unset; }
+
+/* Light-DOM utility blocks */
+deck-root .card-text {
+  font-size: var(--rik-font-size-body);
+  color: var(--rik-text-default--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+deck-root table.dense {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--rik-font-size-body);
+  border: 1px solid var(--rik-border-default);
+  border-radius: var(--rik-radius-md);
+  overflow: hidden;
+  background: var(--rik-surface-raised--strong);
+  box-shadow: var(--rik-elevation-2);
+}
+deck-root table.dense th {
+  text-align: left;
+  padding: 10px var(--rik-space-3);
+  color: var(--rik-text-default--faint);
+  font-size: var(--rik-font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--rik-border-default);
+  background: var(--rik-surface-sunken);
+}
+deck-root table.dense td {
+  padding: 10px var(--rik-space-3);
+  border-bottom: 1px solid var(--rik-border-default);
+  color: var(--rik-text-default--muted);
+  line-height: 1.4;
+}
+deck-root table.dense tr:last-child td { border-bottom: none; }
+deck-root table.dense td.ok { color: var(--rik-status-success);  font-weight: 700; }
+deck-root table.dense td.no { color: var(--rik-status-danger); }
+deck-root table.dense td.meh { color: var(--rik-status-warn); }
+
+/* deck-table · the table stays in the author's light DOM, so its rules live
+   here rather than in a shadow root. Scoped to the deck subtree like every
+   other helper.
+
+   The look is the extras direction applied to data (docs/design/adr-002): the
+   header is told apart by weight and one rule, rows by hairlines, and nothing
+   is filled except the single row that matters. A pale tint reads as nothing at projection distance
+   (the raised surface sits at 1.10 contrast against the page), so emphasis is
+   the inverse surface · a dark band across the row. */
+deck-root table[data-rik-table] {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+deck-root table[data-rik-table] thead th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--rik-text-default--muted);
+  padding: 0 var(--rik-space-4) var(--rik-space-2);
+  border-bottom: 2px solid var(--rik-accent);
+}
+deck-root table[data-rik-table] tbody td {
+  padding: var(--rik-space-3) var(--rik-space-4);
+  border-bottom: 1px solid var(--rik-border-default);
+  color: var(--rik-text-default);
+  line-height: 1.35;
+}
+deck-root table[data-rik-table] tbody tr:last-child td { border-bottom: none; }
+
+/* The emphasised row · one dark band, the only filled thing on the slide. */
+deck-root table[data-rik-table] tr[data-mark] > td {
+  background: var(--deck-table-mark-bg, var(--rik-surface-inverse));
+  color: var(--deck-table-mark-color, var(--rik-text-inverse));
+  border-bottom-color: var(--deck-table-mark-bg, var(--rik-surface-inverse));
+  font-weight: 700;
+}
+deck-root table[data-rik-table] tr[data-mark] > td:first-child {
+  border-radius: var(--rik-radius-sm) 0 0 var(--rik-radius-sm);
+}
+deck-root table[data-rik-table] tr[data-mark] > td:last-child {
+  border-radius: 0 var(--rik-radius-sm) var(--rik-radius-sm) 0;
+}
+
+/* The emphasised column · colour and weight, never a second fill · two
+   overlapping tints is how a table stops having a hierarchy at all. */
+deck-root table[data-rik-table] td[data-mark],
+deck-root table[data-rik-table] th[data-mark] {
+  color: var(--deck-table-col-color, var(--rik-accent__text));
+  font-weight: 700;
+}
+deck-root table[data-rik-table] tr[data-mark] > td[data-mark] {
+  color: var(--deck-table-col-on-mark, var(--rik-accent));
+}
+
+deck-root table[data-rik-table] tr[data-pending] {
+  /* Hidden but still occupying its row · a table that grows makes the slide
+     jump under the audience. */
+  visibility: hidden;
+}
+@media print {
+  deck-root table[data-rik-table] tr[data-pending] { visibility: visible; }
+  deck-root table[data-rik-table] tr[data-mark] > td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

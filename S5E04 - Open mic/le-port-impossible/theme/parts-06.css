@@ -1,0 +1,149 @@
+/* ════════════════════════════════════════════════════════════════
+   parts-06 · actes 6 et 7 : les chiffres, lancez-vous, fin, crédits
+   Grammaire THUG1 : charbon, ocre, soleil tramé, pochoir, étiquettes déchirées.
+   Classes préfixées p06-. Se charge après thug-v4.css.
+   ════════════════════════════════════════════════════════════════ */
+
+/* un écran par chiffre / par message : chaque écran couvre la slide, un seul visible à la fois */
+.p06-scr { position: absolute; inset: 0; }
+.p06-scr > * { position: absolute; }
+.p06-mid { left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 26px; white-space: nowrap; }
+.p06-cap { left: 0; right: 0; text-align: center; }
+
+/* ── gestes partagés ── */
+/* slam au clic : 1,4 → 1 en 180 ms, puis le cadre tremble, puis l'étoile est tamponnée */
+.is-in .p06-slam { animation: p06-slam 180ms cubic-bezier(.1,.7,.2,1) var(--d, 0ms) both; }
+@keyframes p06-slam { from { scale: 1.4; opacity: 0; } 25% { opacity: 1; } to { scale: 1; opacity: 1; } }
+.is-in .p06-shake { animation: p06-shake 300ms steps(6, end) calc(var(--d, 0ms) + 170ms) both; }
+@keyframes p06-shake { 0% { translate: 8px -6px; } 20% { translate: -8px 5px; } 40% { translate: 6px 7px; } 60% { translate: -5px -6px; } 80% { translate: 3px 2px; } 100% { translate: 0 0; } }
+.is-in .p06-stamp { animation: p06-stamp 120ms steps(2, end) calc(var(--d, 0ms) + 420ms) both; }
+@keyframes p06-stamp { from { scale: 1.8; opacity: 0; } 50% { opacity: 1; } to { scale: 1; opacity: 1; } }
+
+/* ═══ 51 · chiffres ═══ */
+/* fond : un rush gameplay du port, en gris, qui défile sous le charbon */
+.p06-bgv { inset: 0; overflow: hidden; }
+.p06-bgv video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.25) brightness(.9); opacity: .3;
+  scale: 1.38; transform-origin: 50% 30%; } /* les textes du jeu (score, combo) sortent du cadre */
+.p06-bgv::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 65% at 50% 45%, rgba(11,10,8,.15), rgba(11,10,8,.85)); }
+
+/* ── compteur à volets : une bande 0-9 (×3, plus un 0) par chiffre, qui roule par crans, dépasse d'un cran puis revient ── */
+.p06-flip { display: inline-flex; gap: 12px; padding: 24px; font: 700 var(--fs, 290px)/1 'Antonio', sans-serif;
+  background: #1d1a1a url('../assets/v2/tex/noir_grunge.jpg') center / 600px; border-radius: 18px;
+  box-shadow: inset 0 0 0 5px rgba(243,241,236,.12), 0 24px 50px rgba(35,31,32,.28); }
+.p06-flip > i { position: relative; display: block; width: .6em; height: 1.22em; line-height: 1.22; contain: paint; font-style: normal;
+  background: var(--rz-orange); color: var(--rz-ink); }
+.p06-flip > i.sep { width: .22em; background: none; color: var(--rz-orange); text-align: center; }
+.p06-flip > i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; background: rgba(35,31,32,.55); }
+.p06-flip > i.sep::after { display: none; }
+.p06-flip > i > b { position: absolute; left: 0; right: 0; top: 0; font-weight: 700;
+  translate: 0 calc(var(--from, 0) * -1.22em);
+  -webkit-mask: var(--wear-l) 0 0 / 420px auto repeat; mask: var(--wear-l) 0 0 / 420px auto repeat luminance; }
+.p06-flip > i > b::before { content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0';
+  white-space: pre; display: block; line-height: 1.22; text-align: center; }
+.p06-flip.p06-run > i > b { animation:
+  p06-roll var(--dur, 1500ms) steps(var(--n, 12), end) calc(250ms + var(--k, 0) * 120ms) both,
+  p06-back 140ms steps(1, end) calc(250ms + var(--k, 0) * 120ms + var(--dur, 1500ms)) forwards; }
+/* un cran de trop, puis retour sur le bon chiffre */
+@keyframes p06-roll { from { translate: 0 calc(var(--from) * -1.22em); } to { translate: 0 calc((var(--to) + 1) * -1.22em); } }
+@keyframes p06-back { from { translate: 0 calc((var(--to) + 1) * -1.22em); } to { translate: 0 calc(var(--to) * -1.22em); } }
+/* rendu automatique et mouvement réduit : le compteur est posé sur sa valeur */
+html.p06-still .p06-flip > i > b { animation: none !important; translate: 0 calc(var(--to) * -1.22em); }
+
+.p06-unit { font: 700 200px/1 'Antonio', sans-serif; text-transform: uppercase; color: var(--rz-ink); }
+
+/* variante THUG1 (charbon) : volets ocre */
+.p06-flip.p06-ug { background-color: #0b0a08; box-shadow: inset 0 0 0 5px rgba(236,230,214,.14), 0 24px 50px rgba(0,0,0,.5); }
+.p06-flip.p06-ug > i { background: var(--ug-ocre); color: var(--ug-black); }
+.p06-ug-u { font-family: 'UG Stencil', sans-serif; font-weight: 900; color: var(--ug-white); font-size: 300px; }
+
+/* la citation : la feuille crème plaquée, l'étoile du trailer tamponnée en dernier */
+#chiffres .p04-cit::before { display: none; }
+#chiffres .p06-q .p04-cit .st { line-height: .96; }
+
+/* ═══ 52 · cout-temps : deux barres à la même échelle (2 500 $ contre 200 $) ═══ */
+.p06-bar { height: 110px; background: var(--ug-ocre); -webkit-mask: var(--wear-l) center / 900px auto; mask: var(--wear-l) center / 900px auto luminance; }
+.p06-bar-big { width: 86%; }
+.p06-bar-small { width: calc(86% * 200 / 2500); height: 110px; background: var(--ug-white); }
+/* la grande barre se remplit de gauche à droite, par crans */
+deck-root > [active] .p06-fill { animation: p06-fill 1200ms steps(20, end) 250ms both; }
+@keyframes p06-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.p06-big, .p06-fill { transition: opacity .15s; }
+#cout-temps:has(.p06-paidwrap.is-in) .p06-big, #cout-temps:has(.p06-paidwrap.is-in) .p06-fill { opacity: .32; }
+/* au clic, le prix à l'usage est rayé au pochoir rouge */
+.p06-strike { position: absolute; width: 92%; height: 40px; background: var(--ug-red); rotate: -4deg; transform-origin: 0 50%;
+  -webkit-mask: var(--wear-l) center / 700px auto; mask: var(--wear-l) center / 700px auto luminance;
+  box-shadow: 0 0 0 0 transparent; }
+.is-in .p06-strike, .p06-strike.is-in { animation: p06-strike 160ms steps(6, end) both; }
+@keyframes p06-strike { from { scale: 0 1; } to { scale: 1 1; } }
+.p06-paid { display: flex; align-items: center; gap: 36px; white-space: nowrap; }
+.p06-paid .p06-slam { --d: 140ms; transform-origin: 50% 60%; }
+.p06-200 { font-size: 230px; line-height: .86; }
+.p06-over { inset: 0; z-index: 20; background: #0b0a08 url('../assets/v2/tex/bg_charcoal.jpg') center / cover; }
+.p06-over > * { position: absolute; }
+
+/* ═══ 53 · trois-messages : un message par écran sur le soleil qui tourne ═══ */
+.p06-sun { inset: -32%; background: url('../assets/v2/tex/soleil_centre.jpg') center / cover; }
+deck-root > [active] .p06-sun { animation: p06-sun 20s linear both; }
+@keyframes p06-sun { from { rotate: 0deg; } to { rotate: 8deg; } }
+/* le numéro, géant, à moitié hors cadre à droite, derrière le texte */
+.p06-num { right: -210px; top: -170px; font-size: 1450px; line-height: .86; color: rgba(22,14,6,.86); z-index: 0; pointer-events: none; }
+#trois-messages .p06-scr > div { z-index: 1; }
+.p06-num.n1 { right: 60px; }
+
+/* ═══ 54 · fin : la Vita face caméra, puis push-in dans l'écran ═══ */
+.p06-halo { inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 48% 54% at 50% 44%, rgba(235,162,58,.38), rgba(235,162,58,.10) 55%, transparent 76%); }
+/* largeur 1240 px : l'écran (centre natif 1134,502 sur 2188 px) tombe à 642,5 × 284,5 dans la figure, posé à 960 × 450 */
+.p06-vfig { left: 317.5px; top: 165.5px; width: 1240px; transform-origin: 642.5px 284.5px; z-index: 2; perspective: 1800px; }
+.p06-vin { transform-origin: 642.5px 284.5px; }
+deck-root > [active] .p06-vin { animation: p06-pivot 7s cubic-bezier(.2,.6,.3,1) both; }
+@keyframes p06-pivot { from { transform: rotateY(-14deg) rotateX(5deg) scale(.9); } to { transform: none; } }
+.p06-vfig .vita-png { filter: drop-shadow(0 40px 50px rgba(0,0,0,.7)); }
+.p06-gk { left: 50%; top: 850px; translate: -50% 0; z-index: 3; transition: opacity 180ms linear, translate 260ms ease-in; }
+/* clic : la caméra plonge dans l'écran (700 ms, ease-in), le jeu prend le cadre, flash, JOUEZ. */
+#fin:has(.p06-go.is-in) .p06-vfig { transform: translate(0, 90px) scale(3.05); transition: transform 700ms cubic-bezier(.55,0,.9,.4); }
+#fin:has(.p06-go.is-in) .p06-gk { opacity: 0; translate: -50% 120px; }
+#fin:has(.p06-go.is-in) .p06-halo, #fin:has(.p06-go.is-in) .ug-dots { opacity: 0; transition: opacity 300ms linear; }
+.p06-go > * { position: absolute; }
+.p06-full { inset: 0; background: #000; opacity: 0; }
+.p06-full video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.is-in .p06-full { animation: p06-in 140ms linear 590ms both; }
+@keyframes p06-in { from { opacity: 0; } to { opacity: 1; } }
+.p06-flashw { inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 3; }
+.is-in .p06-flashw { animation: p06-flashw 90ms steps(1, end) 720ms forwards; }
+@keyframes p06-flashw { 0% { opacity: .85; } 100% { opacity: 0; } }
+.p06-jouez { left: 50%; top: 50%; translate: -50% -50%; z-index: 4; }
+.p06-jouez .p06-slam { --d: 760ms; }
+.p06-jouez .lab { filter: drop-shadow(0 26px 40px rgba(0,0,0,.6)); }
+.p06-jouez.p06-shake { --d: 760ms; }
+/* le shake de JOUEZ. ne doit pas écraser son centrage : on tremble sur un enfant */
+.is-in .p06-jouez.p06-shake { animation: none; }
+.is-in .p06-jouez .p06-slam { animation: p06-slam 160ms cubic-bezier(.1,.7,.2,1) 760ms both, p06-shake2 300ms steps(6, end) 920ms both; }
+@keyframes p06-shake2 { 0% { translate: 8px -6px; } 20% { translate: -8px 5px; } 40% { translate: 6px 7px; } 60% { translate: -5px -6px; } 80% { translate: 3px 2px; } 100% { translate: 0 0; } }
+.p06-jouez .p06-stamp { --d: 760ms; }
+
+/* grain et vignette du trailer sur le plein cadre (fin, demo-finale) */
+.p06-grain { position: absolute; inset: 0; pointer-events: none; opacity: .25; mix-blend-mode: overlay; background: url('../assets/v2/tex/grain.png') center / 512px; }
+.p06-vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 58%, rgba(0,0,0,.55)); }
+
+/* ═══ 55 · demo-finale : la suite du même plan, puis coupe sèche sur le combo 290k ═══ */
+#demo-finale .p06-demoa { z-index: 1; }
+#demo-finale.p06-cut .p06-demoa { visibility: hidden; }
+
+/* ═══ 56 · credits-fin : la carte de fin du trailer THUG1 ═══ */
+.p06-merci { left: 50%; top: 56px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 2; }
+.p06-mt { position: relative; }
+.p06-epaules { left: 50%; top: 452px; translate: -50% 0; z-index: 2; }
+.p06-noms { left: 50%; top: 540px; translate: -50% 0; width: 1780px; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 30px; z-index: 2; }
+.p06-noms .lab { --fs: 96px; --px: .4em; }
+.p06-joueurs { left: 50%; top: 890px; translate: -50% 0; z-index: 2; }
+.p06-joueurs .lab { --fs: 88px; }
+.p06-cc { left: 0; right: 0; bottom: 30px; text-align: center; margin: 0;
+  font: 600 24px/1.3 'Archivo', sans-serif; font-stretch: 86%; color: rgba(236,230,214,.5); letter-spacing: .01em; }
+
+/* ── rendu automatique et mouvement réduit : chaque étape posée dans son état final ── */
+html.p06-still #fin *, html.p06-still #fin, html.p06-still .p06-sun,
+html.p06-still .is-in .p06-slam, html.p06-still .is-in .p06-shake, html.p06-still .is-in .p06-stamp,
+html.p06-still .is-in .p06-strike, html.p06-still .p06-fill {
+  animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+html.p06-still .is-in .p06-flashw { animation: none !important; }

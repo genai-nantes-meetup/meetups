@@ -1,0 +1,219 @@
+/* ════════════════════════════════════════════════════════════════
+   parts-03 · acte 3 « L'IA arrive, avec ses déchets »
+   Grammaire THUG1 (.ug) du trailer grunge-03 : soleil ocre tramé une slide sur trois,
+   masses noires déchirées, plaques papier, rubans, verre cassé ; vraies images (port, posts).
+   Toutes les classes sont préfixées p03-. Se charge après thug-v4.css.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── matière commune ─────────────────────────────────────────── */
+/* plaque déchirée de n'importe quelle couleur : la forme vient d'une barre du trailer (masque alpha).
+   La barre est posée sur un ::before agrandi pour que sa partie pleine couvre exactement la boîte du texte
+   (les traînées et les marges du PNG débordent), insets calculés sur la zone pleine de chaque PNG. */
+.p03-tear { position: relative; isolation: isolate; width: max-content; padding: .2em .45em .24em; transform: rotate(var(--rot, 0deg)); }
+.p03-tear::before { content: ''; position: absolute; z-index: -1; inset: -8.9% -3.3% -17.7% -7.8%; background: var(--bg, #c8321e);
+  -webkit-mask: var(--m, url('../assets/v2/el/c05_t3_bar.png')) 0 0 / 100% 100% no-repeat;
+  mask: var(--m, url('../assets/v2/el/c05_t3_bar.png')) 0 0 / 100% 100% no-repeat; }
+.p03-tear > .st { margin: 0; }
+.p03-tear.red { --bg: #c8321e; }
+.p03-tear.red > .st { color: #fff; }
+.p03-tear.paper { --bg: #ece6d6 url('../assets/v2/tex/bg_paper.jpg') center / 900px auto; --m: url('../assets/v2/el/c01_t1_bar.png'); }
+.p03-tear.paper::before { inset: -9.5% -19.3% -9.5% -1.2%; }
+.p03-tear.paper > .st { color: #15130f; }
+/* ombre portée d'une plaque masquée : sur le parent */
+.slap:has(> .p03-tear), .p03-mine .slap { filter: drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
+
+/* ── communaute : collage de vrais fils déchirés et scotchés sous les noms des forums en pochoir, puis 500 000 en énorme ── */
+.p03-scene { inset: 0; z-index: 1; transition: opacity .2s steps(4, end), filter .2s steps(4, end); }
+.p03-scene > * { position: absolute; }
+.p03-sub { z-index: 3; }
+.p03-sub .st { white-space: nowrap; }
+/* plaques calées sur leur partie pleine (mêmes mesures que le fragment 01) : le texte ne déborde jamais du papier noir */
+#communaute .lab:not(.ocre).b1 { background-position: 0 50%; background-size: 124% 142%; }
+#communaute .lab:not(.ocre).b6 { background-position: 0 50%; background-size: 163% 150%; }
+#communaute .lab:not(.ocre).b9 { background-position: 0 50%; background-size: 142% 136%; }
+#communaute .lab:not(.ocre).b3 { background-position: 100% 50%; background-size: 114% 150%; }
+#communaute .lab:not(.ocre).b4 { background-position: 100% 50%; background-size: 117% 150%; }
+/* plaque ocre : plus haute, sinon l'accent de « abonnés » sort du papier */
+#communaute .lab.ocre { --py: calc(var(--fs, 100px) * .22); --pyb: calc(var(--fs, 100px) * .1); --bs: 104% 112%; }
+.slap.p03-sub:has(> .p03-tear) { filter: drop-shadow(0 18px 26px rgba(60,24,0,.45)); }
+.p03-pap { margin: 0; z-index: 2; rotate: var(--r, 0deg); filter: drop-shadow(0 16px 18px rgba(60,24,0,.42)); }
+.p03-pap img { display: block; width: 100%; height: auto; }
+/* bout de scotch kraft, un peu de travers, sur le bord haut */
+.p03-pap::before { content: ''; position: absolute; left: 50%; top: -14px; width: 150px; height: 40px; translate: -50% 0; rotate: var(--t, -3deg); z-index: 1;
+  background: rgba(222,206,160,.82) url('../assets/v2/tex/bg_paper.jpg') center / 400px auto; background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgba(0,0,0,.2); -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0); }
+#communaute:has(.p03-big.is-in) .p03-scene { opacity: .22; filter: blur(2px) saturate(.6); }
+.p03-big { inset: 0; z-index: 5; }
+.p03-big > * { position: absolute; margin: 0; }
+.p03-500mass { left: 50%; top: 170px; width: 2150px; height: 820px; translate: -50% 0; rotate: -1.5deg; }
+.p03-500 { left: 0; right: 0; top: 330px; text-align: center; --fs: 430px; line-height: .8; letter-spacing: -.01em; color: var(--ug-ocre) !important; }
+.p03-500plus { left: 170px; top: 150px; z-index: 2; }
+.p03-500abo { right: 170px; top: 800px; z-index: 2; }
+
+/* ── ruee-532 : terminal qui se tape tout seul, Vita qui s'allume, puis 532 dans la masse noire ── */
+.p03-term { z-index: 3; background: #090806; border: 2px solid rgba(235,162,58,.45); padding: 30px 44px 34px; box-shadow: 0 34px 80px rgba(0,0,0,.7);
+  font: 500 42px/1.34 'UG Mono', monospace; color: #e8e2d2; font-variant-ligatures: none; width: max-content; min-width: 860px; min-height: 620px;
+  box-sizing: border-box; rotate: -1.5deg; }
+.p03-ln { white-space: pre; min-height: 1.34em; }
+.p03-ln b { color: var(--ug-ocre); font-weight: 800; margin-right: .5ch; }
+.p03-ln.out { padding-left: 2ch; }
+.p03-ln.bad { color: #ff8a70; }
+.p03-ln.ok { color: #b9f0b4; }
+.p03-ln.hide { visibility: hidden; }
+.p03-ln .cur { display: inline-block; width: .6em; height: 1em; vertical-align: -.12em; background: var(--ug-ocre); margin-left: .1em; animation: v3-blink 1s steps(1) infinite; }
+.p03-tvita { z-index: 2; rotate: 3deg; }
+.p03-tvita .p03-off { transition: opacity .01s; }
+.p03-tvita.lit .p03-off { opacity: 0; }
+
+.p03-sun { inset: 0; z-index: 10; background: #d98a1c url('../assets/v2/tex/soleil_centre.jpg') center / cover; }
+.p03-sun::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(90,40,0,.22) 0 3px, transparent 3.6px) 0 0 / 24px 24px; }
+.p03-sun > * { position: absolute; }
+.p03-mass532 { left: 50%; top: 20px; width: 1240px; height: 640px; translate: -50% 0; display: grid; place-items: center; }
+.p03-532 { --fs: 560px; margin: 0; line-height: .8; translate: 0 4%; }
+.p03-532cap { left: 0; right: 0; top: 675px; margin: 0; text-align: center; --fs: 116px; }
+.p03-mine { left: 0; right: 0; top: 820px; display: flex; justify-content: center; padding-left: 34%; }
+.p03-mine .st { margin: 0; }
+
+/* ── decomp-records : une seule échelle, 6 ans = toute la largeur ── */
+.p03-rec { z-index: 2; }
+.p03-rec > * { position: absolute; left: 0; right: 0; }
+.p03-row { height: 110px; display: flex; align-items: center; gap: 34px; }
+/* le rail : toute l'échelle de 6 ans, vide ; le trait du record s'y pose à gauche */
+.p03-row::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; bottom: 5px; background: rgba(236,230,214,.06);
+  border-right: 3px dashed rgba(236,230,214,.28); z-index: -1; }
+.p03-after::before { display: none; }
+.p03-row > .st { --fs: 104px; margin: 0; }
+.p03-row > .ug-small { --fs: 50px; color: rgba(236,230,214,.75); margin-top: .5em; }
+/* un jour = 1/2190 de la largeur ; plancher de 6 px pour rester visible */
+.p03-tick { display: block; flex: none; height: 100px; width: max(6px, calc(var(--j) / 2190 * 100%)); background: #ece6d6; }
+.p03-tick.o { background: var(--ug-ocre); }
+.p03-gtanm { --fs: 76px; margin: 0 0 18px; }
+.p03-years { position: relative; height: 150px; width: 100%; }
+.p03-half { position: absolute; top: 0; bottom: 0; background: #ece6d6; display: flex; align-items: center; font-style: normal;
+  -webkit-mask: var(--wear-m) 0 0 / 1100px auto repeat; mask: var(--wear-m) 0 0 / 1100px auto repeat luminance;
+  transition: translate .2s steps(3, end), rotate .2s steps(3, end), opacity .2s steps(3, end); }
+.p03-half.l { left: 0; width: 52%; }
+.p03-half.r { left: 52%; right: 0; }
+.p03-rec:has(.p03-after.is-in) .p03-half.l { clip-path: polygon(0 0, 100% 0, 94% 30%, 100% 52%, 92% 76%, 98% 100%, 0 100%); }
+.p03-rec:has(.p03-after.is-in) .p03-half.r { left: calc(52% - 28px); clip-path: polygon(4% 0, 100% 0, 100% 100%, 3% 100%, 0% 76%, 5% 52%, 0 30%); }
+.p03-6ans { position: absolute; left: 36px; top: 50%; translate: 0 -50%; --fs: 120px; z-index: 2; transition: opacity .2s steps(3, end); }
+/* avant la casse : une seule barre continue (les moitiés sont cachées, sans couture) */
+.p03-years::before { content: ''; position: absolute; inset: 0; background: #ece6d6;
+  -webkit-mask: var(--wear-m) 0 0 / 1100px auto repeat; mask: var(--wear-m) 0 0 / 1100px auto repeat luminance; }
+.p03-half { opacity: 0; }
+.p03-rec:has(.p03-after.is-in) .p03-years::before { opacity: 0; }
+.p03-rec:has(.p03-after.is-in) .p03-6ans { opacity: .55; translate: -8px -40%; rotate: -1.2deg; }
+.p03-crack { position: absolute; left: 51%; top: 50%; width: 500px; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: 0;
+  background: url('../assets/v2/el/crack_alpha.png') center / contain no-repeat; }
+.p03-rec:has(.p03-after.is-in) .p03-half.l { translate: -8px 10px; rotate: -1.2deg; opacity: .5; }
+.p03-rec:has(.p03-after.is-in) .p03-half.r { translate: 34px 30px; rotate: 3deg; opacity: .35; }
+.p03-rec:has(.p03-after.is-in) .p03-crack { opacity: .95; }
+.p03-rec:has(.p03-after.is-in) .p03-gtanm { opacity: .5; }
+.p03-after { height: 260px; }
+.p03-after > .ug-small { margin-top: 0; }
+.p03-4sem { margin-left: 10px; }
+
+/* ── organises : une vraie capture découpée en lots ── */
+.p03-lots { aspect-ratio: 16 / 9; display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr);
+  background: #000 center / cover no-repeat; outline: 4px solid #ece6d6; box-shadow: 0 0 0 16px rgba(0,0,0,.45), 0 30px 70px rgba(0,0,0,.7); z-index: 2; }
+.p03-lots.small { aspect-ratio: 4 / 3; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+.p03-lots i { display: block; background: rgba(17,15,12,.95); box-shadow: inset 0 0 0 1px rgba(236,230,214,.14); }
+.p03-lots i.w { background: rgba(236,230,214,.55); box-shadow: inset 0 0 0 2px #ece6d6; }
+.p03-lots i.o { background: transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.p03-team.night .p03-lots { filter: brightness(.7) saturate(.8); }
+.p03-team.night .p03-nightlab { scale: 1.06; }
+.p03-team > *, .p03-solo > * { position: absolute; }
+.p03-side { z-index: 3; }
+.p03-nightlab .st { line-height: 1.02; }
+
+/* ── trois-baits : BAIT sur soleil, l'hameçon porte une Vita ── */
+.p03-baitword { --fs: 470px; line-height: .8; margin: 0; }
+.p03-hook { z-index: 1; transform-origin: 53% 0; }
+.p03-hook svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.p03-hook .ln { stroke: #15130f; stroke-width: 5; }
+.p03-hook .hk { fill: none; stroke: #15130f; stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
+.p03-hook .eye { fill: none; stroke: #15130f; stroke-width: 12; }
+.p03-hook .p03-hookfront { z-index: 3; }
+.p03-bait { position: absolute; left: -30px; top: 690px; width: 620px; rotate: 8deg; z-index: 2; }
+.p03-dream { filter: blur(6px) saturate(1.2); }
+deck-root > [active] .p03-hook { animation: p03-sway 3.2s ease-in-out infinite alternate; }
+@keyframes p03-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+.p03-fam { display: flex; gap: 40px; z-index: 4; }
+
+/* ── bait-progres : la vidéo du post, recomposée de ses vraies images ── */
+.p03-reel { margin: 0; width: min(60%, 1200px); aspect-ratio: 16 / 9; background: #000; outline: 4px solid #ece6d6; z-index: 2; rotate: -1.2deg;
+  box-shadow: 0 0 0 20px rgba(0,0,0,.5), 0 30px 80px rgba(0,0,0,.8); overflow: hidden; }
+.p03-reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+deck-root > [active] .p03-reel img { animation: p03-reel 4.8s steps(1, end) infinite, p03-push 4.8s linear infinite; }
+deck-root > [active] .p03-reel img:nth-child(2) { animation-delay: -3.6s, -3.6s; }
+deck-root > [active] .p03-reel img:nth-child(3) { animation-delay: -2.4s, -2.4s; }
+deck-root > [active] .p03-reel img:nth-child(4) { animation-delay: -1.2s, -1.2s; }
+@keyframes p03-reel { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes p03-push { from { scale: 1; } to { scale: 1.12; } }
+.p03-reel .bar { position: absolute; left: 30px; right: 30px; bottom: 24px; height: 10px; background: rgba(236,230,214,.3); }
+.p03-reel .bar::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #c8321e; }
+deck-root > [active] .p03-reel .bar::before { animation: p03-bar 4.8s linear infinite; }
+@keyframes p03-bar { to { width: 100%; } }
+.p03-reelcrack { position: absolute; left: 62%; top: 44%; width: 1100px; aspect-ratio: 1; translate: -50% -50%; opacity: 0; pointer-events: none;
+  background: url('../assets/v2/el/crack_alpha.png') center / contain no-repeat; }
+/* au clic, la vidéo se fige et le verre casse */
+#bait-progres:has(.p03-stop.is-in) .p03-reel img, #bait-progres:has(.p03-stop.is-in) .p03-reel .bar::before { animation-play-state: paused; }
+#bait-progres:has(.p03-stop.is-in) .p03-reel { filter: saturate(.55) brightness(.85); }
+#bait-progres:has(.p03-stop.is-in) .p03-reelcrack { opacity: 1; }
+html.v3-still .p03-reel img { animation: none !important; }
+html.v3-still .p03-reel img:nth-child(3) { opacity: 1; }
+html.v3-still .p03-reel .bar::before { animation: none !important; width: 62%; }
+.p03-unity { display: flex; flex-direction: column; align-items: flex-end; }
+
+/* ── bait-3fps : « 3 fps » par saccades, puis la vitre casse ; trois plaques ── */
+.p03-lag { left: 0; right: 0; top: 280px; height: 480px; }
+.p03-lag .st { position: absolute; left: 0; top: -20px; --fs: 460px; margin: 0; }
+.p03-lag .g1 { opacity: .22; } .p03-lag .g2 { opacity: .11; } .p03-lag .g3 { opacity: .05; }
+deck-root > [active] .p03-lag .now { animation: p03-lag 4s steps(12, end) infinite; }
+deck-root > [active] .p03-lag .g1 { animation: p03-lag 4s steps(12, end) -3.667s infinite; }
+deck-root > [active] .p03-lag .g2 { animation: p03-lag 4s steps(12, end) -3.333s infinite; }
+deck-root > [active] .p03-lag .g3 { animation: p03-lag 4s steps(12, end) -3s infinite; }
+@keyframes p03-lag { from { left: 3%; } to { left: 45%; } }
+.p03-lagcrack { position: absolute; left: 70%; top: 45%; width: 900px; aspect-ratio: 1; translate: -50% -50%; opacity: 0; pointer-events: none;
+  background: url('../assets/v2/el/crack_alpha.png') center / contain no-repeat; }
+deck-root > [active] .p03-lagcrack { animation: p03-crash 4s steps(1, end) infinite; }
+@keyframes p03-crash { 0%, 84% { opacity: 0; } 85%, 100% { opacity: .9; } }
+html.v3-still .p03-lag .now { left: 36%; }
+html.v3-still .p03-lag .g1 { left: 31%; }
+html.v3-still .p03-lag .g2 { left: 26%; }
+html.v3-still .p03-lag .g3 { left: 21%; }
+html.v3-still .p03-lagcrack { animation: none !important; opacity: 0; }
+.p03-three { display: flex; align-items: flex-end; gap: 46px; z-index: 3; }
+
+/* ── gatekeeping : masse noire sur soleil, deux rubans, le conseil sur papier ── */
+.p03-gkmass { left: 50%; top: 40px; width: min(94%, 1700px); height: 520px; translate: -50% 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+.p03-gkmass .st { --fs: 230px; margin: 0; }
+.p03-gkmass .ug-small { --fs: 64px; }
+.p03-tape { left: -6%; right: -6%; height: 150px; z-index: 4; rotate: var(--rot, 0deg); }
+.p03-tape > .slap { position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate; }
+.p03-tape > .slap::before { content: ''; position: absolute; z-index: -1; inset: -9% -2.3% -19% -14%; background: #15130f;
+  -webkit-mask: url('../assets/v2/el/c05_t2_bar.png') 0 0 / 100% 100% no-repeat; mask: url('../assets/v2/el/c05_t2_bar.png') 0 0 / 100% 100% no-repeat; }
+.p03-tape .st { --fs: 84px; margin: 0; color: #ece6d6; }
+.p03-tape.red > .slap::before { background: #c8321e; }
+.p03-tape.red .st { color: #fff; }
+
+/* ── 9mm : deux cartes déchirées, tamponnées tant que les captures manquent ── */
+.p03-card { margin: 0; width: min(47%, 980px); aspect-ratio: 960 / 544; transform: rotate(var(--r, 0deg)); z-index: 2;
+  filter: drop-shadow(0 26px 40px rgba(0,0,0,.6)); }
+.p03-cardbody { position: absolute; inset: -4.3% -13% -3.2% -6%;
+  -webkit-mask: url('../assets/v2/el/c09_mass.png') 0 0 / 100% 100% no-repeat; mask: url('../assets/v2/el/c09_mass.png') 0 0 / 100% 100% no-repeat; }
+.p03-card.noir .p03-cardbody { background: #1b1916 url('../assets/v2/tex/noir_grunge.jpg') center / cover; }
+.p03-card.ocre .p03-cardbody { background: #d98a1c url('../assets/v2/tex/bg_ocre.jpg') center / cover; }
+.p03-card > img { position: absolute; left: 5%; top: 7%; width: 90%; height: 86%; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.p03-card > img:not([src]) { display: none; }
+.p03-stamp { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -7deg; margin: 0; padding: .2em .22em .06em;
+  border: 14px solid currentColor; color: #ece6d6; font-size: 200px; line-height: 1;
+  -webkit-mask: var(--wear-m) 0 0 / 520px auto repeat; mask: var(--wear-m) 0 0 / 520px auto repeat luminance; }
+.p03-card.ocre .p03-stamp { color: #15130f; rotate: 6deg; }
+.p03-stamp .st { font-size: 1em; color: inherit; }
+/* quand la capture arrive : elle remplit la carte, le tampon passe en coin */
+.p03-card:has(img[src]) .p03-stamp { left: 20px; top: auto; bottom: -10px; translate: 0 0; font-size: 76px; border-width: 7px;
+  background: #15130f; color: #ece6d6; }
+.p03-card.ocre:has(img[src]) .p03-stamp { background: var(--ug-ocre); color: #15130f; }

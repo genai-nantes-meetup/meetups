@@ -1,0 +1,498 @@
+/* ════════════════════════════════════════════════════════════════
+   thug2-acte · l'acte THUG2 du talk « Le port impossible » (v3, 03.12, revue design 40-50)
+   Se charge APRÈS thug-riso.css, thug-v2.css, thug-v2-usure.css, thug-v3.css.
+   Grammaire du trailer THUG2 (poc v8) : feuille crème dans un cadre noir déchiré, titres condensés usés
+   (Antonio 700 + masque mask_L), orange riso et encre noire, JAMAIS de rouge. Les objets sont les vrais
+   éléments riso du trailer (assets/t2/) : carte noire, cases cochées, mains au tampon et au crayon, craie,
+   machine, scotch FRAGILE, Vita riso. Le gameplay passe en plein cadre, une image sur deux.
+   Les captures du port restent en couleurs d'origine. Classes préfixées t2-, slides t2-*.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── La feuille ─────────────────────────────────────────────────── */
+deck-root > .t2p { background: var(--rz-paper) url('../assets/papier.png') center / cover; color: var(--rz-ink);
+  font-family: 'Archivo', sans-serif; overflow: hidden; contain: paint; }
+deck-root > .t2p > :not(deck-notes) { position: absolute; }
+/* cadre noir déchiré, sur les quatre bords (bords du trailer) */
+.t2-frame { inset: 0; pointer-events: none; z-index: 30;
+  background: url('../assets/bord_dechire_haut.png') center top / 100% 96px no-repeat,
+              url('../assets/bord_dechire_bas.png') center bottom / 100% 96px no-repeat; }
+.t2-frame::before, .t2-frame::after { content: ''; position: absolute; width: 1080px; height: 80px; transform-origin: 0 0;
+  background: url('../assets/bord_dechire_haut.png') center top / 100% 100% no-repeat; }
+.t2-frame::before { left: 0; top: 100%; rotate: -90deg; }
+.t2-frame::after { left: 100%; top: 0; rotate: 90deg; }
+
+/* ── Typo : pochoir condensé usé (Antonio 700, masque d'usure L) ── */
+.t2-h { margin: 0; font: 700 var(--fs, 150px)/.9 'Antonio', sans-serif; text-transform: uppercase;
+  letter-spacing: .01em; color: var(--rz-ink); white-space: nowrap;
+  -webkit-mask: url('../assets/t2/usure.png') var(--mx, 0px) var(--my, 0px) / 1100px auto repeat;
+  mask: url('../assets/t2/usure.png') var(--mx, 0px) var(--my, 0px) / 1100px auto repeat luminance;
+  /* le masque s'arrête à la boîte : on l'agrandit (accents en haut, virgules en bas) sans bouger la mise en page */
+  padding: .26em 0 .22em; margin: -.26em 0 -.22em; }
+.t2-h .o, .t2-o { color: var(--rz-orange); }
+.t2-h.o { color: var(--rz-orange); }
+.t2-h.p { color: var(--rz-paper); }
+/* étiquette d'avis : Archivo étroite, très grasse, espacée (bible § 4.4) */
+.t2-s { margin: 0; font: 850 var(--fs, 36px)/1.1 'Archivo', sans-serif; font-stretch: 82%; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--rz-ink); white-space: nowrap; }
+.t2-s .o { color: var(--rz-orange); }
+.t2-s.p { color: var(--rz-paper); }
+
+/* ── Bande usée (orange, ou noire .k au texte crème) ── */
+.t2-bd { position: relative; display: inline-block; padding: .22em .42em .1em; rotate: var(--rot, -1.2deg); isolation: isolate; }
+.t2-bd::before { content: ''; position: absolute; inset: 0 -.15em; z-index: -1; background: var(--bd, var(--rz-orange));
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') var(--mx, 0px) 0 / 1100px auto repeat; mask: url('../assets/v2/tex/mask_M.png') var(--mx, 0px) 0 / 1100px auto repeat luminance;
+  clip-path: polygon(0 6%, 3% 0, 22% 4%, 41% 0, 63% 5%, 82% 1%, 100% 4%, 99% 96%, 76% 100%, 55% 95%, 33% 100%, 12% 96%, 1% 100%); }
+.t2-bd.k::before { --bd: var(--rz-ink); }
+.t2-bd.k > .t2-h { color: var(--rz-paper); }
+.t2-bd.k > .t2-h .o { color: var(--rz-orange); }
+
+/* ── Rature au feutre ─────────────────────────────────────────── */
+.t2-strike { position: relative; display: inline-block; }
+.t2-strike > svg { position: absolute; left: -4%; top: 38%; width: 108%; height: 36%; overflow: visible; pointer-events: none; }
+.t2-strike path { fill: none; stroke: var(--sk, var(--rz-ink)); stroke-width: var(--sw, 16); stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; }
+.t2-strike > svg { clip-path: inset(-50% 100% -50% -2%); }
+deck-root > [active] .t2-strike:not(.t2-onclick) > svg, .is-in .t2-strike > svg, .t2-strike.is-in > svg {
+  animation: t2-draw var(--dur, 380ms) steps(10, end) var(--d, 0ms) both; }
+@keyframes t2-draw { to { clip-path: inset(-50% -2% -50% -2%); } }
+html.v3-still .t2-strike > svg { clip-path: none; animation: none; }
+html.v3-still [data-click]:not(.is-in) .t2-strike.t2-onclick > svg { clip-path: inset(-50% 100% -50% -2%); }
+
+/* ── Mouvements du trailer ──────────────────────────────────────── */
+deck-root > [active] .t2-slam, .is-in .t2-slam, .t2-slam.is-in { animation: t2-slam 140ms cubic-bezier(.1,.7,.2,1) var(--d, 0ms) both; }
+@keyframes t2-slam { from { scale: 1.4; opacity: 0; } 25% { opacity: 1; } to { scale: 1; opacity: 1; } }
+deck-root > [active] .t2-wipe, .is-in .t2-wipe, .t2-wipe.is-in { animation: t2-wipe 260ms steps(8, end) var(--d, 0ms) both; }
+@keyframes t2-wipe { from { clip-path: inset(-60% 100% -60% -8%); } to { clip-path: inset(-60% -8% -60% -8%); } }
+deck-root > [active] .t2-pop, .is-in .t2-pop, .t2-pop.is-in { animation: t2-pop 1ms linear var(--d, 0ms) both; }
+@keyframes t2-pop { from { opacity: 0; } to { opacity: 1; } }
+/* entrée par le bas (feuille qui sort de la machine), par crans */
+deck-root > [active] .t2-rise:not(.t2-onclick), .is-in .t2-rise, .t2-rise.is-in { animation: t2-rise-in var(--dur, 420ms) steps(7, end) var(--d, 0ms) both; }
+@keyframes t2-rise-in { from { translate: var(--tx, 0) var(--from-y, 110%); } to { translate: var(--tx, 0) 0; } }
+/* entrée par la droite (carte qu'on pose), par crans */
+deck-root > [active] .t2-slide:not(.t2-onclick), .is-in .t2-slide, .t2-slide.is-in { animation: t2-slide-in var(--dur, 360ms) steps(6, end) var(--d, 0ms) both; }
+@keyframes t2-slide-in { from { translate: 110% 0; } to { translate: 0 0; } }
+/* secousse du cadre à l'impact d'un tampon */
+deck-root > [active] .t2-shake:not(.t2-onclick), .is-in .t2-shake, .t2-shake.is-in { animation: t2-shake 130ms steps(4, end) var(--d, 0ms) both; }
+@keyframes t2-shake { 0% { translate: 6px -4px; } 33% { translate: -6px 3px; } 66% { translate: 3px 5px; } 100% { translate: 0 0; } }
+html.v3-still .t2-rise, html.v3-still .t2-shake, html.v3-still .t2-slide { animation: none !important; }
+
+/* ── Plein cadre gameplay (couleurs d'origine) ── */
+.t2-full { margin: 0; overflow: hidden; background: #000; }
+.t2-full video, .t2-full img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* dézoom lent : le jeu « respire » sous le texte */
+deck-root > [active] .t2-full.push video { animation: t2-push var(--pd, 8s) linear both; }
+@keyframes t2-push { from { scale: var(--p0, 1.08); } to { scale: var(--p1, 1); } }
+html.v3-still .t2-full.push video { animation: none; scale: var(--p1, 1); }
+/* bord déchiré vertical d'un demi-cadre (gauche .t2-tear-l, droite .t2-tear-r) */
+.t2-tear-l { -webkit-mask: url('../assets/t2/dechire_v.png') left top / 90px 100% no-repeat, linear-gradient(#000,#000) 88px 0 / 100% 100% no-repeat;
+  mask: url('../assets/t2/dechire_v.png') left top / 90px 100% no-repeat, linear-gradient(#000,#000) 88px 0 / 100% 100% no-repeat; }
+.t2-tear-r { -webkit-mask: url('../assets/t2/dechire_v_r.png') right top / 90px 100% no-repeat, linear-gradient(#000,#000) -88px 0 / 100% 100% no-repeat;
+  mask: url('../assets/t2/dechire_v_r.png') right top / 90px 100% no-repeat, linear-gradient(#000,#000) -88px 0 / 100% 100% no-repeat; }
+
+/* ── Capture scotchée (couleurs d'origine) ──────────────────────── */
+.t2-shot { margin: 0; background: #fbfaf7; padding: 12px; rotate: var(--r, 0deg); box-shadow: 0 16px 30px rgba(35,31,32,.25); }
+.t2-shot img, .t2-shot video { display: block; width: 100%; height: auto; }
+.t2-shot .rz-tape { z-index: 2; }
+
+/* ── La carte noire du trailer (texture riso, bords irréguliers) ── */
+.t2-card { background: url('../assets/t2/carte_noire.png') center / 100% 100% no-repeat; color: var(--rz-paper);
+  filter: drop-shadow(0 18px 26px rgba(35,31,32,.35)); }
+.t2-card.cadre { background-image: url('../assets/t2/carte_cadre.png'); }
+.t2-card > * { position: absolute; }
+.t2-card .t2-h { color: var(--rz-paper); }
+.t2-card .t2-h.o, .t2-card .t2-h .o { color: var(--rz-orange); }
+
+/* ── Liste à cocher (cases de la carte ALL LEVELS) ── */
+.t2-check { display: grid; grid-template-columns: var(--cb, 92px) 1fr auto; column-gap: 34px; align-items: center; }
+.t2-check + .t2-check { margin-top: var(--gap, 26px); }
+.t2-check .cb { position: relative; width: var(--cb, 92px); aspect-ratio: 104 / 112; background: url('../assets/t2/case_vide.png') center / 100% 100%; }
+.t2-check .cb::after { content: ''; position: absolute; inset: 0; background: url('../assets/t2/case_cochee.png') center / 100% 100%; opacity: 0; }
+.t2-check .nm { margin: -.26em 0 -.22em; padding: .26em 0 .22em; font: 700 var(--fs, 84px)/.95 'Antonio', sans-serif; text-transform: uppercase; color: var(--rz-paper); white-space: nowrap; letter-spacing: .01em;
+  -webkit-mask: url('../assets/t2/usure.png') 0 0 / 1100px auto repeat; mask: url('../assets/t2/usure.png') 0 0 / 1100px auto repeat luminance; }
+.t2-check .nm .o { color: var(--rz-orange); }
+.t2-check .sc { margin: 0; font: 700 var(--fs, 84px)/.95 'Antonio', sans-serif; color: var(--rz-orange); white-space: nowrap; }
+/* la coche se pose à son tour (--k), à l'arrivée ou au clic */
+/* au clic : un marqueur .t2-mark[data-click] posé juste avant la liste (la liste reste visible, cases vides) */
+.t2-mark { display: none; }
+.t2-mark.is-in ~ .t2-checks .cb::after, deck-root > [active] .t2-checks.go .cb::after {
+  animation: t2-pop 1ms linear calc(var(--d, 300ms) + var(--k, 0) * var(--step, 420ms)) both; }
+.t2-check.is-in .cb::after { animation: t2-pop 1ms linear var(--d, 250ms) both; }
+html.v3-still .t2-check .cb::after { opacity: 1; animation: none; }
+html.v3-still .t2-mark:not(.is-in) ~ .t2-checks .cb::after, html.v3-still [data-click]:not(.is-in).t2-check .cb::after { opacity: 0; }
+
+/* ── La main au crayon (pointe en bas à gauche du dessin) ── */
+.t2-pencil { width: var(--w, 760px); aspect-ratio: 1100 / 740; background: url('../assets/t2/main_crayon.png') center / 100% 100% no-repeat;
+  pointer-events: none; opacity: 0; z-index: 8; }
+deck-root > [active] .t2-pencil.go, .is-in .t2-pencil, .t2-pencil.is-in { animation: var(--anim, t2-pencil-4) var(--pdur, 1900ms) steps(var(--ps, 16), end) var(--d, 200ms) forwards; }
+@keyframes t2-pencil-4 { 0% { opacity: 1; translate: 30% -40%; } 14% { translate: 0 0; } 34% { translate: 0 var(--row, 120px); }
+  56% { translate: 0 calc(var(--row, 120px) * 2); } 78% { translate: 0 calc(var(--row, 120px) * 3); } 90% { opacity: 1; translate: 0 calc(var(--row, 120px) * 3); }
+  100% { opacity: 0; translate: 50% calc(var(--row, 120px) * 3 - 40%); } }
+/* rature : la main glisse de gauche à droite sur la longueur du trait */
+@keyframes t2-pencil-strike { 0% { opacity: 1; translate: 0 -30%; } 15% { translate: 0 0; } 75% { translate: var(--len, 400px) 0; opacity: 1; } 99% { opacity: 1; } 100% { translate: calc(var(--len, 400px) + 30%) -40%; opacity: 0; } }
+html.v3-still .t2-pencil { display: none; }
+
+/* ── Tampon orange plaqué par la main du trailer ─────────────── */
+/* l'empreinte : capitales condensées, double cadre orange usé, rotation */
+.t2-stamp { display: inline-block; padding: .12em .3em .04em; border: .08em solid var(--rz-orange); outline: .03em solid var(--rz-orange); outline-offset: .07em;
+  font: 700 var(--fs, 140px)/.9 'Antonio', sans-serif; text-transform: uppercase; color: var(--rz-orange); white-space: nowrap; letter-spacing: .02em;
+  rotate: var(--rot, -8deg); mix-blend-mode: multiply;
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') var(--mx, 0px) 0 / 700px auto repeat; mask: url('../assets/v2/tex/mask_M.png') var(--mx, 0px) 0 / 700px auto repeat luminance; }
+.t2-stamp.k { color: var(--rz-ink); border-color: var(--rz-ink); outline-color: var(--rz-ink); }
+.t2-stampset { pointer-events: none; }
+.t2-stampset > .t2-stamp { position: relative; opacity: 0; }
+/* la main : son tampon est en bas à gauche du dessin ; elle arrive d'en haut à droite, frappe, repart */
+.t2-stampset > .hand { position: absolute; left: var(--hx, 40%); top: var(--hy, -120%); width: var(--hw, 620px); aspect-ratio: 1000 / 732;
+  background: url('../assets/t2/main_tampon.png') center / 100% 100% no-repeat; opacity: 0; }
+deck-root > [active] .t2-stampset.go > .hand, .is-in .t2-stampset > .hand, .t2-stampset.is-in > .hand { animation: t2-hand 760ms steps(1, end) var(--d, 0ms) forwards; }
+deck-root > [active] .t2-stampset.go > .t2-stamp, .is-in .t2-stampset > .t2-stamp, .t2-stampset.is-in > .t2-stamp { animation: t2-ink 760ms steps(1, end) var(--d, 0ms) both; }
+@keyframes t2-hand { 0% { opacity: 1; translate: 34% -38%; scale: 1.12; } 12% { translate: 16% -18%; scale: 1.06; } 24% { translate: 0 0; scale: 1; }
+  52% { translate: 0 0; opacity: 1; } 64% { translate: 22% -26%; scale: 1.05; opacity: 1; } 76% { translate: 50% -70%; opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes t2-ink { 0%, 23% { opacity: 0; } 24% { opacity: 1; scale: 1.06; } 30%, 100% { opacity: 1; scale: 1; } }
+html.v3-still .t2-stampset > .hand { display: none; }
+html.v3-still .t2-stampset > .t2-stamp { opacity: 1; animation: none; }
+html.v3-still [data-click]:not(.is-in) .t2-stampset > .t2-stamp { opacity: 0; }
+
+/* ── Cercle à la craie (3 images de tracé, puis il « bout ») ── */
+.t2-chalk { width: var(--w, 420px); aspect-ratio: 232 / 151; pointer-events: none; background: var(--chalk, var(--rz-paper));
+  -webkit-mask: url('../assets/t2/craie_0170.png') center / 100% 100% no-repeat; mask: url('../assets/t2/craie_0170.png') center / 100% 100% no-repeat; opacity: 0; }
+.t2-chalk.o { --chalk: var(--rz-orange); }
+deck-root > [active] .t2-chalk.go, .is-in .t2-chalk, .t2-chalk.is-in { opacity: 1;
+  animation: t2-chalk-draw 240ms steps(1, end) var(--d, 0ms) both, t2-chalk-boil 330ms steps(1, end) calc(var(--d, 0ms) + 240ms) infinite; }
+@keyframes t2-chalk-draw { 0% { -webkit-mask-image: url('../assets/t2/craie_0168.png'); mask-image: url('../assets/t2/craie_0168.png'); }
+  33% { -webkit-mask-image: url('../assets/t2/craie_0169.png'); mask-image: url('../assets/t2/craie_0169.png'); }
+  66%, 100% { -webkit-mask-image: url('../assets/t2/craie_0170.png'); mask-image: url('../assets/t2/craie_0170.png'); } }
+@keyframes t2-chalk-boil { 0% { -webkit-mask-image: url('../assets/t2/craie_0170.png'); mask-image: url('../assets/t2/craie_0170.png'); }
+  33% { -webkit-mask-image: url('../assets/t2/craie_0173.png'); mask-image: url('../assets/t2/craie_0173.png'); }
+  66%, 100% { -webkit-mask-image: url('../assets/t2/craie_0176.png'); mask-image: url('../assets/t2/craie_0176.png'); } }
+html.v3-still .t2-chalk { animation: none !important; opacity: 1; }
+html.v3-still [data-click]:not(.is-in) .t2-chalk { opacity: 0; }
+
+/* ── Trait de crayon gras (rature) : vrai trait du trailer ── */
+.t2-bar { height: var(--h, 26px); background: var(--c, var(--rz-ink)); pointer-events: none;
+  -webkit-mask: url('../assets/t2/trait_crayon.png') center / 100% 100% no-repeat; mask: url('../assets/t2/trait_crayon.png') center / 100% 100% no-repeat;
+  clip-path: inset(-20% 100% -20% 0); }
+.t2-bar.o { --c: var(--rz-orange); -webkit-mask-image: url('../assets/t2/trait_orange.png'); mask-image: url('../assets/t2/trait_orange.png'); }
+deck-root > [active] .t2-bar.go, .t2-bar.is-in { animation: t2-bar var(--dur, 360ms) steps(9, end) var(--d, 0ms) both; }
+@keyframes t2-bar { to { clip-path: inset(-20% 0 -20% 0); } }
+html.v3-still .t2-bar { clip-path: none; animation: none; }
+html.v3-still .t2-bar[data-click]:not(.is-in) { clip-path: inset(-20% 100% -20% 0); }
+
+/* ── Ruban de chantier orange et noir (EN PAUSE) ── */
+.t2-ribbon { display: flex; align-items: center; gap: .6em; padding: .2em 0 .14em; width: var(--w, 2800px); overflow: hidden;
+  background: var(--rz-orange); color: var(--rz-ink); font: 700 var(--fs, 110px)/1 'Antonio', sans-serif; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap;
+  rotate: var(--rot, -9deg); transform-origin: 0 50%;
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') 0 0 / 900px auto repeat; mask: url('../assets/v2/tex/mask_M.png') 0 0 / 900px auto repeat luminance; }
+.t2-ribbon::before, .t2-ribbon::after { content: ''; position: absolute; left: 0; right: 0; height: .13em; background: repeating-linear-gradient(-45deg, var(--rz-ink) 0 .22em, transparent .22em .44em); }
+.t2-ribbon::before { top: 0; } .t2-ribbon::after { bottom: 0; }
+.t2-ribbon > span { flex: none; }
+.t2-ribbon > i { flex: none; width: .3em; height: .3em; background: var(--rz-ink); rotate: 45deg; }
+.t2-ribbon-wrap { filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); pointer-events: none; }
+deck-root > [active] .t2-ribbon.go, .is-in .t2-ribbon, .t2-ribbon.is-in { animation: t2-unroll 400ms steps(8, end) var(--d, 0ms) both; }
+@keyframes t2-unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+html.v3-still .t2-ribbon { animation: none; }
+
+/* ── Compteur à volets (chiffres en CSS, roulés par crans), dans sa caisse vissée ── */
+.t2-flip { position: relative; display: inline-flex; gap: var(--gap, 10px); padding: var(--pad, 16px); background: var(--rz-ink);
+  border-radius: 14px; box-shadow: 0 14px 28px rgba(35,31,32,.3); vertical-align: top; }
+/* les quatre vis de la caisse du numérateur du trailer */
+.t2-flip::before { content: ''; position: absolute; inset: 6px; pointer-events: none;
+  background: radial-gradient(circle, #cfcac0 0 3px, transparent 4px) 0 0 / 10px 10px no-repeat, radial-gradient(circle, #cfcac0 0 3px, transparent 4px) 100% 0 / 10px 10px no-repeat,
+              radial-gradient(circle, #cfcac0 0 3px, transparent 4px) 0 100% / 10px 10px no-repeat, radial-gradient(circle, #cfcac0 0 3px, transparent 4px) 100% 100% / 10px 10px no-repeat; }
+.t2-flip > i { position: relative; display: block; width: .64em; height: 1em; overflow: clip; font: 700 var(--fs, 200px)/1 'Antonio', sans-serif;
+  font-style: normal; background: var(--rz-orange); color: var(--rz-ink); }
+.t2-flip > i.sep { width: auto; background: none; color: var(--rz-orange); padding: 0 .04em; }
+.t2-flip > i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: rgba(35,31,32,.55); }
+.t2-flip > i.sep::after { display: none; }
+.t2-flip > i > b { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; font-weight: 700;
+  translate: 0 calc(var(--to) * -1em); height: 1em; }
+.t2-flip > i > b::before { content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  white-space: pre; display: block; line-height: 1; text-align: center; }
+deck-root > [active] .t2-flip:not(.t2-onclick) > i > b,
+.is-in .t2-flip.t2-onclick > i > b, .t2-flip.t2-onclick.is-in > i > b {
+  animation: t2-roll var(--dur, 1300ms) steps(var(--n, 12), end) calc(var(--d, 250ms) + var(--k, 0) * 90ms) both; }
+@keyframes t2-roll { from { translate: 0 calc(var(--from) * -1em); } to { translate: 0 calc(var(--to) * -1em); } }
+/* étiquette FPS dans la caisse, comme le numérateur du trailer */
+.t2-flip > em { display: grid; place-items: center; padding: 0 .1em; background: var(--rz-orange); color: var(--rz-ink);
+  font: 700 calc(var(--fs, 200px) * .56)/1 'Antonio', sans-serif; font-style: normal; letter-spacing: .02em; }
+
+/* ── La transition riso du trailer : l'encre orange monte, la feuille suit ── */
+.t2-riso { inset: 0; z-index: 25; pointer-events: none; }
+.t2-riso > .ink, .t2-riso > .sheet { position: absolute; left: 0; right: 0; top: -60px; bottom: 0; }
+.t2-riso > .ink { background: var(--rz-orange);
+  -webkit-mask: url('../assets/bord_dechire_bas.png') center top / 100% 110px no-repeat, linear-gradient(#000, #000) 0 108px / 100% 100% no-repeat;
+  mask: url('../assets/bord_dechire_bas.png') center top / 100% 110px no-repeat, linear-gradient(#000, #000) 0 108px / 100% 100% no-repeat; }
+.t2-riso > .ink::after { content: ''; position: absolute; inset: 0; background: url('../assets/v2/tex/mask_M.png') center / 1200px auto; mix-blend-mode: multiply; opacity: .35; }
+.t2-riso > .sheet { background: var(--rz-paper) url('../assets/papier.png') center / cover; pointer-events: auto;
+  -webkit-mask: url('../assets/bord_dechire_bas.png') 30% top / 100% 110px no-repeat, linear-gradient(#000, #000) 0 108px / 100% 100% no-repeat;
+  mask: url('../assets/bord_dechire_bas.png') 30% top / 100% 110px no-repeat, linear-gradient(#000, #000) 0 108px / 100% 100% no-repeat; }
+.t2-riso > .sheet > * { position: absolute; }
+.is-in .t2-riso > .ink, .t2-riso.is-in > .ink { animation: t2-rise 300ms steps(7, end) both; }
+.is-in .t2-riso > .sheet, .t2-riso.is-in > .sheet { animation: t2-rise 300ms steps(7, end) 120ms both; }
+@keyframes t2-rise { from { translate: 0 calc(100% + 60px); } to { translate: 0 0; } }
+html.v3-still .t2-riso > * { animation: none !important; }
+
+/* ── Listing d'assembleur sur la carte noire : il coule ── */
+.t2-asm { overflow: hidden; }
+.t2-asm pre { margin: 0; font: 600 var(--fs, 30px)/1.42 'UG Mono', monospace; color: rgba(243,241,236,.92); white-space: pre; font-variant-ligatures: none; }
+.t2-asm .ad { color: rgba(243,241,236,.45); }
+.t2-asm .op { color: var(--rz-orange); }
+.t2-asm .hl { background: var(--rz-orange); color: var(--rz-ink); padding: 0 .2em; }
+deck-root > [active] .t2-asm .roll { animation: t2-scroll var(--sd, 14s) linear infinite; }
+@keyframes t2-scroll { from { translate: 0 0; } to { translate: 0 -50%; } }
+html.v3-still .t2-asm .roll { animation: none; }
+deck-root > [active] .t2-asm .hl { animation: t2-blink 520ms steps(2, end) 500ms 2 both; }
+@keyframes t2-blink { 50% { background: transparent; color: var(--rz-orange); } }
+/* 405 cases, une par fonction manquante : remplies en rafale, dans le désordre */
+.t2-grid { display: grid; grid-template-columns: repeat(27, 1fr); gap: 5px;
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') 0 0 / 700px auto repeat; mask: url('../assets/v2/tex/mask_M.png') 0 0 / 700px auto repeat luminance; }
+.t2-grid > i { display: block; aspect-ratio: 1; background: transparent; border: 3px solid rgba(35,31,32,.5); }
+.t2-grid > i.f { border-color: var(--rz-ink); background: var(--rz-orange); }
+.is-in .t2-grid > i.f, .t2-grid.is-in > i.f { animation: t2-cell 1ms linear calc(var(--d, 200ms) + var(--r, 0) * 1400ms) both; }
+@keyframes t2-cell { from { background: transparent; border-color: rgba(35,31,32,.5); } to { background: var(--rz-orange); border-color: var(--rz-ink); } }
+
+/* ── Mains plein cadre (le moment waouh) : l'écran monte vers 1000 px, léger push-in ── */
+.t2-hands { position: absolute; left: 50%; bottom: -150px; translate: -50% 0; height: 1290px; aspect-ratio: 1919 / 1080; }
+.t2-hands .scr { position: absolute; left: 28.71%; top: 19.91%; width: 42.47%; height: 43.70%; overflow: hidden; background: #000; border-radius: 6px; }
+.t2-hands .scr video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t2-hands .riso { position: absolute; inset: 0; background: url('../assets/v2/el/mains_vita_riso.png') center / 100% 100% no-repeat; }
+deck-root > [active] .t2-hands { animation: t2-zoom 110ms cubic-bezier(.1,.7,.2,1) both, t2-pushin 6s linear 110ms both; }
+@keyframes t2-zoom { from { scale: 1.5; opacity: 0; } 20% { opacity: 1; } to { scale: 1; opacity: 1; } }
+@keyframes t2-pushin { from { scale: 1; } to { scale: 1.04; } }
+html.v3-still .t2-hands { animation: none; }
+
+/* la scène de 1600 px tient dans la feuille, même sur un canevas de 1680 (cadre déchiré compris) */
+.t2p .stage { transform-origin: 50% 0; scale: .93; }
+
+/* ── t2-moteur : le boot du port THUG2 en plein cadre, puis il recule et les trois jeux entrent ── */
+.t2-boot { margin: 0; left: 50%; top: 0; height: 1080px; aspect-ratio: 960 / 544; translate: -50% 0; transform-origin: 50% 4%;
+  transition: scale 520ms cubic-bezier(.2,.8,.2,1); }
+.t2-boot { mix-blend-mode: multiply; }  /* sur la figure : son échelle l'isole, la vidéo seule ne se mêlerait qu'à un fond vide */
+.t2-boot video { display: block; width: 100%; height: 100%; }
+/* la vidéo (t2-engine-boot-blanc) a son papier ramené au blanc pur : multipliée, elle se fond dans la feuille */
+.t2-done .t2-boot { scale: .5; }
+.t2-games { left: 50%; top: 540px; width: 1700px; height: 470px; margin-left: -850px; visibility: hidden; }
+.t2-done .t2-games { visibility: visible; animation: t2-rise-in 380ms steps(7, end) 400ms both; --from-y: 130%; }
+.t2-games > * { position: absolute; }
+.t2-games .t2-card { inset: 0; }
+.t2-games .g { position: absolute; top: 46px; width: 470px; rotate: var(--r, 0deg); }
+.t2-games .g img { display: block; width: 100%; aspect-ratio: 960 / 544; object-fit: cover; border: 8px solid #fbfaf7; box-shadow: 0 10px 20px rgba(0,0,0,.4); }
+.t2-games .g p { margin: 26px 0 0; text-align: center; }
+html.v3-still .t2-boot { transition: none; }
+html.v3-still .t2-done .t2-games { animation: none; }
+
+/* ── t2-methode : la recette (code flou, sur papier) contre le plat (assembleur, carte noire) ── */
+.t2-paper { background: #fbfaf7; box-shadow: 0 18px 30px rgba(35,31,32,.22); }
+.t2-paper > * { position: absolute; }
+.t2-blur pre { margin: 0; font: 500 25px/1.5 'UG Mono', monospace; color: var(--rz-ink); white-space: pre; filter: blur(3.6px); opacity: .7; }
+.t2-blur .k { color: #b85200; }
+
+/* ── t2-niveaux : mur de vraies captures, une case cochée par niveau, en rafale ── */
+.t2-wall { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 12px; }
+.t2-tile { position: relative; margin: 0; overflow: hidden; background: #000; }
+.t2-tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.t2-tile > .t2-bd { position: absolute; left: 26px; bottom: 30px; --rot: -2deg; }
+.t2-tile.up > .t2-bd { bottom: auto; top: 34px; }
+.t2-tile > .t2-bd .t2-h { --fs: 58px; }
+.t2-tile > .cb { position: absolute; right: 26px; bottom: 30px; width: 80px; aspect-ratio: 104 / 112; background: url('../assets/t2/case_vide.png') center / 100% 100%;
+  box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+.t2-tile.up > .cb, .t2-tile.more > .cb { bottom: auto; top: 30px; }
+.t2-tile > .cb::after { content: ''; position: absolute; inset: 0; background: url('../assets/t2/case_cochee.png') center / 100% 100%; opacity: 0; }
+deck-root > [active] .t2-tile > .cb::after { animation: t2-pop 1ms linear calc(900ms + var(--k, 0) * 170ms) both; }
+html.v3-still .t2-tile > .cb::after { opacity: 1; animation: none; }
+.t2-tile.more { background: none; overflow: visible; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.t2-tile.more > .t2-card { position: absolute; inset: 0; }
+.t2-tile.more > p { position: relative; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   v2 restaurée (42, 44, 45, 48, 49) : plus lisible que la refonte v3, d'après Louis.
+   Classes t2o-* (aucune collision avec la v3). Retouches légères seulement :
+   titres en Antonio (taille ×1,3 pour garder la largeur), plus de rouge, petits textes agrandis.
+   ════════════════════════════════════════════════════════════════ */
+/* ── Typo ───────────────────────────────────────────────────────── */
+/* titres : capitales larges, encre noire nette, grain d'encre très fin */
+.t2o-h { margin: 0; font: 900 var(--fs, 120px)/.92 'Archivo', sans-serif; font-stretch: var(--wd, 116%); text-transform: uppercase;
+  letter-spacing: .02em; color: var(--rz-ink); white-space: nowrap;
+  -webkit-mask: url('../assets/v2/tex/mask_F.png') 0 0 / 900px auto repeat; mask: url('../assets/v2/tex/mask_F.png') 0 0 / 900px auto repeat luminance; }
+.t2o-h .o, .t2o-o { color: var(--rz-orange); }
+.t2o-h.o { color: var(--rz-orange); }
+.t2o-h.p { color: var(--rz-paper); }
+/* étiquette d'avis : Archivo étroite, très grasse, espacée */
+.t2o-s { margin: 0; font: 850 var(--fs, 36px)/1.1 'Archivo', sans-serif; font-stretch: 82%; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--rz-ink); white-space: nowrap; }
+.t2o-s .o { color: var(--rz-orange); }
+/* filet noir */
+.t2o-rule { height: 5px; background: var(--rz-ink); }
+
+/* ── Bande orange usée (le texte reste net, seule la bande s'use) ── */
+.t2o-bd { position: relative; display: inline-block; padding: .16em .5em .1em; rotate: var(--rot, -1.2deg); isolation: isolate; }
+.t2o-bd::before { content: ''; position: absolute; inset: 0 -.15em; z-index: -1; background: var(--bd, var(--rz-orange));
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') var(--mx, 0px) 0 / 1100px auto repeat; mask: url('../assets/v2/tex/mask_M.png') var(--mx, 0px) 0 / 1100px auto repeat luminance;
+  clip-path: polygon(0 6%, 3% 0, 22% 4%, 41% 0, 63% 5%, 82% 1%, 100% 4%, 99% 96%, 76% 100%, 55% 95%, 33% 100%, 12% 96%, 1% 100%); }
+.t2o-bd.k::before { --bd: var(--rz-ink); }
+.t2o-bd > .t2o-h { -webkit-mask: none; mask: none; }
+
+/* ── Rature au feutre (liste des étapes du trailer) ─────────────── */
+.t2o-strike { position: relative; display: inline-block; }
+.t2o-strike > svg { position: absolute; left: -4%; top: 34%; width: 108%; height: 40%; overflow: visible; pointer-events: none; }
+.t2o-strike path { fill: none; stroke: var(--sk, var(--rz-ink)); stroke-width: var(--sw, 16); stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; }
+/* le feutre passe de gauche à droite, par crans */
+.t2o-strike > svg { clip-path: inset(-50% 100% -50% -2%); }
+deck-root > [active] .t2o-strike:not(.t2-onclick) > svg, .is-in .t2o-strike > svg, .t2o-strike.is-in > svg {
+  animation: t2o-draw var(--dur, 380ms) steps(10, end) var(--d, 0ms) both; }
+@keyframes t2o-draw { to { clip-path: inset(-50% -2% -50% -2%); } }
+html.v3-still .t2o-strike > svg { clip-path: none; animation: none; }
+
+/* ── Mouvements du trailer ──────────────────────────────────────── */
+deck-root > [active] .t2o-slam, .is-in .t2o-slam, .t2o-slam.is-in { animation: t2o-slam 120ms cubic-bezier(.1,.7,.2,1) var(--d, 0ms) both; }
+@keyframes t2o-slam { from { scale: 1.4; opacity: 0; } 25% { opacity: 1; } to { scale: 1; opacity: 1; } }
+deck-root > [active] .t2o-wipe, .is-in .t2o-wipe, .t2o-wipe.is-in { animation: t2o-wipe 260ms steps(8, end) var(--d, 0ms) both; }
+@keyframes t2o-wipe { from { clip-path: inset(-30% 100% -30% -8%); } to { clip-path: inset(-30% -8% -30% -8%); } }
+deck-root > [active] .t2o-pop, .is-in .t2o-pop, .t2o-pop.is-in { animation: t2o-pop 1ms linear var(--d, 0ms) both; }
+@keyframes t2o-pop { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Capture scotchée (couleurs d'origine) ──────────────────────── */
+.t2o-shot { margin: 0; background: #fbfaf7; padding: 12px; rotate: var(--r, 0deg); box-shadow: 0 16px 30px rgba(35,31,32,.25); }
+.t2o-shot img, .t2o-shot video { display: block; width: 100%; height: auto; }
+.t2o-shot .rz-tape { z-index: 2; }
+
+/* ── Compteur à volets (chiffres en CSS, roulés par crans) ─────── */
+.t2o-flip { display: inline-flex; gap: var(--gap, 10px); padding: var(--pad, 16px); background: var(--rz-ink);
+  border-radius: 14px; box-shadow: 0 14px 28px rgba(35,31,32,.25); vertical-align: top; }
+.t2o-flip > i { position: relative; display: block; width: .64em; height: 1em; overflow: clip; font: 700 var(--fs, 200px)/1 'Antonio', sans-serif;
+  font-style: normal; background: var(--rz-orange); color: var(--rz-ink); }
+.t2o-flip > i.sep { width: auto; background: none; color: var(--rz-orange); padding: 0 .04em; }
+.t2o-flip > i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: rgba(35,31,32,.55); }
+.t2o-flip > i.sep::after { display: none; }
+.t2o-flip > i > b { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; font-weight: 700;
+  translate: 0 calc(var(--to) * -1em); height: 1em; }
+.t2o-flip > i > b::before { content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  white-space: pre; display: block; line-height: 1; text-align: center; }
+deck-root > [active] .t2o-flip:not(.t2-onclick) > i > b,
+.is-in .t2o-flip.t2-onclick > i > b, .t2o-flip.t2-onclick.is-in > i > b {
+  animation: t2o-roll var(--dur, 1300ms) steps(var(--n, 12), end) calc(var(--d, 250ms) + var(--k, 0) * 90ms) both; }
+@keyframes t2o-roll { from { translate: 0 calc(var(--from) * -1em); } to { translate: 0 calc(var(--to) * -1em); } }
+
+/* ── Tampon plaqué par une main (E3 2004) ───────────────────────── */
+.t2o-stampset { width: var(--w, 900px); aspect-ratio: 1919 / 1080; pointer-events: none; }
+.t2o-stampset .hand { position: absolute; inset: 0; background: center / 100% 100% no-repeat; opacity: 0; }
+.t2o-stampset .hand.up { background-image: url('../assets/v2/el/stamp_raised.png'); }
+.t2o-stampset .hand.dn { background-image: url('../assets/v2/el/stamp_impact.png'); }
+.t2o-stampset .ink { position: absolute; left: 30%; top: 40%; width: 58%; opacity: 0; }
+deck-root > [active] .t2o-stampset.go .hand.up, .is-in .t2o-stampset .hand.up { animation: t2o-hand-up 900ms steps(1, end) var(--d, 0ms) both; }
+deck-root > [active] .t2o-stampset.go .hand.dn, .is-in .t2o-stampset .hand.dn { animation: t2o-hand-dn 900ms steps(1, end) var(--d, 0ms) both; }
+deck-root > [active] .t2o-stampset.go .ink, .is-in .t2o-stampset .ink { animation: t2o-ink 900ms steps(1, end) var(--d, 0ms) both; }
+@keyframes t2o-hand-up { 0% { opacity: 1; translate: 6% -14%; scale: 1.15; } 14% { opacity: 1; translate: 3% -6%; scale: 1.06; } 28%, 100% { opacity: 0; } }
+@keyframes t2o-hand-dn { 0%, 27% { opacity: 0; } 28%, 52% { opacity: 1; } 53%, 100% { opacity: 0; } }
+@keyframes t2o-ink { 0%, 27% { opacity: 0; } 28%, 100% { opacity: 1; } }
+html.v3-still .t2o-stampset .hand { display: none; }
+html.v3-still .t2o-stampset .ink { opacity: 1; }
+.t2o-imprint { display: grid; place-items: center; aspect-ratio: 1106 / 600; width: 100%;
+  background: url('../assets/tampon_vide_0deg.png') center / contain no-repeat; transform: rotate(var(--rot, -9deg)); }
+.t2o-imprint b { white-space: nowrap; font: 900 var(--fs, 110px)/.9 'Archivo', sans-serif; font-stretch: 100%; text-transform: uppercase; color: var(--rz-ink); letter-spacing: .01em; padding: .1em 0 .02em; }
+.t2o-imprint.or b { color: var(--rz-orange); }
+
+/* ── Colonnes THUG1 | THUG2 ─────────────────────────────────────── */
+.t2o-cols { display: grid; grid-template-columns: 1fr 6px 1fr; column-gap: 70px; }
+.t2o-cols > .bar { background: var(--rz-ink); }
+.t2o-step { display: grid; grid-template-columns: 70px 1fr; column-gap: 22px; align-items: center; margin-top: 26px; }
+.t2o-step .ar { font: 900 64px/1 'Archivo', sans-serif; color: var(--rz-orange); }
+
+/* ── Listing d'assembleur (illustration) ───────────────────────── */
+.t2o-asm { background: #fbfaf7; border: 6px solid var(--rz-ink); padding: 26px 34px; box-shadow: 0 18px 34px rgba(35,31,32,.22); }
+.t2o-asm pre { margin: 0; font: 600 30px/1.38 'UG Mono', monospace; color: var(--rz-ink); white-space: pre; font-variant-ligatures: none; }
+.t2o-asm .ad { color: rgba(35,31,32,.42); }
+.t2o-asm .op { color: #b85200; }
+.t2o-asm .hl { background: var(--rz-orange); color: var(--rz-ink); padding: 0 .2em; }
+/* 405 cases, une par fonction manquante */
+.t2o-grid { display: grid; grid-template-columns: repeat(27, 1fr); gap: 6px; }
+.t2o-grid > i { display: block; aspect-ratio: 1; background: transparent; border: 3px solid rgba(35,31,32,.55); }
+.t2o-grid > i.f { border-color: var(--rz-ink); background: var(--rz-orange); }
+.is-in .t2o-grid > i.f, .t2o-grid.is-in > i.f { animation: t2o-cell 1ms linear calc(var(--d, 200ms) + var(--k, 0) * 4ms) both; }
+@keyframes t2o-cell { from { background: transparent; border-color: rgba(35,31,32,.55); } to { background: var(--rz-orange); border-color: var(--rz-ink); } }
+
+/* ── Schéma du canard ──────────────────────────────────────────── */
+.t2o-row { display: grid; grid-template-columns: 280px auto; align-items: center; column-gap: 30px; padding: 34px 0; border-top: 5px solid var(--rz-ink); }
+.t2o-row:last-child { border-bottom: 5px solid var(--rz-ink); }
+.t2o-chain { display: flex; align-items: center; gap: 18px; }
+.t2o-chip { display: grid; place-items: center; height: 120px; padding: 0 34px; border: 6px solid var(--rz-ink); background: #fbfaf7;
+  font: 900 50px/1 'Archivo', sans-serif; font-stretch: 100%; text-transform: uppercase; color: var(--rz-ink); white-space: nowrap; }
+.t2o-chip.k { background: var(--rz-ink); color: var(--rz-paper); }
+.t2o-chip.on { background: var(--rz-orange); }
+.t2o-chip.off { border-style: dashed; color: rgba(35,31,32,.38); background: transparent; }
+.t2o-arrow { font: 900 64px/1 'Archivo', sans-serif; color: var(--rz-ink); }
+.t2o-arrow.o { color: var(--rz-orange); }
+.t2o-arrow.off { color: rgba(35,31,32,.3); }
+.t2o-ko { font: 900 120px/1 'Archivo', sans-serif; color: var(--rz-red); margin-left: 10px; }
+
+/* ── Le harnais : Mac → PC simulé → THUG2 ──────────────────────── */
+.t2o-mac .scr { position: absolute; inset: 0 0 56px 0; border: 10px solid var(--rz-ink); border-radius: 22px 22px 6px 6px; background: #fbfaf7; }
+.t2o-mac .base { position: absolute; left: -56px; right: -56px; bottom: 0; height: 56px; background: var(--rz-ink); border-radius: 0 0 40px 40px;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
+.t2o-vm { position: absolute; border: 6px dashed var(--rz-orange); background: rgba(238,112,0,.07); }
+.t2o-eng { position: absolute; background: var(--rz-orange); color: var(--rz-ink); display: grid; place-items: center; text-align: center; }
+.t2o-gear { width: 104px; height: 104px; border-radius: 50%; border: 16px dotted var(--rz-ink); }
+deck-root > [active] .t2o-gear { animation: t2o-spin 2.4s steps(12, end) infinite; }
+@keyframes t2o-spin { to { rotate: 360deg; } }
+html.v3-still .t2o-gear { animation: none !important; }
+.t2o-tests { display: grid; gap: 22px; }
+.t2o-test { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; column-gap: 24px; }
+.t2o-test .rz-box { width: 60px; height: 60px; border-color: var(--rz-ink); border-width: 7px; }
+.t2o-test .nm { font: 900 52px/1 'Archivo', sans-serif; font-stretch: 100%; text-transform: uppercase; color: var(--rz-ink); }
+.t2o-test .sc { font: 900 52px/1 'Archivo', sans-serif; font-stretch: 100%; color: var(--rz-orange); }
+.t2o-tick::after { opacity: 0; }
+deck-root > [active] .t2o-tick::after, .is-in .t2o-tick::after { animation: t2o-pop 1ms linear calc(var(--d, 0ms) + var(--k, 0) * 260ms) both; }
+html.v3-still .t2o-tick::after { opacity: 1; animation: none; }
+/* la citation : bulle de message sur papier blanc, bord noir */
+.t2o-quote { background: #fbfaf7; border: 7px solid var(--rz-ink); padding: 34px 44px 30px; box-shadow: 14px 14px 0 var(--rz-orange); rotate: var(--r, -1deg); }
+.t2o-quote p { margin: 0; font: 800 var(--fs, 60px)/1.14 'Archivo', sans-serif; font-stretch: 90%; color: var(--rz-ink); }
+.t2o-quote p .o { color: var(--rz-orange); }
+.t2o-quote small { display: block; margin-top: 18px; font: 850 30px/1 'Archivo', sans-serif; font-stretch: 82%; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-orange); }
+
+/* ── Liste des niveaux (affiche de la tournée) ─────────────────── */
+.t2o-levels { display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; }
+.t2o-lv { display: grid; grid-template-columns: 70px 200px 1fr 60px; column-gap: 24px; align-items: center; padding: 14px 0; border-top: 4px solid var(--rz-ink); }
+.t2o-lv .num { font: 700 50px/1 'Antonio', sans-serif; color: var(--rz-ink); }
+.t2o-lv img { width: 200px; height: 113px; object-fit: cover; display: block; border: 4px solid var(--rz-ink); }
+.t2o-lv .nm { font: 900 44px/1 'Archivo', sans-serif; font-stretch: 100%; text-transform: uppercase; color: var(--rz-ink); white-space: nowrap; }
+.t2o-lv .rz-box { width: 54px; height: 54px; border-width: 6px; border-color: var(--rz-ink); }
+.t2o-lv .rz-box.ok::after { left: 5px; top: 14px; width: 38px; height: 19px; border-left-width: 10px; border-bottom-width: 10px; }
+.t2o-lv.more .nm { color: var(--rz-orange); }
+.t2o-lv.more .ph { width: 200px; height: 113px; border: 4px dashed var(--rz-ink); box-sizing: border-box; }
+
+/* ── Réseau : la Vita, le serveur, les PC ──────────────────────── */
+.t2o-net .pc, .t2o-net .vt, .t2o-net .srv { position: absolute; display: grid; place-items: center; font: 900 40px/1 'Archivo', sans-serif;
+  font-stretch: 100%; text-transform: uppercase; color: var(--rz-ink); }
+.t2o-net .pc { width: 190px; height: 120px; border: 7px solid var(--rz-ink); background: #fbfaf7; }
+.t2o-net .vt { width: 260px; height: 124px; border: 7px solid var(--rz-ink); border-radius: 62px; background: var(--rz-orange); }
+.t2o-net .srv { width: 210px; height: 220px; background: var(--rz-ink); color: var(--rz-paper); font-size: 32px; }
+.t2o-wire { position: absolute; overflow: visible; pointer-events: none; }
+.t2o-wire path, .t2o-wire line { fill: none; stroke: var(--rz-ink); stroke-width: 8; }
+.t2o-wire .or { stroke: var(--rz-orange); stroke-width: 10; stroke-dasharray: 24 16; }
+.t2o-q { font: 900 130px/1 'Archivo', sans-serif; color: var(--rz-orange); }
+
+/* ── t2-perf : les cinq leviers, un par clic ── */
+.t2o-was { text-decoration-thickness: 7px; color: rgba(35,31,32,.45); }
+.t2o-levers { display: grid; gap: 18px; }
+.t2o-lever { display: grid; grid-template-columns: 76px 1fr; column-gap: 26px; align-items: center; }
+.t2o-lever .n { display: grid; place-items: center; width: 76px; height: 76px; background: var(--rz-ink); color: var(--rz-paper);
+  font: 700 54px/1 'Antonio', sans-serif; }
+.t2o-lever .t { margin: 0; font: 900 40px/1.05 'Archivo', sans-serif; font-stretch: 86%; text-transform: uppercase; letter-spacing: .01em; color: var(--rz-ink); white-space: nowrap; }
+.t2o-lever .t .o { color: var(--rz-orange); }
+.t2o-lever:last-child .n { background: var(--rz-orange); color: var(--rz-ink); }
+
+/* ── retouches v2 → DA de l'acte ── */
+.t2o-h { font: 700 calc(var(--fs, 120px) * 1.3)/.95 'Antonio', sans-serif; letter-spacing: .01em; -webkit-mask: none; mask: none; padding: .08em 0 .06em; }
+.t2o-s { font: 700 calc(var(--fs, 36px) * 1.3)/1.1 'Antonio', sans-serif; letter-spacing: .05em; }
+.t2o-step .ar, .t2o-arrow { font-family: 'Antonio', sans-serif; font-weight: 700; }
+.t2o-chip { font: 700 64px/1 'Antonio', sans-serif; letter-spacing: .02em; }
+.t2o-ko { font: 700 130px/1 'Antonio', sans-serif; color: var(--rz-orange); }
+.t2o-test .nm, .t2o-test .sc { font: 700 68px/1.05 'Antonio', sans-serif; }
+.t2o-net .pc, .t2o-net .vt, .t2o-net .srv { font: 700 54px/1 'Antonio', sans-serif; }
+.t2o-net .srv { font-size: 46px; }
+.t2o-q { font: 700 170px/1 'Antonio', sans-serif; }
+.t2o-lever { grid-template-columns: 76px 1fr; }
+.t2o-lever .n { width: 76px; height: 76px; font-size: 56px; }
+.t2o-lever .t { font: 700 54px/1.05 'Antonio', sans-serif; letter-spacing: .01em; }
+.t2o-levers { gap: 16px; }
