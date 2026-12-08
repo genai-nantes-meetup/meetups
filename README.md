@@ -50,6 +50,7 @@ CFP: https://tally.so/r/obQBrV
 - [2026-09-17 - Vos agents IA fonctionnent. Maintenant, réduisez la facture](./S5E01%20-%20Edgee/)
 - [2026-10-07 - Vibe-coder une app de 0€ à 15k€ de MRR en 6 mois](./S5E02%20-%20Rodz/)
 - [2026-11-04 - On ship 10x plus vite depuis notre terminal grâce à nos 2nd brain](./S5E03%20-%20Second%20brain/)
+- [2026-12-08 - Open mic - lighting talks de la communauté](./S5E04%20-%20Open%20mic/)
 
 ### Suivre les prochains évènements
 

@@ -13,7 +13,7 @@ Speakers:
 Event:
 - [Meetup](https://www.meetup.com/generative-ai-nantes/events/316946658/)
 - [Eventbrite](https://www.eventbrite.fr/e/2003291672319)
-- [Linkedin](https://www.linkedin.com/event/manage/7515398907774812160)
+- [Linkedin](https://www.linkedin.com/events/7515398907774812160)
 
 Resources:
 - [Slides News Mistral]()
