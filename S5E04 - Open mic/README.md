@@ -17,7 +17,7 @@ Event:
 - [Linkedin](https://www.linkedin.com/events/7535659981069680640)
 
 Resources:
-- [Slides Hosting open-weight models]()
+- [Slides Hosting open-weight models](https://jlandure.dev/slides/2026-12-08-gemma-4-and-serverless-gpu-ou-comment-deployer-facilement-son-llm-at-gen-ai-nantes/)
 - [Slides Reverse engineering]()
 - [Slides Lego]()
 - [Replay Hosting open-weight models]()
