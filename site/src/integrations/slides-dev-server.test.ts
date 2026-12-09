@@ -17,6 +17,19 @@ describe('resolveSlideFile', () => {
     );
   });
 
+  it('serves index.html for a deck directory URL with a trailing slash', () => {
+    expect(resolveSlideFile(EVENTS, ROOT, '/slides/s1e01/deck/')).toBe('/repo/S1E01 - First/deck/index.html');
+    expect(resolveSlideFile(EVENTS, ROOT, '/slides/s1e01/deck/sub/?x=1')).toBe(
+      '/repo/S1E01 - First/deck/sub/index.html',
+    );
+  });
+
+  it('keeps a directory URL inside the event folder', () => {
+    expect(resolveSlideFile(EVENTS, ROOT, '/slides/s1e01/../')).toBeNull();
+    expect(resolveSlideFile(EVENTS, ROOT, '/slides/s1e01/%2e%2e/')).toBeNull();
+    expect(resolveSlideFile(EVENTS, ROOT, '/slides/s1e01/deck/../../')).toBeNull();
+  });
+
   it('returns null for an unknown slug', () => {
     expect(resolveSlideFile(EVENTS, ROOT, '/slides/nope/a.pdf')).toBeNull();
   });

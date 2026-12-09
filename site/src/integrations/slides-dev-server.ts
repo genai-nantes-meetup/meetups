@@ -9,6 +9,9 @@ const SLIDES_PREFIX = '/slides/';
 /** `site/` is the working directory of `astro dev`; the repo root holding the event folders is its parent. */
 const REPO_ROOT = path.resolve('..');
 
+/** File served for a directory request. */
+const DIRECTORY_INDEX = 'index.html';
+
 const HTTP_NOT_FOUND = 404;
 const HTTP_SERVER_ERROR = 500;
 
@@ -27,7 +30,17 @@ const CONTENT_TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
+  '.avif': 'image/avif',
+  '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
+  '.m4a': 'audio/mp4',
 };
+// Dev only: `Range` requests are not supported (the whole file is streamed). Decks seek fine from
+// the full response; production on Cloudflare Pages supports ranges natively.
 const DEFAULT_CONTENT_TYPE = 'application/octet-stream';
 
 type SlugFolder = { slug: string; folder: string };
@@ -48,11 +61,12 @@ export function resolveSlideFile(events: SlugFolder[], repoRoot: string, url: st
   } catch {
     return null;
   }
-  if (rest === '' || rest.endsWith('/')) return null;
+  if (rest === '') return null;
   const event = events.find((e) => e.slug === slug);
   if (!event) return null;
   const eventDir = path.join(repoRoot, event.folder);
-  const full = path.join(eventDir, rest);
+  // A directory URL (`deck/`) serves its `index.html`, as Cloudflare Pages does in production.
+  const full = path.join(eventDir, rest.endsWith('/') ? `${rest}${DIRECTORY_INDEX}` : rest);
   return full.startsWith(eventDir + path.sep) ? full : null;
 }
 
