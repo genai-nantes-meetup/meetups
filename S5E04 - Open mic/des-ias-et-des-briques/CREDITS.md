@@ -1,0 +1,10 @@
+# Crédits
+
+- **Présentation et démonstrations** · Rémi Wetteren, Namstudio. [Make it brick](https://make-it-brick.namstudio.fr/)
+- **Three.js r180** · Three.js Authors. Modules utilisés pour le rendu 3D, distribués sous [licence MIT](licenses/Three.js-MIT.txt). [Projet Three.js](https://github.com/mrdoob/three.js/tree/r180)
+- **Manrope** · The Manrope Project Authors. [SIL Open Font License 1.1](assets/fonts/OFL.txt)
+- **Pièces LDraw** · The LDraw Parts Library et ses contributeurs. Les fichiers MPD rassemblent les modèles et les définitions de pièces nécessaires à leur affichage. Les en-têtes des pièces conservent leurs auteurs et leurs mentions de licence d’origine, sous [CC BY 2.0](licenses/LDraw-CC-BY-2.0.txt) ou [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). [Informations légales LDraw](https://www.ldraw.org/docs-main/licenses/legal-info.html)
+- **Exemples BrickLink Studio** · [Coffee Bar, Lukas Brülhart](https://studio.bricklink.com/v2/build/index.page?idModel=82004), [Medieval house, nkangzach](https://studio.bricklink.com/v2/build/index.page?idModel=27761), [Bar & Apartment Modular MOC, bb-1099719](https://studio.bricklink.com/v2/build/index.page?idModel=43847), [City Docks_Addon, bb-1510819](https://studio.bricklink.com/v2/build/index.page?idModel=158340) et [Go-Kart_DC, danycode23](https://studio.bricklink.com/v2/build/index.page?idModel=513943). Les extraits et visuels de maquettes tierces sont présentés dans le cadre de leur analyse. Leurs droits restent à leurs auteurs.
+- **Projets de recherche** · [BrickGPT](https://avalovelace1.github.io/BrickGPT/) et [BrickNet](https://kulits.github.io/BrickNet/). Les figures sont consultables sur leurs sites respectifs.
+- **Cartographie** · [© les contributeurs d’OpenStreetMap](https://www.openstreetmap.org/copyright) et [IGN](https://geoservices.ign.fr/), selon les couches montrées dans la démonstration.
+- **Vidéo intégrée** · Claude, [Claude Opus 5.5 builds daydreams that hold together](https://www.youtube.com/watch?v=lCR9epzSNGc), via YouTube.

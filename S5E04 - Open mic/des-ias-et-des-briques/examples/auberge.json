@@ -1,0 +1,179 @@
+{
+  "v2": 1,
+  "seed": 1,
+  "name": "Auberge à colombages",
+  "concept": {
+    "subject": "building",
+    "summary": "Auberge à colombages, baies médiévales et toit à lucarnes.",
+    "requested": [],
+    "attributes": {}
+  },
+  "root": {
+    "technique": "building.lot",
+    "params": {
+      "front": 8,
+      "left": 4,
+      "right": 8,
+      "back": 2,
+      "walls": "white",
+      "roof": "red",
+      "trim": "white",
+      "door": "green",
+      "ground": "green"
+    },
+    "slots": {
+      "volumes": [
+        {
+          "id": "main",
+          "technique": "building.volume",
+          "params": {
+            "width": 28,
+            "depth": 16,
+            "floors": 2,
+            "storey": 7,
+            "walls": "white"
+          },
+          "slots": {
+            "bands": [
+              {
+                "technique": "band.half-timber",
+                "params": {
+                  "colour": "black",
+                  "infill": "white",
+                  "spacing": 6
+                }
+              }
+            ],
+            "front": [
+              {
+                "technique": "building.facade",
+                "params": {
+                  "margin": 2
+                },
+                "slots": {
+                  "ground": [
+                    {
+                      "technique": "bay.classic-glazing",
+                      "params": {
+                        "frame": "green"
+                      }
+                    },
+                    {
+                      "technique": "bay.medieval-portal"
+                    },
+                    {
+                      "technique": "bay.classic-glazing",
+                      "params": {
+                        "frame": "green"
+                      }
+                    }
+                  ],
+                  "upper": [
+                    {
+                      "technique": "bay.medieval-lattice",
+                      "params": {
+                        "panes": 2,
+                        "infill": "white"
+                      }
+                    },
+                    {
+                      "technique": "bay.medieval-lattice",
+                      "params": {
+                        "panes": 2,
+                        "infill": "white"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "roof": [
+              {
+                "technique": "roof.half-timber",
+                "params": {
+                  "colour": "red",
+                  "infill": "white",
+                  "beams": "black",
+                  "frame": "white",
+                  "dormers": 2,
+                  "layout": "corner",
+                  "chimney": true
+                }
+              }
+            ],
+            "left": [
+              {
+                "technique": "building.facade",
+                "params": {
+                  "margin": 2
+                },
+                "slots": {
+                  "ground": [
+                    {
+                      "technique": "bay.classic-glazing",
+                      "params": {
+                        "frame": "green"
+                      }
+                    }
+                  ],
+                  "upper": [
+                    {
+                      "technique": "bay.louvered-window",
+                      "params": {
+                        "frame": "white",
+                        "shutter": "green",
+                        "stone": "white"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "grounds": [
+        {
+          "technique": "ground.postbox",
+          "params": {
+            "colour": "yellow"
+          }
+        },
+        {
+          "technique": "ground.figure",
+          "params": {
+            "position": 64,
+            "shirt": "red",
+            "trousers": "blue",
+            "hair": "black"
+          }
+        },
+        {
+          "technique": "ground.figure",
+          "params": {
+            "position": 76,
+            "shirt": "black",
+            "trousers": "blue",
+            "hair": "black"
+          }
+        },
+        {
+          "technique": "ground.bicycle",
+          "params": {
+            "colour": "red"
+          }
+        },
+        {
+          "technique": "ground.box-lamp"
+        },
+        {
+          "technique": "ground.flower-border",
+          "params": {
+            "first": "red",
+            "second": "yellow"
+          }
+        }
+      ]
+    }
+  }
+}

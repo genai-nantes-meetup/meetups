@@ -1,0 +1,8 @@
+brickwright 1
+model cottage "La maison" seed 7
+module home
+  house cottage width 12 depth 10
+end
+build
+  home = home
+end

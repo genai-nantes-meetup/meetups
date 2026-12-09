@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curator · Démonstration</title>
+<style>
+  @font-face { font-family: Manrope; src: url(assets/fonts/manrope-regular.ttf); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: clamp(16px, 3vw, 40px); background: #101411; color: #f8f6e8; font: 16px/1.5 Manrope, sans-serif; }
+  main { max-width: 860px; margin-inline: auto; }
+  h1 { margin: 0; font-size: clamp(24px, 4vw, 48px); }
+  p { max-width: 55ch; }
+  video, img { display: block; width: auto; max-width: 100%; max-height: 65vh; margin-inline: auto; border-radius: 8px; }
+  a { color: #f4d184; }
+</style>
+<main>
+  <section id="tour">
+    <h1>Le corpus dans Curator</h1>
+    <p>Les maquettes passent par la normalisation, la validation et la génération d’aperçus avant d’entrer dans le corpus.</p>
+    <video src="assets/video/curator.mp4" controls muted loop playsinline aria-label="Visite enregistrée de Curator"></video>
+  </section>
+  <section id="kart" hidden>
+    <h1>Le kart de juillet</h1>
+    <p>À gauche dans le diaporama, l’essai du modèle. La maquette du corpus qui sert de comparaison est <a href="https://studio.bricklink.com/v2/build/index.page?idModel=513943" target="_blank" rel="noopener">Go-Kart_DC, de danycode23 ↗</a>.</p>
+    <img src="assets/img/kart-juillet.webp" alt="Kart généré par le modèle, avec deux points d’interrogation à la place des roues">
+  </section>
+</main>
+<script type="module">
+  const showKart = new URLSearchParams(location.search).get('model') === 'STUDIO-513943';
+  const video = document.querySelector('video');
+  const notify = data => parent.postMessage(data, location.origin);
+  document.getElementById('tour').hidden = showKart;
+  document.getElementById('kart').hidden = !showKart;
+  if (!showKart && parent !== window) video.play().catch(() => {});
+  let watchPointer = false;
+  addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== location.origin) return;
+    if (event.data === 'brickgen:explore') video.pause();
+    if (event.data === 'brickgen:watch-pointer') watchPointer = true;
+  });
+  addEventListener('pointermove', ({ clientX: x, clientY: y }) => {
+    if (watchPointer) notify({ type: 'brickgen:tour-pointer', x, y });
+  });
+  if (parent !== window) notify('brickgen:tour-ready');
+</script>
+</html>

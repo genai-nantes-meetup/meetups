@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Claude Opus 5.5 builds daydreams that hold together</title>
+<style>html,body,#film{margin:0;width:100%;height:100%;border:0;background:#101411;display:block;overflow:hidden}</style>
+<div id="film"></div>
+<script>
+  // The deck and this player are served from the same origin.
+  const report = state => parent.postMessage({ type: 'wake-video', state }, location.origin);
+  let player;
+  let wantsPlayback = new URLSearchParams(location.search).get('play') === '1';
+  addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== location.origin) return;
+    if (event.data?.type !== 'wake-transport') return;
+    wantsPlayback = event.data.play === true;
+    if (wantsPlayback) player?.playVideo?.();
+    else player?.pauseVideo?.();
+  });
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('film', {
+      videoId: 'lCR9epzSNGc', width: '100%', height: '100%',
+      playerVars: { origin: location.origin, playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0 },
+      events: {
+        onReady() { report('ready'); if (wantsPlayback) player.playVideo(); },
+        onStateChange({ data }) {
+          if (data === YT.PlayerState.PLAYING) report('playing');
+          if (data === YT.PlayerState.PAUSED) report('paused');
+          if (data === YT.PlayerState.ENDED) report('ended');
+        },
+        onAutoplayBlocked() { report('blocked'); },
+        onError() { report('unavailable'); }
+      }
+    });
+  }
+  report('loading');
+</script>
+<script src="https://www.youtube.com/iframe_api" onerror="report('unavailable')"></script>
+</html>
