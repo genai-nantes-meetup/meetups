@@ -6,6 +6,7 @@ import { LANGS, isLang, t } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { loadEvents } from '../../../lib/content/load-events';
 import { REPO_ROOT } from '../../../lib/site/links';
+import { externalResources } from '../../../lib/site/external-resources';
 import { eventPath } from '../../../lib/site/paths';
 
 export async function getStaticPaths() {
@@ -18,6 +19,8 @@ export async function getStaticPaths() {
 const { lang } = Astro.params;
 if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
 const { event } = Astro.props;
+
+const resources = externalResources(event.resources);
 
 const pathByLang = { fr: eventPath('fr', event.slug), en: eventPath('en', event.slug) };
 const title = `${event.title} - ${t(lang, 'site.title')}`;
@@ -47,10 +50,10 @@ const description = `${event.code} - ${event.title}. ${t(lang, 'site.description
     }
 
     {
-      event.resources.length > 0 && (
+      resources.length > 0 && (
         <section aria-labelledby="resources">
           <h2 id="resources">{t(lang, 'event.resources')}</h2>
-          <LinkList links={event.resources} />
+          <LinkList links={resources} />
         </section>
       )
     }
