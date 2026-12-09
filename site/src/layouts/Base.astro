@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import { LANGS, DEFAULT_LANG, t, type Lang } from '../i18n';
+import { absoluteUrl } from '../lib/site/paths';
 import Footer from '../components/organisms/Footer.astro';
 import Header from '../components/organisms/Header.astro';
 
@@ -22,9 +23,9 @@ const { lang, title, description, pathByLang } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="canonical" href={pathByLang[lang]} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={pathByLang[l]} />)}
-    <link rel="alternate" hreflang="x-default" href={pathByLang[DEFAULT_LANG]} />
+    <link rel="canonical" href={absoluteUrl(pathByLang[lang])} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absoluteUrl(pathByLang[l])} />)}
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(pathByLang[DEFAULT_LANG])} />
   </head>
   <body>
     <a class="skip" href="#content">{t(lang, 'nav.skip')}</a>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { EventEntry } from '../content/types';
 import { groupByYear } from './group-by-year';
-import { eventPath, homePath } from './paths';
+import { absoluteUrl, eventPath, homePath } from './paths';
 import { isLang } from '../../i18n/locales';
 
 function event(slug: string, year: number): EventEntry {
@@ -46,6 +46,22 @@ describe('paths', () => {
 
   it('builds the localized event path', () => {
     expect(eventPath('en', 's5e04')).toBe('/en/events/s5e04/');
+  });
+});
+
+describe('absoluteUrl', () => {
+  it('prefixes the public origin', () => {
+    expect(absoluteUrl('/fr/')).toBe('https://meetups.naomakers.com/fr/');
+    expect(absoluteUrl('/en/events/s5e04/')).toBe('https://meetups.naomakers.com/en/events/s5e04/');
+  });
+
+  it('keeps the trailing slash and handles the root', () => {
+    expect(absoluteUrl('/')).toBe('https://meetups.naomakers.com/');
+    expect(absoluteUrl(homePath('en'))).toBe('https://meetups.naomakers.com/en/');
+  });
+
+  it('always starts with the site origin', () => {
+    expect(absoluteUrl(eventPath('fr', 'x'))).toMatch(/^https:\/\/meetups\.naomakers\.com\//);
   });
 });
 
