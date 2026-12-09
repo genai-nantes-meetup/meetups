@@ -46,6 +46,7 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
   const docRef = useRef<PDFDocumentProxy | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const retryRef = useRef<HTMLButtonElement | null>(null);
   // Settles when the last render attempt is over: a canvas cannot take a new render() before that.
   const lastRenderSettled = useRef<Promise<void>>(Promise.resolve());
 
@@ -105,6 +106,12 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
     if (isReady) stageRef.current?.focus();
   }, [isReady]);
 
+  // The Open button unmounts while loading, which drops focus: when it comes back as the retry
+  // control after a failure, put focus on it again.
+  useEffect(() => {
+    if (state.status === 'error') retryRef.current?.focus();
+  }, [state.status]);
+
   // Render the current page, cancelling any render still in flight.
   useEffect(() => {
     const doc = docRef.current;
@@ -158,7 +165,7 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
       {!isReady && (
         <div className="sv-stage sv-poster">
           {(state.status === 'idle' || state.status === 'error') && (
-            <button type="button" className="sv-btn sv-btn--primary" onClick={open}>
+            <button ref={retryRef} type="button" className="sv-btn sv-btn--primary" onClick={open}>
               {labels.open}
             </button>
           )}

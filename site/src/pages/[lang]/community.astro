@@ -3,6 +3,7 @@ import Icon from '../../components/atoms/Icon.astro';
 import { LANGS, isLang, t } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import { PARTNERS, TEAM, TEAM_PHOTO_SIZE } from '../../lib/site/community';
+import { pageTitle } from '../../lib/site/page-title';
 import { communityPath } from '../../lib/site/paths';
 
 export function getStaticPaths() {
@@ -13,12 +14,12 @@ const { lang } = Astro.params;
 if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
 
 const pathByLang = { fr: communityPath('fr'), en: communityPath('en') };
-const pageTitle = `${t(lang, 'community.title')} | ${t(lang, 'site.title')}`;
+const title = pageTitle(lang, t(lang, 'community.title'));
 ---
 
 <Base
   lang={lang}
-  title={pageTitle}
+  title={title}
   description={t(lang, 'community.description')}
   pathByLang={pathByLang}
 >
@@ -37,7 +38,7 @@ const pageTitle = `${t(lang, 'community.title')} | ${t(lang, 'site.title')}`;
           <li class="member">
             <img
               src={member.photo}
-              alt={member.name}
+              alt=""
               width={TEAM_PHOTO_SIZE}
               height={TEAM_PHOTO_SIZE}
               loading="lazy"

@@ -5,6 +5,7 @@ import { LANGS, isLang, t } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { loadEvents } from '../../../lib/content/load-events';
 import { REPO_ROOT } from '../../../lib/site/links';
+import { pageTitle } from '../../../lib/site/page-title';
 import { eventPath } from '../../../lib/site/paths';
 import { slideUrl } from '../../../lib/slide-url';
 import type { ViewerLabels } from '../../../lib/viewer-labels';
@@ -44,7 +45,7 @@ const viewerLabels: ViewerLabels = {
     deck: t(lang, 'slide.kind.deck'),
   },
 };
-const title = `${event.title} - ${t(lang, 'site.title')}`;
+const title = pageTitle(lang, event.title);
 const description = `${event.code} - ${event.title}. ${t(lang, 'site.description')}`;
 ---
 
