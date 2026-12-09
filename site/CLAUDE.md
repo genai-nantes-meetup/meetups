@@ -14,6 +14,8 @@ Static bilingual (fr/en) Astro site. Lists GenAI Nantes meetup events, shows sli
 
 - `src/pages/`: Astro routes. `index.astro` redirects to `/fr/`.
 - `docs/`: design spec.
+- `src/lib/publish/`: copies slides into `dist/slides/<slug>/`, compresses PDFs over 25 MiB with Ghostscript (`gs` required), enforces Cloudflare limits. Run by `scripts/publish-slides.ts` after `astro build`.
+- `src/integrations/slides-dev-server.ts`: serves `/slides/...` from the repo folders in dev.
 - `astro.config.ts`: static output, React integration, i18n (`fr` default, `en`).
 - `vitest.config.ts`: node environment (jsdom localStorage breaks on Node 26).
 
