@@ -103,11 +103,19 @@ export const PARTNERS: Partner[] = [
     height: 99,
   },
   {
-    // The README links the _icilundi logo to sfeir.com; mirrored as is.
+    // The README links this logo to sfeir.com, which is a mistake: the official site is used.
     name: '_icilundi',
-    url: 'https://sfeir.com/',
+    url: 'https://icilundi.fr/',
     logo: '/community/partners/icilundi-optimized.webp',
     width: 320,
     height: 71,
+  },
+  {
+    // Logo file is not in the README tables; Sfeir is a partner too.
+    name: 'Sfeir',
+    url: 'https://sfeir.com/',
+    logo: '/community/partners/sfeir-optimized.webp',
+    width: 320,
+    height: 108,
   },
 ];
