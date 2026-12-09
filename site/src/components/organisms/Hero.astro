@@ -83,26 +83,29 @@ const { lang, eventsAnchor } = Astro.props;
    */
   @media (min-width: 64rem) {
     .inner {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      /* True split: text column left (about 45%), banner right (about 55%), both centred vertically. */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       grid-template-areas:
-        'title title'
+        'title media'
         'lead media'
         'actions media';
-      grid-template-rows: auto auto 1fr;
+      grid-template-rows: auto auto auto;
+      align-content: center;
       column-gap: var(--space-12);
       row-gap: var(--space-6);
+      padding-block: var(--space-8);
     }
     h1 {
       grid-area: title;
-      max-width: 22ch;
+      max-width: none;
+      /* The text column is about 480px wide: 2.75rem keeps the headline on two lines. */
+      font-size: 2.75rem;
     }
     .lead {
       grid-area: lead;
-      align-self: end;
     }
     .actions {
       grid-area: actions;
-      align-self: start;
     }
     .media {
       grid-area: media;

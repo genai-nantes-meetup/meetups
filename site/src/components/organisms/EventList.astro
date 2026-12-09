@@ -81,11 +81,12 @@ const groups = groupByYear(events);
    */
   @media (min-width: 64rem) {
     .year {
-      /* 16rem fits a 4-digit year at the largest numeral size (about 240px). */
-      grid-template-columns: 16rem minmax(0, 1fr);
-      gap: var(--space-8);
+      /* The column hugs the year, so it can never overlap the rows and leaves them the width. */
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: var(--space-6);
     }
     .numeral {
+      font-size: 4.5rem;
       align-self: start;
       position: sticky;
       top: calc(var(--header-height) + var(--space-4));

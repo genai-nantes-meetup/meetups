@@ -105,7 +105,8 @@ const speakers = event.speakers.map((s) => s.label).join(', ');
    */
   @media (min-width: 40rem) {
     .row {
-      grid-template-columns: 5.5rem minmax(0, 1fr) 10rem auto 2rem;
+      /* The title takes all free width; code, date, count and arrow size to their content. */
+      grid-template-columns: 4.5rem minmax(0, 1fr) auto auto 1.5rem;
       grid-template-areas: 'code main date badge arrow';
       gap: var(--space-4);
       padding-inline: var(--space-4);
