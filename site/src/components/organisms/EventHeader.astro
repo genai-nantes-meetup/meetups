@@ -1,0 +1,44 @@
+---
+import type { EventEntry } from '../../lib/content/types';
+import { homePath } from '../../lib/site/paths';
+import { formatDate, t, type Lang } from '../../i18n';
+
+type Props = { event: EventEntry; lang: Lang };
+const { event, lang } = Astro.props;
+---
+
+<header class="head">
+  <a class="back" href={homePath(lang)}>{t(lang, 'event.back')}</a>
+  <p class="meta">
+    <time datetime={event.date}>{formatDate(event.date, lang)}</time>
+    <span class="code">{event.code}</span>
+  </p>
+  <h1>{event.title}</h1>
+</header>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .back {
+    font-size: var(--font-size-small);
+    font-weight: 600;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+  .code {
+    font-weight: 600;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import LinkList from '../../../components/molecules/LinkList.astro';
+import SlideList from '../../../components/molecules/SlideList.astro';
+import EventHeader from '../../../components/organisms/EventHeader.astro';
+import { LANGS, isLang, t } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { loadEvents } from '../../../lib/content/load-events';
+import { REPO_ROOT } from '../../../lib/site/links';
+import { eventPath } from '../../../lib/site/paths';
+
+export async function getStaticPaths() {
+  const events = await loadEvents(REPO_ROOT);
+  return events.flatMap((event) =>
+    LANGS.map((lang) => ({ params: { lang, slug: event.slug }, props: { event } })),
+  );
+}
+
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
+const { event } = Astro.props;
+
+const pathByLang = { fr: eventPath('fr', event.slug), en: eventPath('en', event.slug) };
+const title = `${event.title} - ${t(lang, 'site.title')}`;
+const description = `${event.code} - ${event.title}. ${t(lang, 'site.description')}`;
+---
+
+<Base lang={lang} title={title} description={description} pathByLang={pathByLang}>
+  <div class="content">
+    <EventHeader event={event} lang={lang} />
+
+    {
+      event.speakers.length > 0 && (
+        <section aria-labelledby="speakers">
+          <h2 id="speakers">{t(lang, 'event.speakers')}</h2>
+          <LinkList links={event.speakers} />
+        </section>
+      )
+    }
+
+    {
+      event.eventLinks.length > 0 && (
+        <section aria-labelledby="event-links">
+          <h2 id="event-links">{t(lang, 'event.links')}</h2>
+          <LinkList links={event.eventLinks} />
+        </section>
+      )
+    }
+
+    {
+      event.resources.length > 0 && (
+        <section aria-labelledby="resources">
+          <h2 id="resources">{t(lang, 'event.resources')}</h2>
+          <LinkList links={event.resources} />
+        </section>
+      )
+    }
+
+    <section aria-labelledby="slides">
+      <h2 id="slides">{t(lang, 'event.slides')}</h2>
+      {
+        event.slides.length > 0 ? (
+          <>
+            <SlideList event={event} lang={lang} />
+            <div data-slide-viewer data-event={event.slug} />
+          </>
+        ) : (
+          <p class="empty">{t(lang, 'event.noSlides')}</p>
+        )
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-8) var(--page-gutter) var(--space-12);
+  }
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: 1.25rem;
+  }
+  .empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>
