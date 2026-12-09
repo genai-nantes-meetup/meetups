@@ -1,0 +1,33 @@
+# site/
+
+Static bilingual (fr/en) Astro site. Lists GenAI Nantes meetup events, shows slides. Hosted on Cloudflare Pages.
+
+## Rules
+
+- Never modify files outside `site/`.
+- Code, comments, docs in English. TypeScript only.
+- Astro for pages. React only for the PDF viewer island.
+- No magic numbers or strings inline: named constants with a justification comment.
+- Design: `docs/2026-12-09-meetups-site-design.md`.
+
+## Folder map
+
+- `src/pages/`: Astro routes. `index.astro` redirects to `/fr/`.
+- `docs/`: design spec.
+- `astro.config.ts`: static output, React integration, i18n (`fr` default, `en`).
+- `vitest.config.ts`: node environment (jsdom localStorage breaks on Node 26).
+
+## Gates
+
+Run all before done:
+
+- `npm run check`: `astro check` (types).
+- `npm test`: Vitest.
+- `npm run build`: `astro build`.
+
+## Glossary
+
+- **Event**: one meetup, one `SxExx - Title/` folder in the repo root.
+- **Slide**: one presentation file (PDF or HTML) of an event.
+- **Deck**: HTML presentation folder containing `index.html`.
+- **Episode code**: `SxExx` folder prefix (season, episode), e.g. `S5E04`.

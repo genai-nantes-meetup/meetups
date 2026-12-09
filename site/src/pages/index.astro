@@ -1,0 +1,17 @@
+---
+// The site root only forwards to the default locale.
+const DEFAULT_LOCALE_PATH = '/fr/';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${DEFAULT_LOCALE_PATH}`} />
+    <link rel="canonical" href={DEFAULT_LOCALE_PATH} />
+    <title>GenAI Nantes</title>
+  </head>
+  <body>
+    <a href={DEFAULT_LOCALE_PATH}>GenAI Nantes</a>
+  </body>
+</html>
