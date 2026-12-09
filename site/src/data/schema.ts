@@ -1,3 +1,5 @@
+import { posix } from 'node:path';
+
 /**
  * Hand-written validators for the JSON files in this folder. Every failure throws a `DataError`
  * naming the file, the entry and the field, so a bad edit fails the build with an actionable message.
@@ -33,6 +35,10 @@ export const COMMUNITY_IMAGE_PREFIX = '/community/';
 
 /** Only secure URLs are allowed: the site is served over HTTPS and links must not downgrade. */
 const HTTPS_PREFIX = 'https://';
+
+/** Path segment and separator that let a site path climb out of `public/community/`. */
+const PARENT_SEGMENT = '..';
+const BACKSLASH = '\\';
 
 export class DataError extends Error {
   constructor(file: string, where: string, problem: string) {
@@ -79,6 +85,23 @@ function httpsUrl(file: string, where: string, obj: Record_, field: string): str
   return value;
 }
 
+/**
+ * An https origin and nothing else: `new URL(path, siteUrl)` drops any path part of the base, so
+ * `https://host/sub` would silently build wrong canonical URLs. `URL.origin` has no path, query,
+ * hash or trailing slash, so the value must equal it exactly.
+ */
+function originUrl(file: string, where: string, obj: Record_, field: string): string {
+  const value = httpsUrl(file, where, obj, field);
+  if (new URL(value).origin !== value) {
+    throw new DataError(
+      file,
+      where,
+      `field "${field}" must be an origin only, with no path, query, hash or trailing slash (got "${value}")`,
+    );
+  }
+  return value;
+}
+
 function imagePath(
   file: string,
   where: string,
@@ -87,6 +110,10 @@ function imagePath(
   exists: ImageExists,
 ): string {
   const value = text(file, where, obj, field);
+  // Reject traversal before the prefix check: `/community/../../package.json` starts with the prefix.
+  if (value.includes(BACKSLASH) || value.split('/').includes(PARENT_SEGMENT) || posix.normalize(value) !== value) {
+    throw new DataError(file, where, `field "${field}" must be a normalized path without ".." or backslash (got "${value}")`);
+  }
   if (!value.startsWith(COMMUNITY_IMAGE_PREFIX)) {
     throw new DataError(file, where, `field "${field}" must start with ${COMMUNITY_IMAGE_PREFIX} (got "${value}")`);
   }
@@ -120,7 +147,7 @@ export function validateSite(file: string, raw: unknown): SiteData {
   const root = asRecord(file, 'root', raw);
   const links = asRecord(file, 'links', root.links);
   return {
-    siteUrl: httpsUrl(file, 'root', root, 'siteUrl'),
+    siteUrl: originUrl(file, 'root', root, 'siteUrl'),
     repositoryUrl: httpsUrl(file, 'root', root, 'repositoryUrl'),
     links: {
       meetup: httpsUrl(file, 'links', links, 'meetup'),

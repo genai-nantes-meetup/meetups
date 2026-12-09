@@ -37,6 +37,25 @@ describe('validateSite', () => {
     ).toThrow(/site\.json: links: field "meetup" must not be empty/);
   });
 
+  it.each([
+    'https://example.com/',
+    'https://example.com/sub',
+    'https://example.com/sub/',
+    'https://example.com?x=1',
+    'https://example.com#top',
+    'https://example.com:8443/path',
+  ])('rejects siteUrl %s: it must be an origin only', (siteUrl) => {
+    expect(() => validateSite('site.json', { ...goodSite, siteUrl })).toThrow(
+      /site\.json.*"siteUrl" must be an origin only/,
+    );
+  });
+
+  it('accepts an origin with a port', () => {
+    expect(validateSite('site.json', { ...goodSite, siteUrl: 'https://example.com:8443' }).siteUrl).toBe(
+      'https://example.com:8443',
+    );
+  });
+
   it('rejects a non-object root and a missing links object', () => {
     expect(() => validateSite('site.json', null)).toThrow(/site\.json: root: expected an object/);
     expect(() => validateSite('site.json', { ...goodSite, links: undefined })).toThrow(/links/);
@@ -73,6 +92,26 @@ describe('validateTeam', () => {
     expect(() => validateTeam('team.json', [goodMember], never)).toThrow(
       /team\.json.*"photo" points to a missing file/,
     );
+  });
+
+  it.each([
+    '/community/../../package.json',
+    '/community/team/../../x.webp',
+    '/community/..',
+    '/community/team/..',
+    '/community\\team\\a.webp',
+    '/community/team/a.webp\\..\\x',
+    '/community//team/a.webp',
+    '/community/./team/a.webp',
+  ])('rejects the traversal or non-normalized path %j even when the file exists', (photo) => {
+    expect(() => validateTeam('team.json', [{ ...goodMember, photo }], always)).toThrow(
+      /team\.json.*"photo" must be a normalized path/,
+    );
+  });
+
+  it('accepts a dotted file name that is not a parent segment', () => {
+    const photo = '/community/team/a..b.webp';
+    expect(validateTeam('team.json', [{ ...goodMember, photo }], always)[0]!.photo).toBe(photo);
   });
 
   it('rejects duplicate names', () => {

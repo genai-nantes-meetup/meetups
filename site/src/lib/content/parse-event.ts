@@ -1,3 +1,4 @@
+import { isSafeUrl } from './safe-url';
 import type { Link } from './types';
 
 type SectionKey = 'speakers' | 'eventLinks' | 'resources';
@@ -17,7 +18,7 @@ const MARKDOWN_LINK = /\[([^\]]*)\]\(([^)]*)\)/g;
 function linksOfBullet(text: string): Link[] {
   const found = [...text.matchAll(MARKDOWN_LINK)]
     .map((m) => ({ label: m[1]!.trim(), url: m[2]!.trim(), index: m.index }))
-    .filter((l) => l.url !== '');
+    .filter((l) => l.url !== '' && isSafeUrl(l.url));
   if (found.length === 0) return [];
   const allLinksCount = [...text.matchAll(MARKDOWN_LINK)].length;
   const firstIndex = text.indexOf('[');
