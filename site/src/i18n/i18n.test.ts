@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { en } from './en';
 import { fr } from './fr';
 import { DEFAULT_LANG, LANGS, formatDate, slideCount, t, type Dictionary } from './index';
@@ -45,6 +45,31 @@ describe('t', () => {
 });
 
 describe('formatDate', () => {
+  // West of UTC, local midnight of an ISO date falls on the previous day when read in the
+  // machine zone. Pinning it makes the UTC guard testable on any developer machine or CI.
+  const WEST_OF_UTC_ZONE = 'America/Los_Angeles';
+  let originalTimeZone: string | undefined;
+
+  beforeAll(() => {
+    originalTimeZone = process.env.TZ;
+    process.env.TZ = WEST_OF_UTC_ZONE;
+  });
+
+  afterAll(() => {
+    if (originalTimeZone === undefined) delete process.env.TZ;
+    else process.env.TZ = originalTimeZone;
+  });
+
+  it('runs in a zone west of UTC (test setup sanity check)', () => {
+    // Local day of 2026-12-08T00:00Z is the 7th there; if this fails, TZ was not applied.
+    expect(new Date('2026-12-08T00:00:00Z').getDate()).toBe(7);
+  });
+
+  it('keeps the calendar day under a zone west of UTC', () => {
+    expect(formatDate('2026-12-08', 'fr')).toBe('8 décembre 2026');
+    expect(formatDate('2026-12-08', 'en')).toBe('December 8, 2026');
+  });
+
   it('formats in French', () => {
     expect(formatDate('2026-12-08', 'fr')).toBe('8 décembre 2026');
   });
