@@ -1,0 +1,78 @@
+---
+import { t, type Lang } from '../../i18n';
+import type { ComponentProps } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  /** Opens in a new tab and appends the screen-reader hint. */
+  external?: boolean;
+  icon?: ComponentProps<typeof Icon>['name'];
+  /** Needed only for the external hint. */
+  lang?: Lang;
+  /** Lets a long label (README-provided) wrap instead of overflowing a narrow screen. */
+  wrap?: boolean;
+};
+const { href, variant = 'primary', external = false, icon, lang, wrap = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', variant, { wrap }]}
+  rel={external ? 'noopener noreferrer' : undefined}
+  target={external ? '_blank' : undefined}
+>
+  <span><slot /></span>
+  {icon && <Icon name={icon} />}
+  {external && lang && <span class="sr-only">{t(lang, 'link.newTab')}</span>}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    padding: 0 var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wrap {
+    padding-block: var(--space-2);
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .primary:hover {
+    background: var(--color-accent-strong);
+    color: var(--color-on-accent);
+  }
+  .secondary {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-strong);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn {
+      transition:
+        transform var(--duration-fast) var(--ease-press),
+        background-color var(--duration-fast) var(--ease-press);
+    }
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+</style>

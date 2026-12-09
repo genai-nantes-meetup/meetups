@@ -1,0 +1,78 @@
+---
+import { t, type Lang } from '../../i18n';
+import type { SiteStats } from '../../lib/site/stats';
+
+type Props = { stats: SiteStats; lang: Lang };
+const { stats, lang } = Astro.props;
+
+// Every figure is real (computed from the events at build time). Nothing is shown for an empty archive.
+const figures = [
+  { value: stats.eventCount, label: t(lang, 'stats.meetups') },
+  { value: stats.slideCount, label: t(lang, 'stats.slides') },
+  ...(stats.firstYear === null ? [] : [{ value: stats.firstYear, label: t(lang, 'stats.since') }]),
+];
+---
+
+{
+  stats.eventCount > 0 && (
+    <section class="strip reveal">
+      <dl class="figures">
+        {figures.map((figure) => (
+          <div class="figure">
+            <dt class="label">{figure.label}</dt>
+            <dd class="value">{figure.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+<style>
+  .strip {
+    max-width: var(--page-max-width);
+    margin: var(--space-12) auto 0; /* follows the hero closely */
+    padding: 0 var(--page-gutter);
+  }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-block: 1px solid var(--color-border);
+  }
+  .figure {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-6) var(--space-3);
+    /* Hairline separators between figures only, no cards. */
+    border-inline-start: 1px solid var(--color-border);
+  }
+  .figure:first-child {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .value {
+    grid-row: 1;
+    margin: 0;
+    font-family: var(--font-mono);
+    /* Three columns share 358px at 390px: a 4-digit mono figure must stay under ~95px (about 33px type). */
+    font-size: clamp(1.75rem, 0.6rem + 6vw, 5rem);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+  }
+  .label {
+    grid-row: 2;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 64rem) {
+    .figure {
+      padding-inline: var(--space-8);
+    }
+    .figure:first-child {
+      padding-inline-start: 0;
+    }
+  }
+</style>

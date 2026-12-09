@@ -1,0 +1,117 @@
+---
+import { formatDate, t, type Lang } from '../../i18n';
+import type { EventEntry } from '../../lib/content/types';
+import { eventPath } from '../../lib/site/paths';
+import Button from '../atoms/Button.astro';
+import SpeakerChip from '../atoms/SpeakerChip.astro';
+
+type Props = { event: EventEntry; lang: Lang };
+const { event, lang } = Astro.props;
+const hasSlides = event.slides.length > 0;
+---
+
+<section class="spotlight reveal" aria-labelledby="latest-title">
+  <div class="panel">
+    <span class="ghost" aria-hidden="true">{event.code}</span>
+    <div class="body">
+      <p class="eyebrow">{t(lang, 'home.latest')}</p>
+      <p class="date"><time datetime={event.date}>{formatDate(event.date, lang)}</time></p>
+      <h2 id="latest-title">{event.title}</h2>
+      {
+        event.speakers.length > 0 && (
+          <ul class="speakers" aria-label={t(lang, 'event.speakers')}>
+            {event.speakers.map((speaker) => (
+              <li>
+                <SpeakerChip speaker={speaker} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="cta">
+        <Button href={eventPath(lang, event.slug)} icon="arrow-right">
+          {t(lang, hasSlides ? 'home.viewSlides' : 'home.viewEvent')}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .spotlight {
+    max-width: var(--page-max-width);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--page-gutter);
+  }
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--gradient-panel);
+    box-shadow: var(--shadow-card);
+  }
+  /* Outline episode code: decorative, sits behind the text and is cropped by the panel. */
+  .ghost {
+    position: absolute;
+    right: calc(var(--space-4) * -1);
+    bottom: calc(var(--space-6) * -1);
+    z-index: var(--z-base);
+    font-family: var(--font-mono);
+    font-size: var(--text-ghost);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-ghost-stroke);
+    pointer-events: none;
+    user-select: none;
+  }
+  .body {
+    position: relative;
+    z-index: var(--z-raised);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: 40rem;
+  }
+  .eyebrow {
+    margin: 0;
+    color: var(--color-accent-strong);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .date {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-small);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .speakers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cta {
+    padding-top: var(--space-2);
+  }
+  @media (min-width: 40rem) {
+    .panel {
+      padding: var(--space-12) var(--space-12);
+    }
+  }
+</style>

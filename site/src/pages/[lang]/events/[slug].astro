@@ -1,0 +1,102 @@
+---
+import EventHeader from '../../../components/organisms/EventHeader.astro';
+import SlideViewer from '../../../components/organisms/SlideViewer';
+import { LANGS, isLang, t } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { loadEvents } from '../../../lib/content/load-events';
+import { REPO_ROOT } from '../../../lib/site/links';
+import { pageTitle } from '../../../lib/site/page-title';
+import { eventPath } from '../../../lib/site/paths';
+import { slideUrl } from '../../../lib/slide-url';
+import type { ViewerLabels } from '../../../lib/viewer-labels';
+
+export async function getStaticPaths() {
+  const events = await loadEvents(REPO_ROOT);
+  return events.flatMap((event) =>
+    LANGS.map((lang) => ({ params: { lang, slug: event.slug }, props: { event } })),
+  );
+}
+
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
+const { event } = Astro.props;
+
+const pathByLang = { fr: eventPath('fr', event.slug), en: eventPath('en', event.slug) };
+const viewerSlides = event.slides.map((slide) => ({
+  title: slide.title,
+  kind: slide.kind,
+  url: slideUrl(event, slide),
+  bytes: slide.bytes,
+}));
+const viewerLabels: ViewerLabels = {
+  region: t(lang, 'viewer.region'),
+  choose: t(lang, 'viewer.choose'),
+  open: t(lang, 'viewer.open'),
+  loading: t(lang, 'viewer.loading'),
+  prev: t(lang, 'viewer.prev'),
+  next: t(lang, 'viewer.next'),
+  download: t(lang, 'viewer.download'),
+  openInNewTab: t(lang, 'viewer.openInNewTab'),
+  error: t(lang, 'viewer.error'),
+  pageLabel: t(lang, 'viewer.pageLabel'),
+  kind: {
+    pdf: t(lang, 'slide.kind.pdf'),
+    html: t(lang, 'slide.kind.html'),
+    deck: t(lang, 'slide.kind.deck'),
+  },
+};
+const title = pageTitle(lang, event.title);
+const description = `${event.code} - ${event.title}. ${t(lang, 'site.description')}`;
+---
+
+<Base lang={lang} title={title} description={description} pathByLang={pathByLang}>
+  <div class="top">
+    <div class="inner">
+      <EventHeader event={event} lang={lang} />
+    </div>
+  </div>
+
+  <section class="slides reveal" aria-labelledby="slides">
+    <h2 id="slides">{t(lang, 'event.slides')}</h2>
+    {
+      event.slides.length > 0 ? (
+        <SlideViewer client:visible slides={viewerSlides} labels={viewerLabels} lang={lang} />
+      ) : (
+        <p class="empty">{t(lang, 'event.noSlides')}</p>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  /* Same gradient as the home hero, calmer: it only frames the header. */
+  .top {
+    background: var(--gradient-hero);
+  }
+  .inner {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-8) var(--page-gutter) var(--space-12);
+  }
+  .slides {
+    max-width: var(--page-max-width);
+    margin: var(--space-12) auto 0;
+    padding: 0 var(--page-gutter);
+  }
+  h2 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+  }
+  .empty {
+    margin: 0;
+    padding: var(--space-8) var(--space-6);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+</style>

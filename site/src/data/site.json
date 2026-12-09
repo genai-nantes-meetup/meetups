@@ -1,0 +1,9 @@
+{
+  "siteUrl": "https://meetups.naomakers.com",
+  "repositoryUrl": "https://github.com/genai-nantes-meetup/meetups",
+  "links": {
+    "meetup": "https://www.meetup.com/generative-ai-nantes",
+    "eventbrite": "https://www.eventbrite.com/o/generative-ai-nantes-73163402733",
+    "linkedin": "https://www.linkedin.com/company/generative-ai-nantes/"
+  }
+}

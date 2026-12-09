@@ -1,0 +1,102 @@
+---
+import { t, type Lang } from '../../i18n';
+import { communityPath, homePath } from '../../lib/site/paths';
+import Logo from '../atoms/Logo.astro';
+import LangSwitch from '../molecules/LangSwitch.astro';
+
+type Props = { lang: Lang; pathByLang: Record<Lang, string> };
+const { lang, pathByLang } = Astro.props;
+---
+
+<header class="header">
+  <div class="inner">
+    <a href={homePath(lang)} class="brand">
+      <Logo />
+      <span class="name">{t(lang, 'site.title')}</span>
+    </a>
+    <div class="actions">
+      <nav aria-label={t(lang, 'nav.main')}>
+        <a href={communityPath(lang)} class="nav-link">{t(lang, 'nav.community')}</a>
+      </nav>
+      <LangSwitch lang={lang} pathByLang={pathByLang} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    border-bottom: 1px solid var(--color-border);
+    /* Page colour at 82% over a blur keeps the header readable on top of the hero glow. */
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    max-width: var(--page-max-width);
+    height: var(--header-height);
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-target);
+    color: var(--color-text);
+    font-weight: 650;
+    letter-spacing: var(--tracking-snug);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand:hover {
+    color: var(--color-accent-strong);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  /*
+   * Below 25rem (400 px) logo + name + community link + two 44 px flags leave under 10 px of
+   * slack at 390 px, so the visible name is dropped (kept for screen readers; the logo stays).
+   * Media queries cannot read custom properties.
+   */
+  @media (max-width: 25rem) {
+    .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-link:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link {
+      transition: background-color var(--duration-fast) var(--ease-press);
+    }
+  }
+</style>

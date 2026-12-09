@@ -1,0 +1,41 @@
+---
+import CommunityTeaser from '../../components/organisms/CommunityTeaser.astro';
+import EventList from '../../components/organisms/EventList.astro';
+import Hero from '../../components/organisms/Hero.astro';
+import LatestSpotlight from '../../components/organisms/LatestSpotlight.astro';
+import NumbersStrip from '../../components/organisms/NumbersStrip.astro';
+import { LANGS, isLang, t } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { loadEvents } from '../../lib/content/load-events';
+import { REPO_ROOT } from '../../lib/site/links';
+import { homePath } from '../../lib/site/paths';
+import { computeStats, latestEvent } from '../../lib/site/stats';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+/** Id of the events index: the hero's primary button anchors to it. */
+const EVENTS_ANCHOR = 'events';
+
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
+
+const events = await loadEvents(REPO_ROOT);
+const stats = computeStats(events);
+const latest = latestEvent(events);
+const pathByLang = { fr: homePath('fr'), en: homePath('en') };
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'site.title')}
+  description={t(lang, 'site.description')}
+  pathByLang={pathByLang}
+>
+  <Hero lang={lang} eventsAnchor={EVENTS_ANCHOR} />
+  <NumbersStrip stats={stats} lang={lang} />
+  {latest && <LatestSpotlight event={latest} lang={lang} />}
+  <EventList events={events} lang={lang} id={EVENTS_ANCHOR} />
+  <CommunityTeaser lang={lang} />
+</Base>
