@@ -6,6 +6,7 @@ import {
   MEETUP_URL,
   REPOSITORY_URL,
 } from '../../lib/site/links';
+import { communityPath } from '../../lib/site/paths';
 import ExternalLink from '../atoms/ExternalLink.astro';
 
 type Props = { lang: Lang };
@@ -16,6 +17,7 @@ const { lang } = Astro.props;
   <div class="inner">
     <p class="community">{t(lang, 'footer.community')}</p>
     <ul class="links">
+      <li><a href={communityPath(lang)}>{t(lang, 'nav.community')}</a></li>
       <li><ExternalLink href={MEETUP_URL}>{t(lang, 'link.meetup')}</ExternalLink></li>
       <li><ExternalLink href={EVENTBRITE_URL}>{t(lang, 'link.eventbrite')}</ExternalLink></li>
       <li><ExternalLink href={LINKEDIN_URL}>{t(lang, 'link.linkedin')}</ExternalLink></li>

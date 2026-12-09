@@ -1,0 +1,178 @@
+---
+import ExternalLink from '../../components/atoms/ExternalLink.astro';
+import { LANGS, isLang, t } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { PARTNERS, TEAM, TEAM_PHOTO_SIZE } from '../../lib/site/community';
+import { communityPath } from '../../lib/site/paths';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
+
+const pathByLang = { fr: communityPath('fr'), en: communityPath('en') };
+const pageTitle = `${t(lang, 'community.title')} | ${t(lang, 'site.title')}`;
+---
+
+<Base
+  lang={lang}
+  title={pageTitle}
+  description={t(lang, 'community.description')}
+  pathByLang={pathByLang}
+>
+  <div class="content">
+    <h1>{t(lang, 'community.title')}</h1>
+    <p class="intro">{t(lang, 'community.intro')}</p>
+
+    <section aria-labelledby="team-title">
+      <h2 id="team-title">{t(lang, 'community.team')}</h2>
+      <ul class="team">
+        {
+          TEAM.map((member) => (
+            <li class="card member">
+              <img
+                src={member.photo}
+                alt={member.name}
+                width={TEAM_PHOTO_SIZE}
+                height={TEAM_PHOTO_SIZE}
+                loading="lazy"
+                class="photo"
+              />
+              <p class="name">{member.name}</p>
+              <ExternalLink href={member.linkedin}>
+                {t(lang, 'link.linkedin')}
+                <span class="sr-only">
+                  {' '}
+                  {member.name} {t(lang, 'link.newTab')}
+                </span>
+              </ExternalLink>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="partners-title">
+      <h2 id="partners-title">{t(lang, 'community.partners')}</h2>
+      <p class="thanks">{t(lang, 'community.thanks')}</p>
+      <ul class="partners">
+        {
+          PARTNERS.map((partner) => (
+            <li class="card partner">
+              <ExternalLink href={partner.url}>
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  width={partner.width}
+                  height={partner.height}
+                  loading="lazy"
+                  class="logo"
+                />
+                <span class="sr-only">{t(lang, 'link.newTab')}</span>
+              </ExternalLink>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .content {
+    /* Every logo shows at this height; its width follows the aspect ratio (object-fit: contain). */
+    --logo-height: 3.5rem;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-8) var(--page-gutter) 0;
+  }
+  h1 {
+    margin: 0 0 var(--space-2);
+    font-size: 2rem;
+  }
+  h2 {
+    margin: var(--space-8) 0 var(--space-4);
+    font-size: 1.5rem;
+  }
+  .intro,
+  .thanks {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    max-width: 40rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .team {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .partners {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    text-align: center;
+  }
+  .photo {
+    width: 100%;
+    max-width: 8rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .name {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .partner {
+    display: flex;
+    padding: var(--space-4);
+  }
+  .partner :global(a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border-radius: var(--radius-logo);
+  }
+  .logo {
+    width: 100%;
+    height: var(--logo-height);
+    object-fit: contain;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

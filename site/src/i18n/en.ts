@@ -8,6 +8,7 @@ export const en: Dictionary = {
   'nav.main': 'Main navigation',
   'nav.events': 'Events',
   'nav.skip': 'Skip to content',
+  'nav.community': 'Community',
   'lang.switch': 'Change language',
   'lang.switchTo': 'Switch the site to {language}',
   'home.nextEvents': 'Next events',
@@ -15,6 +16,7 @@ export const en: Dictionary = {
   'link.meetup': 'Meetup',
   'link.eventbrite': 'Eventbrite',
   'link.linkedin': 'LinkedIn',
+  'link.newTab': '(opens in a new tab)',
   'slides.one': '{count} slide',
   'slides.other': '{count} slides',
   'event.speakers': 'Speakers',
@@ -38,4 +40,12 @@ export const en: Dictionary = {
   'viewer.pageLabel': 'Page {page} of {count}',
   'footer.source': 'Source code and slides on GitHub',
   'footer.community': 'GenAI Nantes community',
+  'community.title': 'Community',
+  'community.description':
+    'The team behind the GenAI Nantes meetup and the partner companies that support it.',
+  'community.intro':
+    'GenAI Nantes is run by volunteers who love generative AI, with the support of its partners.',
+  'community.team': 'The team',
+  'community.partners': 'Partners',
+  'community.thanks': 'Thanks to our partners!',
 };

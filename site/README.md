@@ -43,6 +43,12 @@ npm run dev
 3. Add one line to the root `README.md`, under the right year heading.
 4. Run `npm run build` and check the new page.
 
+## Update the team or partners
+
+- The community page reads `src/lib/site/community.ts`, which mirrors the root README sections `Organisateurs` and `Partenaires`. Edit both by hand.
+- Keep the original image in `assets-src/community/`, add an optimized copy named `<name>-optimized.webp` under `public/community/{team,partners}/` (`cwebp`, 256 px photos, 320 px logos), and put its real size in the entry.
+- `npm test` fails when a referenced image file is missing.
+
 ## Deploy on Cloudflare Pages
 
 Settings:

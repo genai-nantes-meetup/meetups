@@ -12,6 +12,7 @@ export const fr = {
   'nav.main': 'Navigation principale',
   'nav.events': 'Événements',
   'nav.skip': 'Aller au contenu',
+  'nav.community': 'Communauté',
   'lang.switch': 'Changer de langue',
   'lang.switchTo': 'Passer le site en {language}',
   'home.nextEvents': 'Prochains événements',
@@ -19,6 +20,7 @@ export const fr = {
   'link.meetup': 'Meetup',
   'link.eventbrite': 'Eventbrite',
   'link.linkedin': 'LinkedIn',
+  'link.newTab': '(s’ouvre dans un nouvel onglet)',
   'slides.one': '{count} slide',
   'slides.other': '{count} slides',
   'event.speakers': 'Intervenants',
@@ -42,6 +44,14 @@ export const fr = {
   'viewer.pageLabel': 'Page {page} sur {count}',
   'footer.source': 'Code source et présentations sur GitHub',
   'footer.community': 'Communauté GenAI Nantes',
+  'community.title': 'Communauté',
+  'community.description':
+    'L’équipe qui organise le meetup GenAI Nantes et les entreprises partenaires qui le soutiennent.',
+  'community.intro':
+    'GenAI Nantes est organisé par des bénévoles passionnés d’IA générative, avec le soutien de ses partenaires.',
+  'community.team': 'L’équipe',
+  'community.partners': 'Partenaires',
+  'community.thanks': 'Merci à nos partenaires !',
 } as const;
 
 export type Key = keyof typeof fr;

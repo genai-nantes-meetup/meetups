@@ -1,6 +1,6 @@
 ---
 import { t, type Lang } from '../../i18n';
-import { homePath } from '../../lib/site/paths';
+import { communityPath, homePath } from '../../lib/site/paths';
 import Logo from '../atoms/Logo.astro';
 import LangSwitch from '../molecules/LangSwitch.astro';
 
@@ -14,7 +14,12 @@ const { lang, pathByLang } = Astro.props;
       <Logo />
       <span class="name">{t(lang, 'site.title')}</span>
     </a>
-    <LangSwitch lang={lang} pathByLang={pathByLang} />
+    <div class="actions">
+      <nav aria-label={t(lang, 'nav.main')}>
+        <a href={communityPath(lang)} class="nav-link">{t(lang, 'nav.community')}</a>
+      </nav>
+      <LangSwitch lang={lang} pathByLang={pathByLang} />
+    </div>
   </div>
 </header>
 
@@ -40,6 +45,23 @@ const { lang, pathByLang } = Astro.props;
     color: var(--color-text);
     font-weight: 700;
     text-decoration: none;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .nav-link {
+    display: inline-block;
+    padding: var(--space-2) var(--space-1);
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nav-link:hover {
+    color: var(--color-accent-strong);
+    text-decoration: underline;
   }
   .brand:hover {
     color: var(--color-accent-strong);

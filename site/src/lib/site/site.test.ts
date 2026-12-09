@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { EventEntry } from '../content/types';
 import { groupByYear } from './group-by-year';
-import { absoluteUrl, eventPath, homePath } from './paths';
+import { absoluteUrl, communityPath, eventPath, homePath } from './paths';
 import { isLang } from '../../i18n/locales';
 
 function event(slug: string, year: number): EventEntry {
@@ -42,6 +42,12 @@ describe('paths', () => {
   it('builds the localized home path with a trailing slash', () => {
     expect(homePath('fr')).toBe('/fr/');
     expect(homePath('en')).toBe('/en/');
+  });
+
+  it('builds the localized community path with a trailing slash', () => {
+    expect(communityPath('fr')).toBe('/fr/community/');
+    expect(communityPath('en')).toBe('/en/community/');
+    expect(absoluteUrl(communityPath('en'))).toBe('https://meetups.naomakers.com/en/community/');
   });
 
   it('builds the localized event path', () => {

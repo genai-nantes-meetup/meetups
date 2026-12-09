@@ -11,6 +11,10 @@ export function homePath(lang: Lang): string {
   return `/${lang}/`;
 }
 
+export function communityPath(lang: Lang): string {
+  return `/${lang}/community/`;
+}
+
 export function eventPath(lang: Lang, slug: string): string {
   return `/${lang}/events/${slug}/`;
 }
