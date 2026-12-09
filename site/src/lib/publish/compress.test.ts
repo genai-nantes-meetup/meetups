@@ -1,7 +1,7 @@
-import { mkdtemp, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GS_MISSING_MESSAGE, GS_PRESETS, compressPdf, defaultRunner, type Runner } from './compress';
 import { MAX_FILE_BYTES } from './limits';
 
@@ -14,6 +14,10 @@ beforeEach(async () => {
   src = path.join(dir, "Slide d'été.pdf");
   dest = path.join(dir, 'out.pdf');
   await writeFile(src, 'source');
+});
+
+afterEach(async () => {
+  await rm(dir, { recursive: true, force: true });
 });
 
 /** Fake gs: writes `sizeFor(preset)` bytes to the -sOutputFile target. */

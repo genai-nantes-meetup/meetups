@@ -1,7 +1,7 @@
-import { mkdir, mkdtemp, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Runner } from './compress';
 import { publishSlides } from './copy';
 import { MAX_FILE_BYTES } from './limits';
@@ -13,10 +13,13 @@ const WEIRD_BYTES = Buffer.from([0, 1, 2, 255, 254, 37, 80, 68, 70]);
 
 let root: string;
 let dist: string;
+// Every temp dir ever created by makeRepo, removed in afterEach (makeRepo runs again inside some tests).
+const created: string[] = [];
 
 async function makeRepo(extra?: (event: string) => Promise<void>) {
   root = await mkdtemp(path.join(tmpdir(), 'repo-'));
   dist = await mkdtemp(path.join(tmpdir(), 'dist-'));
+  created.push(root, dist);
   await writeFile(path.join(root, 'README.md'), README);
   const event = path.join(root, FOLDER);
   await mkdir(event);
@@ -30,6 +33,10 @@ async function makeRepo(extra?: (event: string) => Promise<void>) {
 
 beforeEach(async () => {
   await makeRepo();
+});
+
+afterEach(async () => {
+  await Promise.all(created.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
 describe('publishSlides', () => {
@@ -57,7 +64,6 @@ describe('publishSlides', () => {
 
   it('copies nothing for an event without slides', async () => {
     await makeRepo(async (event) => {
-      const { rm } = await import('node:fs/promises');
       await rm(path.join(event, 'deck'), { recursive: true });
       await rm(path.join(event, WEIRD_NAME));
     });
@@ -91,10 +97,9 @@ describe('publishSlides', () => {
   });
 
   it('does not call gs when every file fits', async () => {
-    const run: Runner = async () => {
-      throw new Error('gs must not run');
-    };
+    const run = vi.fn<Runner>(async () => {});
     await publishSlides(root, dist, run);
+    expect(run).not.toHaveBeenCalled();
   });
 
   it('fails with an actionable message when gs is missing and a PDF is oversized', async () => {
