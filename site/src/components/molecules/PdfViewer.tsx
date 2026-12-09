@@ -4,7 +4,7 @@ import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 // Vite emits the worker as its own hashed asset and returns its URL: no CDN, and it is never
 // inlined in a page bundle. `?url` only resolves a string, so importing it costs nothing at load.
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { INITIAL_VIEWER_STATE, viewerReducer } from '../../lib/viewer-state';
+import { arrowKeyAction, INITIAL_VIEWER_STATE, viewerReducer } from '../../lib/viewer-state';
 import {
   formatMegabytes,
   formatPageLabel,
@@ -62,6 +62,8 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
 
     const load = async () => {
       const pdfjs: PdfJs = await import('pdfjs-dist');
+      // The visitor may have switched slide while the library was loading: do not start a download.
+      if (cancelled) return;
       pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
       const task = pdfjs.getDocument({ url: slide.url, ...PDF_LOAD_OPTIONS });
       destroy = () => task.destroy();
@@ -96,6 +98,11 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
     });
     observer.observe(stage);
     return () => observer.disconnect();
+  }, [isReady]);
+
+  // Keyboard users who just opened the viewer land on the stage, ready for the arrow keys.
+  useEffect(() => {
+    if (isReady) stageRef.current?.focus();
   }, [isReady]);
 
   // Render the current page, cancelling any render still in flight.
@@ -136,14 +143,10 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
   }, [isReady, state.page, stageWidth, slide.url]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!isReady || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      dispatch({ type: 'next' });
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      dispatch({ type: 'prev' });
-    }
+    const action = arrowKeyAction(event.key, event, state);
+    if (!action) return; // not a page change: leave the key to the browser
+    event.preventDefault();
+    dispatch({ type: action });
   };
 
   const pageText = formatPageLabel(labels.pageLabel, state.page, state.pageCount);
@@ -152,26 +155,30 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
 
   return (
     <div className="sv-panel" onKeyDown={onKeyDown}>
+      {!isReady && (
+        <div className="sv-stage sv-poster">
+          {(state.status === 'idle' || state.status === 'error') && (
+            <button type="button" className="sv-btn sv-btn--primary" onClick={open}>
+              {labels.open}
+            </button>
+          )}
+          {state.status === 'idle' && <span className="sv-hint">{formatMegabytes(slide.bytes, lang)}</span>}
+          <p className={state.status === 'error' ? 'sv-status sv-error' : 'sv-status'} aria-live="polite">
+            {state.status === 'loading' && labels.loading}
+            {state.status === 'error' && labels.error}
+          </p>
+        </div>
+      )}
+
       <div className="sv-actions">
-        {(state.status === 'idle' || state.status === 'error') && (
-          <button type="button" className="sv-btn sv-btn--primary" onClick={open}>
-            {labels.open}
-          </button>
-        )}
         <a className="sv-link" href={slide.url} download>
           {labels.download}
         </a>
-        {state.status === 'idle' && <span className="sv-hint">{formatMegabytes(slide.bytes, lang)}</span>}
       </div>
-
-      <p className={state.status === 'error' ? 'sv-status sv-error' : 'sv-status'} aria-live="polite">
-        {state.status === 'loading' && labels.loading}
-        {state.status === 'error' && labels.error}
-      </p>
 
       {isReady && (
         <>
-          <div ref={stageRef} className="sv-stage" tabIndex={0} aria-label={labels.region}>
+          <div ref={stageRef} className="sv-stage" role="group" tabIndex={0} aria-label={labels.region}>
             <canvas ref={canvasRef} className="sv-canvas" role="img" aria-label={pageText} />
           </div>
           <div className="sv-toolbar">

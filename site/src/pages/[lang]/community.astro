@@ -1,5 +1,5 @@
 ---
-import ExternalLink from '../../components/atoms/ExternalLink.astro';
+import Icon from '../../components/atoms/Icon.astro';
 import { LANGS, isLang, t } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import { PARTNERS, TEAM, TEAM_PHOTO_SIZE } from '../../lib/site/community';
@@ -22,157 +22,188 @@ const pageTitle = `${t(lang, 'community.title')} | ${t(lang, 'site.title')}`;
   description={t(lang, 'community.description')}
   pathByLang={pathByLang}
 >
-  <div class="content">
-    <h1>{t(lang, 'community.title')}</h1>
-    <p class="intro">{t(lang, 'community.intro')}</p>
-
-    <section aria-labelledby="team-title">
-      <h2 id="team-title">{t(lang, 'community.team')}</h2>
-      <ul class="team">
-        {
-          TEAM.map((member) => (
-            <li class="card member">
-              <img
-                src={member.photo}
-                alt={member.name}
-                width={TEAM_PHOTO_SIZE}
-                height={TEAM_PHOTO_SIZE}
-                loading="lazy"
-                class="photo"
-              />
-              <p class="name">{member.name}</p>
-              <ExternalLink href={member.linkedin}>
-                {t(lang, 'link.linkedin')}
-                <span class="sr-only">
-                  {' '}
-                  {member.name} {t(lang, 'link.newTab')}
-                </span>
-              </ExternalLink>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section aria-labelledby="partners-title">
-      <h2 id="partners-title">{t(lang, 'community.partners')}</h2>
-      <p class="thanks">{t(lang, 'community.thanks')}</p>
-      <ul class="partners">
-        {
-          PARTNERS.map((partner) => (
-            <li class="card partner">
-              <ExternalLink href={partner.url}>
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  width={partner.width}
-                  height={partner.height}
-                  loading="lazy"
-                  class="logo"
-                />
-                <span class="sr-only">{t(lang, 'link.newTab')}</span>
-              </ExternalLink>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+  <div class="top">
+    <div class="inner">
+      <h1>{t(lang, 'community.title')}</h1>
+      <p class="intro">{t(lang, 'community.intro')}</p>
+    </div>
   </div>
+
+  <section class="block reveal" aria-labelledby="team-title">
+    <h2 id="team-title">{t(lang, 'community.team')}</h2>
+    <ul class="team">
+      {
+        TEAM.map((member) => (
+          <li class="member">
+            <img
+              src={member.photo}
+              alt={member.name}
+              width={TEAM_PHOTO_SIZE}
+              height={TEAM_PHOTO_SIZE}
+              loading="lazy"
+              class="photo"
+            />
+            <p class="name">{member.name}</p>
+            <a class="linkedin" href={member.linkedin} rel="noopener noreferrer" target="_blank">
+              <Icon name="linkedin" />
+              <span>{t(lang, 'link.linkedin')}</span>
+              <span class="sr-only">
+                {member.name} {t(lang, 'link.newTab')}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block reveal" aria-labelledby="partners-title">
+    <h2 id="partners-title">{t(lang, 'community.partners')}</h2>
+    <p class="thanks">{t(lang, 'community.thanks')}</p>
+    <ul class="partners">
+      {
+        PARTNERS.map((partner) => (
+          <li>
+            <a class="tile" href={partner.url} rel="noopener noreferrer" target="_blank">
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                width={partner.width}
+                height={partner.height}
+                loading="lazy"
+                class="logo"
+              />
+              <span class="sr-only">{t(lang, 'link.newTab')}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .content {
-    /* Every logo shows at this height; its width follows the aspect ratio (object-fit: contain). */
-    --logo-height: 3.5rem;
+  .top {
+    background: var(--gradient-hero);
+  }
+  .inner {
+    display: grid;
+    gap: var(--space-4);
     max-width: var(--page-max-width);
     margin: 0 auto;
-    padding: var(--space-8) var(--page-gutter) 0;
+    padding: var(--space-12) var(--page-gutter);
   }
   h1 {
-    margin: 0 0 var(--space-2);
-    font-size: 2rem;
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+  }
+  .intro {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .block {
+    max-width: var(--page-max-width);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--page-gutter);
   }
   h2 {
-    margin: var(--space-8) 0 var(--space-4);
-    font-size: 1.5rem;
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
   }
-  .intro,
   .thanks {
-    margin: 0 0 var(--space-4);
+    margin: calc(var(--space-3) * -1) 0 var(--space-6);
+    max-width: 38rem;
     color: var(--color-text-muted);
-    max-width: 40rem;
+    font-size: var(--text-lg);
   }
   ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
   }
   @media (min-width: 40rem) {
-    ul {
+    .team {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .partners {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   @media (min-width: 64rem) {
     .team {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-    .partners {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
   }
-  .card {
+  .member {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-3);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
   }
-  .member {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    text-align: center;
-  }
   .photo {
     width: 100%;
-    max-width: 8rem;
     aspect-ratio: 1;
-    border-radius: 50%;
+    border-radius: var(--radius-card);
     object-fit: cover;
   }
   .name {
-    margin: 0;
-    font-weight: 700;
+    margin: var(--space-2) var(--space-2) 0;
+    font-weight: 650;
+    letter-spacing: var(--tracking-snug);
     overflow-wrap: anywhere;
   }
-  .partner {
-    display: flex;
-    padding: var(--space-4);
+  .linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    margin-inline: var(--space-2);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
   }
-  .partner :global(a) {
+  .linkedin:hover {
+    text-decoration: underline;
+  }
+  .tile {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    border-radius: var(--radius-logo);
+    height: 6rem;
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-logo-tile); /* white in both modes so dark logos stay readable */
   }
   .logo {
     width: 100%;
-    height: var(--logo-height);
+    max-height: 3rem;
     object-fit: contain;
   }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  @media (prefers-reduced-motion: no-preference) {
+    .tile,
+    .member {
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+    .tile:hover,
+    .member:hover {
+      transform: translateY(-3px);
+    }
   }
 </style>

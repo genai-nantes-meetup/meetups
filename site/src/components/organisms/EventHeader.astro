@@ -2,43 +2,126 @@
 import type { EventEntry } from '../../lib/content/types';
 import { homePath } from '../../lib/site/paths';
 import { formatDate, t, type Lang } from '../../i18n';
+import Icon from '../atoms/Icon.astro';
+import SpeakerChip from '../atoms/SpeakerChip.astro';
+import LinkList from '../molecules/LinkList.astro';
+import { externalResources } from '../../lib/site/external-resources';
 
 type Props = { event: EventEntry; lang: Lang };
 const { event, lang } = Astro.props;
+const resources = externalResources(event.resources);
 ---
 
 <header class="head">
-  <a class="back" href={homePath(lang)}>{t(lang, 'event.back')}</a>
+  <a class="back" href={homePath(lang)}>
+    <span class="back-icon"><Icon name="arrow-right" /></span>
+    {t(lang, 'event.back')}
+  </a>
   <p class="meta">
-    <time datetime={event.date}>{formatDate(event.date, lang)}</time>
     <span class="code">{event.code}</span>
+    <time datetime={event.date}>{formatDate(event.date, lang)}</time>
   </p>
   <h1>{event.title}</h1>
+
+  {
+    event.speakers.length > 0 && (
+      <section aria-labelledby="speakers" class="block">
+        <h2 id="speakers" class="sr-only">
+          {t(lang, 'event.speakers')}
+        </h2>
+        <ul class="chips">
+          {event.speakers.map((speaker) => (
+            <li>
+              <SpeakerChip speaker={speaker} lang={lang} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    event.eventLinks.length > 0 && (
+      <section aria-labelledby="event-links" class="block">
+        <h2 id="event-links" class="sr-only">
+          {t(lang, 'event.links')}
+        </h2>
+        <LinkList links={event.eventLinks} lang={lang} />
+      </section>
+    )
+  }
+
+  {
+    resources.length > 0 && (
+      <section aria-labelledby="resources" class="block">
+        <h2 id="resources" class="sr-only">
+          {t(lang, 'event.resources')}
+        </h2>
+        <LinkList links={resources} lang={lang} icon="play" />
+      </section>
+    )
+  }
 </header>
 
 <style>
   .head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    align-items: flex-start;
+    gap: var(--space-4);
   }
   .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
     font-size: var(--font-size-small);
     font-weight: 600;
+    text-decoration: none;
+  }
+  .back:hover {
+    text-decoration: underline;
+  }
+  .back-icon {
+    display: inline-flex;
+    transform: scaleX(-1); /* the shared right arrow, mirrored to point back */
   }
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-3);
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
     margin: 0;
+    font-family: var(--font-mono);
+  }
+  .code {
+    color: var(--color-accent);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+  .meta time {
     color: var(--color-text-muted);
     font-size: var(--font-size-small);
   }
-  .code {
-    font-weight: 600;
-  }
   h1 {
     margin: 0;
-    font-size: 1.75rem;
+    max-width: 24ch;
+    /* Event titles run up to about 65 characters: smaller than the home h1 so they stay at 2 or 3 lines. */
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+    text-wrap: balance;
+  }
+  .block {
+    max-width: 100%;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 </style>

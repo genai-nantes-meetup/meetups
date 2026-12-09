@@ -1,13 +1,10 @@
 ---
-import LinkList from '../../../components/molecules/LinkList.astro';
-import SlideList from '../../../components/molecules/SlideList.astro';
 import EventHeader from '../../../components/organisms/EventHeader.astro';
 import SlideViewer from '../../../components/organisms/SlideViewer';
 import { LANGS, isLang, t } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { loadEvents } from '../../../lib/content/load-events';
 import { REPO_ROOT } from '../../../lib/site/links';
-import { externalResources } from '../../../lib/site/external-resources';
 import { eventPath } from '../../../lib/site/paths';
 import { slideUrl } from '../../../lib/slide-url';
 import type { ViewerLabels } from '../../../lib/viewer-labels';
@@ -22,8 +19,6 @@ export async function getStaticPaths() {
 const { lang } = Astro.params;
 if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
 const { event } = Astro.props;
-
-const resources = externalResources(event.resources);
 
 const pathByLang = { fr: eventPath('fr', event.slug), en: eventPath('en', event.slug) };
 const viewerSlides = event.slides.map((slide) => ({
@@ -54,67 +49,53 @@ const description = `${event.code} - ${event.title}. ${t(lang, 'site.description
 ---
 
 <Base lang={lang} title={title} description={description} pathByLang={pathByLang}>
-  <div class="content">
-    <EventHeader event={event} lang={lang} />
-
-    {
-      event.speakers.length > 0 && (
-        <section aria-labelledby="speakers">
-          <h2 id="speakers">{t(lang, 'event.speakers')}</h2>
-          <LinkList links={event.speakers} />
-        </section>
-      )
-    }
-
-    {
-      event.eventLinks.length > 0 && (
-        <section aria-labelledby="event-links">
-          <h2 id="event-links">{t(lang, 'event.links')}</h2>
-          <LinkList links={event.eventLinks} />
-        </section>
-      )
-    }
-
-    {
-      resources.length > 0 && (
-        <section aria-labelledby="resources">
-          <h2 id="resources">{t(lang, 'event.resources')}</h2>
-          <LinkList links={resources} />
-        </section>
-      )
-    }
-
-    <section aria-labelledby="slides">
-      <h2 id="slides">{t(lang, 'event.slides')}</h2>
-      {
-        event.slides.length > 0 ? (
-          <>
-            <SlideList event={event} lang={lang} />
-            <SlideViewer client:visible slides={viewerSlides} labels={viewerLabels} lang={lang} />
-          </>
-        ) : (
-          <p class="empty">{t(lang, 'event.noSlides')}</p>
-        )
-      }
-    </section>
+  <div class="top">
+    <div class="inner">
+      <EventHeader event={event} lang={lang} />
+    </div>
   </div>
+
+  <section class="slides reveal" aria-labelledby="slides">
+    <h2 id="slides">{t(lang, 'event.slides')}</h2>
+    {
+      event.slides.length > 0 ? (
+        <SlideViewer client:visible slides={viewerSlides} labels={viewerLabels} lang={lang} />
+      ) : (
+        <p class="empty">{t(lang, 'event.noSlides')}</p>
+      )
+    }
+  </section>
 </Base>
 
 <style>
-  .content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+  /* Same gradient as the home hero, calmer: it only frames the header. */
+  .top {
+    background: var(--gradient-hero);
+  }
+  .inner {
     max-width: var(--page-max-width);
     margin: 0 auto;
     padding: var(--space-8) var(--page-gutter) var(--space-12);
   }
+  .slides {
+    max-width: var(--page-max-width);
+    margin: var(--space-12) auto 0;
+    padding: 0 var(--page-gutter);
+  }
   h2 {
-    margin: 0 0 var(--space-3);
-    font-size: 1.25rem;
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
   }
   .empty {
     margin: 0;
+    padding: var(--space-8) var(--space-6);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
     color: var(--color-text-muted);
+    font-size: var(--text-lg);
   }
 </style>

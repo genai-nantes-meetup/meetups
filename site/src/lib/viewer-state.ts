@@ -62,3 +62,24 @@ export function viewerReducer(state: ViewerState, action: ViewerAction): ViewerS
       return INITIAL_VIEWER_STATE;
   }
 }
+
+/** Modifier keys of a keyboard event, the only part the arrow-key helper reads. */
+export type KeyModifiers = { altKey: boolean; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean };
+
+/**
+ * Page action for an arrow key press, or null when the key must be left to the browser.
+ * Null for modified presses (Alt, Ctrl, Meta, Shift: browser and assistive-tech shortcuts), for
+ * other keys, and when the page would not change (not ready, already on the first or last page),
+ * so `preventDefault` is only called when the viewer actually moves.
+ */
+export function arrowKeyAction(
+  key: string,
+  modifiers: KeyModifiers,
+  state: ViewerState,
+): 'next' | 'prev' | null {
+  if (state.status !== 'ready') return null;
+  if (modifiers.altKey || modifiers.ctrlKey || modifiers.metaKey || modifiers.shiftKey) return null;
+  if (key === 'ArrowRight') return state.page < state.pageCount ? 'next' : null;
+  if (key === 'ArrowLeft') return state.page > FIRST_PAGE ? 'prev' : null;
+  return null;
+}

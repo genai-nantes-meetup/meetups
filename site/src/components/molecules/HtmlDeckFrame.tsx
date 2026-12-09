@@ -15,18 +15,7 @@ export default function HtmlDeckFrame({ slide, labels, lang }: Props) {
 
   return (
     <div className="sv-panel">
-      <div className="sv-actions">
-        {!opened && (
-          <button type="button" className="sv-btn sv-btn--primary" onClick={() => setOpened(true)}>
-            {labels.open}
-          </button>
-        )}
-        <a className="sv-link" href={slide.url} target="_blank" rel="noopener">
-          {labels.openInNewTab}
-        </a>
-        {!opened && <span className="sv-hint">{formatMegabytes(slide.bytes, lang)}</span>}
-      </div>
-      {opened && (
+      {opened ? (
         <div className="sv-stage">
           <iframe
             className="sv-frame"
@@ -36,7 +25,19 @@ export default function HtmlDeckFrame({ slide, labels, lang }: Props) {
             loading="lazy"
           />
         </div>
+      ) : (
+        <div className="sv-stage sv-poster">
+          <button type="button" className="sv-btn sv-btn--primary" onClick={() => setOpened(true)}>
+            {labels.open}
+          </button>
+          <span className="sv-hint">{formatMegabytes(slide.bytes, lang)}</span>
+        </div>
       )}
+      <div className="sv-actions">
+        <a className="sv-link" href={slide.url} target="_blank" rel="noopener">
+          {labels.openInNewTab}
+        </a>
+      </div>
     </div>
   );
 }

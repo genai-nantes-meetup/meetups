@@ -3,7 +3,7 @@ import { formatDate, t, type Lang } from '../../i18n';
 import type { EventEntry } from '../../lib/content/types';
 import { eventPath } from '../../lib/site/paths';
 import Button from '../atoms/Button.astro';
-import Icon from '../atoms/Icon.astro';
+import SpeakerChip from '../atoms/SpeakerChip.astro';
 
 type Props = { event: EventEntry; lang: Lang };
 const { event, lang } = Astro.props;
@@ -22,11 +22,7 @@ const hasSlides = event.slides.length > 0;
           <ul class="speakers" aria-label={t(lang, 'event.speakers')}>
             {event.speakers.map((speaker) => (
               <li>
-                <a class="chip" href={speaker.url} rel="noopener noreferrer" target="_blank">
-                  <span>{speaker.label}</span>
-                  <Icon name="linkedin" />
-                  <span class="sr-only">{t(lang, 'link.newTab')}</span>
-                </a>
+                <SpeakerChip speaker={speaker} lang={lang} />
               </li>
             ))}
           </ul>
@@ -110,40 +106,12 @@ const hasSlides = event.slides.length > 0;
     padding: 0;
     list-style: none;
   }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--tap-target);
-    padding: 0 var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-text);
-    font-size: var(--font-size-small);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .chip:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent-strong);
-  }
   .cta {
     padding-top: var(--space-2);
   }
   @media (min-width: 40rem) {
     .panel {
       padding: var(--space-12) var(--space-12);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .chip {
-      transition:
-        transform var(--duration-fast) var(--ease-press),
-        border-color var(--duration-fast) var(--ease-press);
-    }
-    .chip:active {
-      transform: translateY(1px) scale(0.98);
     }
   }
 </style>
