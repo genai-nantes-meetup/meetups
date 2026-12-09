@@ -1,0 +1,55 @@
+---
+import { t, type Lang } from '../../i18n';
+import {
+  EVENTBRITE_URL,
+  LINKEDIN_URL,
+  MEETUP_URL,
+  REPOSITORY_URL,
+} from '../../lib/site/links';
+import ExternalLink from '../atoms/ExternalLink.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="inner">
+    <p class="community">{t(lang, 'footer.community')}</p>
+    <ul class="links">
+      <li><ExternalLink href={MEETUP_URL}>{t(lang, 'link.meetup')}</ExternalLink></li>
+      <li><ExternalLink href={EVENTBRITE_URL}>{t(lang, 'link.eventbrite')}</ExternalLink></li>
+      <li><ExternalLink href={LINKEDIN_URL}>{t(lang, 'link.linkedin')}</ExternalLink></li>
+      <li><ExternalLink href={REPOSITORY_URL}>{t(lang, 'footer.source')}</ExternalLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--page-gutter);
+  }
+  .community {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

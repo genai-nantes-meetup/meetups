@@ -12,7 +12,11 @@ Static bilingual (fr/en) Astro site. Lists GenAI Nantes meetup events, shows sli
 
 ## Folder map
 
-- `src/pages/`: Astro routes. `index.astro` redirects to `/fr/`.
+- `src/pages/[lang]/`: localized routes (`fr`, `en`). `/` redirects to `/fr/` via `redirects` in `astro.config.ts`.
+- `src/i18n/`: dictionaries (`fr.ts` defines the key union, `en.ts` must match), `t`, `slideCount`, `formatDate`.
+- `src/components/{atoms,molecules,organisms}/`: atomic design. `src/layouts/Base.astro`: head, hreflang, header, footer.
+- `src/styles/tokens.css`: design tokens (accent colour justified there) and base reset.
+- `src/lib/site/`: path helpers, year grouping, external community links.
 - `docs/`: design spec.
 - `src/lib/publish/`: copies slides into `dist/slides/<slug>/`, compresses PDFs over 25 MiB with Ghostscript (`gs` required), enforces Cloudflare limits. Run by `scripts/publish-slides.ts` after `astro build`.
 - `src/integrations/slides-dev-server.ts`: serves `/slides/...` from the repo folders in dev.

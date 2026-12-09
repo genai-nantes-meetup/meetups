@@ -1,0 +1,56 @@
+---
+import '../styles/tokens.css';
+import { LANGS, DEFAULT_LANG, t, type Lang } from '../i18n';
+import Footer from '../components/organisms/Footer.astro';
+import Header from '../components/organisms/Header.astro';
+
+type Props = {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of the same page in each language, for the language switch and hreflang alternates. */
+  pathByLang: Record<Lang, string>;
+};
+const { lang, title, description, pathByLang } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="canonical" href={pathByLang[lang]} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={pathByLang[l]} />)}
+    <link rel="alternate" hreflang="x-default" href={pathByLang[DEFAULT_LANG]} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t(lang, 'nav.skip')}</a>
+    <Header lang={lang} pathByLang={pathByLang} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style is:global>
+  .skip {
+    position: absolute;
+    left: var(--space-2);
+    top: -4rem; /* off-screen until focused */
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: var(--radius-card);
+    z-index: 10;
+  }
+  .skip:focus {
+    top: var(--space-2);
+  }
+  .skip:hover {
+    color: var(--color-on-accent);
+  }
+</style>

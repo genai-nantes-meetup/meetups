@@ -1,0 +1,65 @@
+---
+import { t, type Lang } from '../../i18n';
+import { EVENTBRITE_URL, LINKEDIN_URL, MEETUP_URL } from '../../lib/site/links';
+import ExternalLink from '../atoms/ExternalLink.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+
+/** Intrinsic size of assets/cover.webp: lets the browser reserve space and avoids layout shift. */
+const BANNER_WIDTH = 1024;
+const BANNER_HEIGHT = 576;
+---
+
+<section class="hero">
+  <img
+    src="/cover.webp"
+    alt={t(lang, 'banner.alt')}
+    width={BANNER_WIDTH}
+    height={BANNER_HEIGHT}
+    class="banner"
+    fetchpriority="high"
+  />
+  <div class="text">
+    <h1>{t(lang, 'site.title')}</h1>
+    <p class="tagline">{t(lang, 'site.tagline')}</p>
+    <p class="next">
+      <strong>{t(lang, 'home.nextEvents')}</strong>
+      <ExternalLink href={MEETUP_URL}>{t(lang, 'link.meetup')}</ExternalLink>
+      <ExternalLink href={EVENTBRITE_URL}>{t(lang, 'link.eventbrite')}</ExternalLink>
+      <ExternalLink href={LINKEDIN_URL}>{t(lang, 'link.linkedin')}</ExternalLink>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .banner {
+    width: 100%;
+    max-height: 22rem; /* keeps the banner from filling the whole first screen on wide displays */
+    object-fit: cover;
+  }
+  .text {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--page-gutter);
+  }
+  h1 {
+    margin: 0 0 var(--space-2);
+    font-size: 2rem;
+  }
+  .tagline {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    max-width: 40rem;
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+  }
+</style>

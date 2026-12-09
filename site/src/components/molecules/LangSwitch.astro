@@ -1,0 +1,43 @@
+---
+import { LANGS, LANG_NAMES, t, tFormat, type Lang } from '../../i18n';
+
+type Props = {
+  lang: Lang;
+  /** Path of the current page in each language. */
+  pathByLang: Record<Lang, string>;
+};
+const { lang, pathByLang } = Astro.props;
+const others = LANGS.filter((l) => l !== lang);
+---
+
+<nav aria-label={t(lang, 'lang.switch')} class="lang-switch">
+  {
+    others.map((other) => (
+      <a
+        href={pathByLang[other]}
+        hreflang={other}
+        lang={other}
+        aria-label={tFormat(lang, 'lang.switchTo', { language: LANG_NAMES[other] })}
+      >
+        {LANG_NAMES[other]}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .lang-switch a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lang-switch a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-strong);
+  }
+</style>

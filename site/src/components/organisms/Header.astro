@@ -1,0 +1,47 @@
+---
+import { t, type Lang } from '../../i18n';
+import { homePath } from '../../lib/site/paths';
+import Logo from '../atoms/Logo.astro';
+import LangSwitch from '../molecules/LangSwitch.astro';
+
+type Props = { lang: Lang; pathByLang: Record<Lang, string> };
+const { lang, pathByLang } = Astro.props;
+---
+
+<header class="header">
+  <div class="inner">
+    <a href={homePath(lang)} class="brand">
+      <Logo alt={t(lang, 'logo.alt')} />
+      <span class="name">{t(lang, 'site.title')}</span>
+    </a>
+    <LangSwitch lang={lang} pathByLang={pathByLang} />
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-3) var(--page-gutter);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .brand:hover {
+    color: var(--color-accent-strong);
+  }
+</style>

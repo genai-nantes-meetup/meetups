@@ -1,0 +1,30 @@
+/**
+ * French dictionary: the source of truth for the key union (`Key`).
+ * `en.ts` is typed against it, so a missing English key fails the type check.
+ * `{count}` is replaced by `slideCount`.
+ */
+export const fr = {
+  'site.title': 'GenAI Nantes',
+  'site.tagline': 'Les meetups IA générative de Nantes : événements, présentations et ressources.',
+  'site.description':
+    'Retrouvez tous les événements du meetup GenAI Nantes et consultez les slides des présentations.',
+  'banner.alt': 'Bannière GenAI Nantes : les lettres AI entourées de points lumineux',
+  'logo.alt': 'Logo GenAI Nantes',
+  'nav.main': 'Navigation principale',
+  'nav.events': 'Événements',
+  'nav.skip': 'Aller au contenu',
+  'lang.switch': 'Changer de langue',
+  'lang.switchTo': 'Passer le site en {language}',
+  'home.nextEvents': 'Prochains événements',
+  'home.empty': 'Aucun événement pour le moment.',
+  'link.meetup': 'Meetup',
+  'link.eventbrite': 'Eventbrite',
+  'link.linkedin': 'LinkedIn',
+  'slides.one': '{count} slide',
+  'slides.other': '{count} slides',
+  'event.speakers': 'Intervenants',
+  'footer.source': 'Code source et présentations sur GitHub',
+  'footer.community': 'Communauté GenAI Nantes',
+} as const;
+
+export type Key = keyof typeof fr;

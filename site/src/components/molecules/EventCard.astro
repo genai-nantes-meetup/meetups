@@ -1,0 +1,89 @@
+---
+import type { EventEntry } from '../../lib/content/types';
+import { eventPath } from '../../lib/site/paths';
+import { formatDate, slideCount, type Lang } from '../../i18n';
+import Badge from '../atoms/Badge.astro';
+
+type Props = { event: EventEntry; lang: Lang };
+const { event, lang } = Astro.props;
+const speakers = event.speakers.map((s) => s.label).join(', ');
+---
+
+<article class="card">
+  <p class="meta">
+    <time datetime={event.date}>{formatDate(event.date, lang)}</time>
+    <span class="code">{event.code}</span>
+  </p>
+  <h3 class="title">
+    <a href={eventPath(lang, event.slug)}>{event.title}</a>
+  </h3>
+  {speakers && <p class="speakers">{speakers}</p>}
+  <p class="foot"><Badge>{slideCount(lang, event.slides.length)}</Badge></p>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover,
+  .card:focus-within {
+    box-shadow: var(--shadow-card-hover);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+  .code {
+    font-weight: 600;
+  }
+  .title {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  /* The title link covers the whole card, so the entire card is clickable. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+  /* The ring goes around the whole card, which the link covers. */
+  .title a:focus-visible {
+    outline: none;
+  }
+  .card:has(.title a:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .title a:hover {
+    color: var(--color-accent-strong);
+  }
+  .speakers {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    overflow-wrap: anywhere;
+  }
+  .foot {
+    margin: auto 0 0;
+    padding-top: var(--space-2);
+  }
+</style>

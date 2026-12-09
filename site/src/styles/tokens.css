@@ -1,0 +1,100 @@
+/*
+ * Design tokens and base reset.
+ * Media queries cannot read custom properties; the breakpoints used by components are
+ * 40rem (2 columns: two cards fit side by side) and 64rem (3 columns).
+ */
+:root {
+  /*
+   * Accent: teal, taken from the cyan glow of the banner (assets/cover.webp).
+   * The logo (assets/logo.png) is pure black on white, so it offers no brand colour;
+   * the banner's cyan is the only saturated brand hue.
+   * Darkened to #0e7490 so white text on it reaches 5.4:1 (WCAG AA needs 4.5:1)
+   * and it also reads as link text on the white page.
+   */
+  --color-accent: #0e7490;
+  --color-accent-strong: #155e75; /* hover, 7.3:1 on white */
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #ecfeff; /* tinted badge background; accent text on it stays above 5:1 */
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f7f8; /* page sections under the banner */
+  --color-border: #dde1e5;
+  --color-text: #1b2430; /* 16:1 on white */
+  --color-text-muted: #4b5563; /* 7.6:1 on white */
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-small: 0.875rem;
+  --line-height: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Side padding is never below 16px on any screen. */
+  --page-gutter: max(var(--space-4), env(safe-area-inset-left));
+  --page-max-width: 72rem;
+
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 3px rgb(16 24 40 / 10%);
+  --shadow-card-hover: 0 6px 16px rgb(16 24 40 / 14%);
+  --focus-ring: 3px solid var(--color-accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

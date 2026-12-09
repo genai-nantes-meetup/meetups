@@ -1,17 +1,16 @@
 import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
+import { DEFAULT_LANG, LANGS } from './src/i18n/locales';
 import { slidesDevServer } from './src/integrations/slides-dev-server';
-
-// French is the default locale: the community is based in Nantes.
-const DEFAULT_LOCALE = 'fr';
-const LOCALES = ['fr', 'en'];
 
 export default defineConfig({
   // Static output: Cloudflare Pages serves plain files.
   output: 'static',
   integrations: [react(), slidesDevServer()],
   i18n: {
-    defaultLocale: DEFAULT_LOCALE,
-    locales: LOCALES,
+    defaultLocale: DEFAULT_LANG,
+    locales: [...LANGS],
   },
+  // Static redirect page (meta refresh) from the site root to the default language.
+  redirects: { '/': `/${DEFAULT_LANG}/` },
 });

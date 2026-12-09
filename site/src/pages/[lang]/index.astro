@@ -1,0 +1,39 @@
+---
+import EventList from '../../components/organisms/EventList.astro';
+import Hero from '../../components/organisms/Hero.astro';
+import { LANGS, isLang, t } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { loadEvents } from '../../lib/content/load-events';
+import { REPO_ROOT } from '../../lib/site/links';
+import { homePath } from '../../lib/site/paths';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
+
+const events = await loadEvents(REPO_ROOT);
+const pathByLang = { fr: homePath('fr'), en: homePath('en') };
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'site.title')}
+  description={t(lang, 'site.description')}
+  pathByLang={pathByLang}
+>
+  <Hero lang={lang} />
+  <div class="content">
+    <EventList events={events} lang={lang} />
+  </div>
+</Base>
+
+<style>
+  .content {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-8) var(--page-gutter) 0;
+  }
+</style>

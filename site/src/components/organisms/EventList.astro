@@ -1,0 +1,60 @@
+---
+import { t, type Lang } from '../../i18n';
+import type { EventEntry } from '../../lib/content/types';
+import { groupByYear } from '../../lib/site/group-by-year';
+import EventCard from '../molecules/EventCard.astro';
+
+type Props = { events: EventEntry[]; lang: Lang };
+const { events, lang } = Astro.props;
+const groups = groupByYear(events);
+---
+
+{
+  groups.length === 0 ? (
+    <p class="empty">{t(lang, 'home.empty')}</p>
+  ) : (
+    groups.map((group) => (
+      <section class="year" aria-labelledby={`year-${group.year}`}>
+        <h2 id={`year-${group.year}`}>{group.year}</h2>
+        <ul class="grid">
+          {group.events.map((event) => (
+            <li>
+              <EventCard event={event} lang={lang} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )
+}
+
+<style>
+  .year {
+    margin-bottom: var(--space-8);
+  }
+  h2 {
+    margin: 0 0 var(--space-4);
+    font-size: 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* minmax(0) lets long titles wrap instead of widening the page */
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .empty {
+    color: var(--color-text-muted);
+  }
+</style>

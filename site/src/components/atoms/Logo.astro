@@ -1,0 +1,17 @@
+---
+type Props = { alt: string; size?: number };
+
+/** Header logo: 2x the displayed size keeps it sharp on high-density screens (source is 500 px). */
+const DEFAULT_SIZE = 40;
+const { alt, size = DEFAULT_SIZE } = Astro.props;
+---
+
+<img src="/logo.png" alt={alt} width={size} height={size} class="logo" />
+
+<style>
+  .logo {
+    border-radius: var(--radius-pill);
+    background: #fff;
+    flex: none;
+  }
+</style>
