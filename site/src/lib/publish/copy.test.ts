@@ -134,6 +134,31 @@ describe('publishSlides', () => {
     expect(calls[0]).toEqual(['gs', '--version']);
   });
 
+  it('never hands a % or the user file name to gs, and leaves no temp file', async () => {
+    const name = '90% IA (v2).pdf';
+    await makeRepo(async (event) => {
+      await writeFile(path.join(event, name), Buffer.alloc(MAX_FILE_BYTES + 1));
+    });
+    const calls: string[][] = [];
+    const run: Runner = async (cmd, args) => {
+      calls.push([cmd, ...args]);
+      const out = args.find((a) => a.startsWith('-sOutputFile='));
+      if (out) await writeFile(out.slice('-sOutputFile='.length), 'small');
+    };
+    await publishSlides(root, dist, run);
+    const gsRuns = calls.filter((c) => c[1] !== '--version');
+    expect(gsRuns.length).toBeGreaterThan(0);
+    for (const call of gsRuns) {
+      for (const arg of call) {
+        expect(arg).not.toContain('%');
+        expect(arg).not.toContain(name);
+      }
+    }
+    const base = path.join(dist, 'slides', 's1e01');
+    expect(await readFile(path.join(base, name), 'utf8')).toBe('small');
+    expect((await readdir(base)).sort()).toEqual(['deck', name, WEIRD_NAME].sort());
+  });
+
   it('does not call gs when every file fits', async () => {
     const run = vi.fn<Runner>(async () => {});
     await publishSlides(root, dist, run);

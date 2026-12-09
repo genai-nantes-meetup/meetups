@@ -2,7 +2,7 @@ import { cp, mkdir, readdir, stat, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { loadEvents } from '../content/load-events';
 import type { EventEntry, Slide } from '../content/types';
-import { GS_COMMAND, compressPdf, defaultRunner, type Runner } from './compress';
+import { GS_COMMAND, GS_INPUT_NAME, compressPdf, defaultRunner, type Runner } from './compress';
 import { MAX_FILE_BYTES, checkLimits, type PublishedFile } from './limits';
 
 export const SLIDES_DIR = 'slides';
@@ -54,7 +54,8 @@ async function copyEvent(event: EventEntry, repoRoot: string, distDir: string, r
     await cp(src, dest, { recursive: true, filter: slide.kind === 'deck' ? isPublishableEntry : undefined });
     const isOversizedPdf = slide.kind === 'pdf' && (await stat(dest)).size > MAX_FILE_BYTES;
     if (isOversizedPdf) {
-      const original = `${dest}.original`;
+      // Fixed name: the path handed to Ghostscript must not contain the user's file name.
+      const original = path.join(path.dirname(dest), GS_INPUT_NAME);
       await cp(dest, original);
       try {
         await compressPdf(original, dest, run);
