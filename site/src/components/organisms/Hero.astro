@@ -37,9 +37,16 @@ const { lang } = Astro.props;
   }
   .banner {
     width: 100%;
-    max-height: 24rem; /* keeps the banner from filling the whole first screen on wide displays */
-    object-fit: cover;
-    object-position: center bottom; /* silhouettes and the base of the framed square stay visible when cropped */
+    height: auto; /* the whole banner shows at every width: it is never cropped */
+  }
+  /* Once the viewport is wider than the page container (72rem plus both gutters), the banner
+     sits inside that container like the rest of the page; its width, not its height, is capped. */
+  @media (min-width: 76rem) {
+    .banner {
+      max-width: var(--page-max-width);
+      margin: var(--space-6) auto 0;
+      border-radius: var(--radius-card);
+    }
   }
   .text {
     max-width: var(--page-max-width);
