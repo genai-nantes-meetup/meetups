@@ -16,8 +16,13 @@ Static bilingual (fr/en) Astro site. Lists GenAI Nantes meetup events, shows sli
 - `src/i18n/`: dictionaries (`fr.ts` defines the key union, `en.ts` must match), `t`, `slideCount`, `formatDate`.
 - `src/components/{atoms,molecules,organisms}/`: atomic design. `src/layouts/Base.astro`: head, hreflang, header, footer.
 - `src/styles/tokens.css`: design tokens (accent colour justified there) and base reset.
-- `src/lib/site/`: path helpers, year grouping, external community links.
+- `src/lib/content/`: parses root and event READMEs, scans slides, `loadEvents` (build-time source of truth).
+- `src/lib/site/`: path helpers, year grouping, external community links, `SITE_URL` (production origin, single definition).
+- `src/lib/slide-url.ts`, `viewer-*.ts`: slide URLs and PDF viewer state/labels.
+- `scripts/publish-slides.ts`: post-build step (see `src/lib/publish/`).
+- `assets-src/`: original images, not shipped. `public/`: static assets.
 - `docs/`: design spec.
+- `README.md`: run, content discovery, add an event, Cloudflare Pages deploy.
 - `src/lib/publish/`: copies slides into `dist/slides/<slug>/`, compresses PDFs over 25 MiB with Ghostscript (`gs` required), enforces Cloudflare limits. Run by `scripts/publish-slides.ts` after `astro build`.
 - `src/integrations/slides-dev-server.ts`: serves `/slides/...` from the repo folders in dev.
 - `astro.config.ts`: static output, React integration, i18n (`fr` default, `en`).
@@ -29,7 +34,9 @@ Run all before done:
 
 - `npm run check`: `astro check` (types).
 - `npm test`: Vitest.
-- `npm run build`: `astro build`.
+- `npm run build`: `astro build` then `tsx scripts/publish-slides.ts`. Needs `gs` when a PDF exceeds 25 MiB.
+- Node >= 22.23.4 (Astro 7, `@astrojs/react`).
+- In sandboxed shells, prefix `ASTRO_TELEMETRY_DISABLED=1` (telemetry write fails).
 
 ## Glossary
 
