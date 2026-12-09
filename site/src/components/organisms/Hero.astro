@@ -15,12 +15,14 @@ const { lang, eventsAnchor } = Astro.props;
 <section class="hero">
   <div class="inner">
     <h1 class="rise" style="--i: 0">{t(lang, 'hero.title')}</h1>
-    <p class="lead rise" style="--i: 1">{t(lang, 'hero.lead')}</p>
-    <div class="actions rise" style="--i: 2">
-      <Button href={`#${eventsAnchor}`} icon="arrow-down">{t(lang, 'hero.cta.replays')}</Button>
-      <Button href={MEETUP_URL} variant="secondary" icon="arrow-up-right" external lang={lang}>
-        {t(lang, 'hero.cta.follow')}
-      </Button>
+    <div class="copy">
+      <p class="lead rise" style="--i: 1">{t(lang, 'hero.lead')}</p>
+      <div class="actions rise" style="--i: 2">
+        <Button href={`#${eventsAnchor}`} icon="arrow-down">{t(lang, 'hero.cta.replays')}</Button>
+        <Button href={MEETUP_URL} variant="secondary" icon="arrow-up-right" external lang={lang}>
+          {t(lang, 'hero.cta.follow')}
+        </Button>
+      </div>
     </div>
     <div class="media rise" style="--i: 3">
       <img
@@ -77,35 +79,43 @@ const { lang, eventsAnchor } = Astro.props;
     box-shadow: var(--shadow-media);
   }
 
+  /* Below the desktop breakpoint the wrapper vanishes: the stack is title, lead, buttons, banner. */
+  .copy {
+    display: contents;
+  }
+
   /*
-   * Desktop: the headline spans the first row (two lines), the lead and buttons sit left of the
-   * banner. Media queries cannot read custom properties: 64rem is the desktop breakpoint.
+   * Desktop: the headline spans the full container on top (two lines, huge), and below it a
+   * split row: lead + buttons left, banner right (50%). Media queries cannot read custom
+   * properties: 64rem is the desktop breakpoint.
+   *
+   * Width budget for two lines: Geist at -0.035em tracking averages about 0.5em per character.
+   * The longest title is 35 characters (fr), 2 lines of at most ~20 characters need 20 * 0.5 *
+   * 88px = 880px, under the 1120px content width (992px at 1024px wide, where the type is 67px).
+   * Height budget at 1280x720 (656px under the header): 48 padding + 2 * 80 * 1.05 title +
+   * 24 gap + about 245 banner + 32 padding = about 520px.
    */
   @media (min-width: 64rem) {
     .inner {
-      /* True split: text column left (about 45%), banner right (about 55%), both centred vertically. */
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
-        'title media'
-        'lead media'
-        'actions media';
-      grid-template-rows: auto auto auto;
+        'title title'
+        'copy media';
       align-content: center;
       column-gap: var(--space-12);
-      row-gap: var(--space-6);
-      padding-block: var(--space-8);
+      row-gap: var(--space-8);
+      padding-block: var(--space-12) var(--space-8);
     }
     h1 {
       grid-area: title;
       max-width: none;
-      /* The text column is about 480px wide: 2.75rem keeps the headline on two lines. */
-      font-size: 2.75rem;
+      font-size: clamp(3.5rem, 1rem + 5vw, 5.5rem);
     }
-    .lead {
-      grid-area: lead;
-    }
-    .actions {
-      grid-area: actions;
+    .copy {
+      grid-area: copy;
+      display: grid;
+      align-content: center;
+      gap: var(--space-6);
     }
     .media {
       grid-area: media;
