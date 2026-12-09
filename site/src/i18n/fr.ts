@@ -5,7 +5,6 @@
  */
 export const fr = {
   'site.title': 'GenAI Nantes',
-  'site.tagline': 'Les meetups IA générative de Nantes : événements, présentations et ressources.',
   'site.description':
     'Retrouvez tous les événements du meetup GenAI Nantes et consultez les slides des présentations.',
   'banner.alt': 'GenAI Nantes : trois personnes qui discutent autour d’un verre',
@@ -14,7 +13,19 @@ export const fr = {
   'nav.skip': 'Aller au contenu',
   'nav.community': 'Communauté',
   'lang.switch': 'Changer de langue',
-  'home.nextEvents': 'Prochains événements',
+  'hero.title': 'Les meetups IA générative de Nantes',
+  'hero.lead': 'Les présentations de chaque rencontre à revoir : slides, replays et ressources.',
+  'hero.cta.replays': 'Voir les replays',
+  'hero.cta.follow': 'Suivre sur Meetup',
+  'stats.meetups': 'Meetups organisés',
+  'stats.slides': 'Présentations en ligne',
+  'stats.since': 'Premier meetup',
+  'home.latest': 'Dernier meetup',
+  'home.viewSlides': 'Voir les slides',
+  'home.viewEvent': 'Voir l’événement',
+  'home.events.title': 'Tous les meetups',
+  'home.community.title': 'Une communauté de bénévoles',
+  'home.community.cta': 'Découvrir la communauté',
   'home.empty': 'Aucun événement pour le moment.',
   'link.meetup': 'Meetup',
   'link.eventbrite': 'Eventbrite',

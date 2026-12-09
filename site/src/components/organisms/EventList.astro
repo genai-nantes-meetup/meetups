@@ -2,59 +2,93 @@
 import { t, type Lang } from '../../i18n';
 import type { EventEntry } from '../../lib/content/types';
 import { groupByYear } from '../../lib/site/group-by-year';
-import EventCard from '../molecules/EventCard.astro';
+import EventRow from '../molecules/EventRow.astro';
 
-type Props = { events: EventEntry[]; lang: Lang };
-const { events, lang } = Astro.props;
+type Props = {
+  events: EventEntry[];
+  lang: Lang;
+  /** Anchor id: the hero's primary button jumps here. */
+  id: string;
+};
+const { events, lang, id } = Astro.props;
 const groups = groupByYear(events);
 ---
 
-{
-  groups.length === 0 ? (
-    <p class="empty">{t(lang, 'home.empty')}</p>
-  ) : (
-    groups.map((group) => (
-      <section class="year" aria-labelledby={`year-${group.year}`}>
-        <h2 id={`year-${group.year}`}>{group.year}</h2>
-        <ul class="grid">
-          {group.events.map((event) => (
-            <li>
-              <EventCard event={event} lang={lang} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  )
-}
+<section class="index" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="title">{t(lang, 'home.events.title')}</h2>
+  {
+    groups.length === 0 ? (
+      <p class="empty">{t(lang, 'home.empty')}</p>
+    ) : (
+      groups.map((group) => (
+        <section class="year" aria-labelledby={`year-${group.year}`}>
+          <h3 id={`year-${group.year}`} class="numeral">
+            {group.year}
+          </h3>
+          <ul class="rows">
+            {group.events.map((event) => (
+              <li class="reveal">
+                <EventRow event={event} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    )
+  }
+</section>
 
 <style>
+  .index {
+    max-width: var(--page-max-width);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--page-gutter);
+  }
+  .title {
+    margin: 0 0 var(--space-8);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+  }
   .year {
-    margin-bottom: var(--space-8);
-  }
-  h2 {
-    margin: 0 0 var(--space-4);
-    font-size: 1.5rem;
-  }
-  .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr); /* minmax(0) lets long titles wrap instead of widening the page */
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-12);
+  }
+  /* Outline year: real text (read by screen readers), drawn as a stroke. */
+  .numeral {
+    margin: 0;
+    font-size: var(--text-numeral);
+    font-weight: 800;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-numeral-stroke);
+  }
+  .rows {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  @media (min-width: 40rem) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 64rem) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
   .empty {
     color: var(--color-text-muted);
+  }
+  /*
+   * Desktop: the year sits in a left column and sticks under the header while its rows scroll.
+   * Media queries cannot read custom properties: 64rem is the desktop breakpoint.
+   */
+  @media (min-width: 64rem) {
+    .year {
+      /* 16rem fits a 4-digit year at the largest numeral size (about 240px). */
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+    .numeral {
+      align-self: start;
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-4));
+    }
   }
 </style>

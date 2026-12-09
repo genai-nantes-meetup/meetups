@@ -15,7 +15,8 @@ Static bilingual (fr/en) Astro site. Lists GenAI Nantes meetup events, shows sli
 - `src/pages/[lang]/`: localized routes (`fr`, `en`). `/` redirects to `/fr/` via `redirects` in `astro.config.ts`.
 - `src/i18n/`: dictionaries (`fr.ts` defines the key union, `en.ts` must match), `t`, `slideCount`, `formatDate`.
 - `src/components/{atoms,molecules,organisms}/`: atomic design. `src/layouts/Base.astro`: head, hreflang, header, footer.
-- `src/styles/tokens.css`: design tokens (accent colour justified there) and base reset.
+- `src/styles/tokens.css`: "Dusk" design tokens for light and dark (`prefers-color-scheme`, no toggle), contrast ratios, shape system, z-index scale, motion, grain; base reset. Components read tokens only. Geist and Geist Mono self-hosted (latin) via `@fontsource-variable`, `@font-face` rules in `Base.astro`; icons from `@phosphor-icons/core` (regular) through `atoms/Icon.astro`.
+- `src/lib/site/stats.ts`: real home-page figures (`computeStats`, `latestEvent`) from `loadEvents`.
 - `src/lib/content/`: parses root and event READMEs, scans slides, `loadEvents` (build-time source of truth).
 - `src/lib/site/`: path helpers, year grouping, external community links, `SITE_URL` (production origin, single definition).
 - `src/lib/site/community.ts`: `TEAM` and `PARTNERS` for `/[lang]/community/`, hand-mirrored from the root README. Images in `public/community/`, originals in `assets-src/community/`.

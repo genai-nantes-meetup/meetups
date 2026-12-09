@@ -1,0 +1,32 @@
+---
+// Phosphor "regular" weight only, inlined as raw SVG (fill: currentColor). No hand-drawn paths.
+import arrowDown from '@phosphor-icons/core/assets/regular/arrow-down.svg?raw';
+import arrowRight from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
+import arrowUpRight from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw';
+import linkedin from '@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw';
+
+const ICONS = {
+  'arrow-down': arrowDown,
+  'arrow-right': arrowRight,
+  'arrow-up-right': arrowUpRight,
+  linkedin,
+} as const;
+
+type Props = { name: keyof typeof ICONS };
+const { name } = Astro.props;
+---
+
+<span class="icon" aria-hidden="true" set:html={ICONS[name]} />
+
+<style>
+  .icon {
+    display: inline-flex;
+    flex: none;
+    width: 1.125em;
+    height: 1.125em;
+  }
+  .icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+</style>

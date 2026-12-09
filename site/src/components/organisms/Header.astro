@@ -25,31 +25,42 @@ const { lang, pathByLang } = Astro.props;
 
 <style>
   .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-surface);
+    /* Page colour at 82% over a blur keeps the header readable on top of the hero glow. */
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(12px);
   }
   .inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     max-width: var(--page-max-width);
+    height: var(--header-height);
     margin: 0 auto;
-    padding: var(--space-3) var(--page-gutter);
+    padding: 0 var(--page-gutter);
   }
   .brand {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
+    min-height: var(--tap-target);
     color: var(--color-text);
-    font-weight: 700;
+    font-weight: 650;
+    letter-spacing: var(--tracking-snug);
     text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand:hover {
+    color: var(--color-accent-strong);
   }
   .actions {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
   /*
    * Below 25rem (400 px) logo + name + community link + two 44 px flags leave under 10 px of
@@ -68,18 +79,24 @@ const { lang, pathByLang } = Astro.props;
     }
   }
   .nav-link {
-    display: inline-block;
-    padding: var(--space-2) var(--space-1);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
     color: var(--color-text);
     font-size: var(--font-size-small);
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
   }
   .nav-link:hover {
+    background: var(--color-accent-soft);
     color: var(--color-accent-strong);
-    text-decoration: underline;
   }
-  .brand:hover {
-    color: var(--color-accent-strong);
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link {
+      transition: background-color var(--duration-fast) var(--ease-press);
+    }
   }
 </style>

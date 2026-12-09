@@ -1,0 +1,132 @@
+---
+import { t, type Lang } from '../../i18n';
+import { PARTNERS, TEAM, TEAM_PHOTO_SIZE } from '../../lib/site/community';
+import { communityPath } from '../../lib/site/paths';
+import Button from '../atoms/Button.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+---
+
+<section class="teaser reveal" aria-labelledby="community-title">
+  <div class="intro">
+    <ul class="faces">
+      {
+        TEAM.map((member) => (
+          <li>
+            <img
+              src={member.photo}
+              alt={member.name}
+              width={TEAM_PHOTO_SIZE}
+              height={TEAM_PHOTO_SIZE}
+              loading="lazy"
+              class="face"
+            />
+          </li>
+        ))
+      }
+    </ul>
+    <h2 id="community-title">{t(lang, 'home.community.title')}</h2>
+    <p class="text">{t(lang, 'community.intro')}</p>
+    <Button href={communityPath(lang)} variant="secondary" icon="arrow-right">
+      {t(lang, 'home.community.cta')}
+    </Button>
+  </div>
+  <ul class="partners" aria-label={t(lang, 'community.partners')}>
+    {
+      PARTNERS.map((partner) => (
+        <li>
+          <a class="tile" href={partner.url} rel="noopener noreferrer" target="_blank">
+            <img
+              src={partner.logo}
+              alt={partner.name}
+              width={partner.width}
+              height={partner.height}
+              loading="lazy"
+              class="logo"
+            />
+            <span class="sr-only">{t(lang, 'link.newTab')}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .teaser {
+    max-width: var(--page-max-width);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--page-gutter);
+  }
+  .intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: 40rem;
+  }
+  .faces {
+    display: flex;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  .faces li + li {
+    margin-inline-start: calc(var(--space-3) * -1); /* overlap the next avatar */
+  }
+  .face {
+    width: 4rem;
+    height: 4rem;
+    border: 3px solid var(--color-bg); /* cuts a clean notch where avatars overlap */
+    border-radius: var(--radius-pill);
+    object-fit: cover;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+  }
+  .text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .partners {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 5.5rem;
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-logo-tile); /* white in both modes so dark logos stay readable */
+  }
+  .logo {
+    width: 100%;
+    max-height: 2.75rem;
+    object-fit: contain;
+  }
+  @media (min-width: 40rem) {
+    .partners {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+    .tile:hover {
+      transform: translateY(-3px);
+    }
+  }
+</style>

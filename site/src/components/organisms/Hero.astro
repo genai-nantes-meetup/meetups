@@ -1,71 +1,134 @@
 ---
 import { t, type Lang } from '../../i18n';
-import { EVENTBRITE_URL, LINKEDIN_URL, MEETUP_URL } from '../../lib/site/links';
+import { MEETUP_URL } from '../../lib/site/links';
 import { BANNER_HEIGHT, BANNER_PATH, BANNER_WIDTH } from '../../lib/site/assets';
-import ExternalLink from '../atoms/ExternalLink.astro';
+import Button from '../atoms/Button.astro';
 
-type Props = { lang: Lang };
-const { lang } = Astro.props;
-
+type Props = {
+  lang: Lang;
+  /** Id of the events index the primary button jumps to. */
+  eventsAnchor: string;
+};
+const { lang, eventsAnchor } = Astro.props;
 ---
 
 <section class="hero">
-  <img
-    src={BANNER_PATH}
-    alt={t(lang, 'banner.alt')}
-    width={BANNER_WIDTH}
-    height={BANNER_HEIGHT}
-    class="banner"
-    fetchpriority="high"
-  />
-  <div class="text">
-    <h1>{t(lang, 'site.title')}</h1>
-    <p class="tagline">{t(lang, 'site.tagline')}</p>
-    <p class="next">
-      <strong>{t(lang, 'home.nextEvents')}</strong>
-      <ExternalLink href={MEETUP_URL}>{t(lang, 'link.meetup')}</ExternalLink>
-      <ExternalLink href={EVENTBRITE_URL}>{t(lang, 'link.eventbrite')}</ExternalLink>
-      <ExternalLink href={LINKEDIN_URL}>{t(lang, 'link.linkedin')}</ExternalLink>
-    </p>
+  <div class="inner">
+    <h1 class="rise" style="--i: 0">{t(lang, 'hero.title')}</h1>
+    <p class="lead rise" style="--i: 1">{t(lang, 'hero.lead')}</p>
+    <div class="actions rise" style="--i: 2">
+      <Button href={`#${eventsAnchor}`} icon="arrow-down">{t(lang, 'hero.cta.replays')}</Button>
+      <Button href={MEETUP_URL} variant="secondary" icon="arrow-up-right" external lang={lang}>
+        {t(lang, 'hero.cta.follow')}
+      </Button>
+    </div>
+    <div class="media rise" style="--i: 3">
+      <img
+        src={BANNER_PATH}
+        alt={t(lang, 'banner.alt')}
+        width={BANNER_WIDTH}
+        height={BANNER_HEIGHT}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    background: var(--color-surface-alt);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--gradient-hero);
+    /* The tilted banner's corners would otherwise overhang the viewport and add a horizontal scrollbar. */
+    overflow-x: clip;
   }
-  .banner {
-    width: 100%;
-    height: auto; /* the whole banner shows at every width: it is never cropped */
-  }
-  /* Once the viewport is wider than the page container (72rem plus both gutters), the banner
-     sits inside that container like the rest of the page; its width, not its height, is capped. */
-  @media (min-width: 76rem) {
-    .banner {
-      max-width: var(--page-max-width);
-      margin: var(--space-6) auto 0;
-      border-radius: var(--radius-card);
-    }
-  }
-  .text {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-content: center;
     max-width: var(--page-max-width);
+    min-height: calc(100dvh - var(--header-height));
     margin: 0 auto;
-    padding: var(--space-6) var(--page-gutter);
+    padding: var(--space-12) var(--page-gutter);
   }
   h1 {
-    margin: 0 0 var(--space-2);
-    font-size: 2rem;
+    margin: 0;
+    max-width: 16ch;
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+    text-wrap: balance;
   }
-  .tagline {
-    margin: 0 0 var(--space-4);
+  .lead {
+    margin: 0;
+    max-width: 34rem;
     color: var(--color-text-muted);
-    max-width: 40rem;
+    font-size: var(--text-lg);
   }
-  .next {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    margin: 0;
+    gap: var(--space-3);
+  }
+  .media img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-media);
+  }
+
+  /*
+   * Desktop: the headline spans the first row (two lines), the lead and buttons sit left of the
+   * banner. Media queries cannot read custom properties: 64rem is the desktop breakpoint.
+   */
+  @media (min-width: 64rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-areas:
+        'title title'
+        'lead media'
+        'actions media';
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-12);
+      row-gap: var(--space-6);
+    }
+    h1 {
+      grid-area: title;
+      max-width: 22ch;
+    }
+    .lead {
+      grid-area: lead;
+      align-self: end;
+    }
+    .actions {
+      grid-area: actions;
+      align-self: start;
+    }
+    .media {
+      grid-area: media;
+      align-self: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero entrance: hierarchy by stagger, opacity and transform only. */
+    .rise {
+      animation: rise var(--duration-slow) var(--ease-out) both;
+      animation-delay: calc(var(--i) * var(--stagger));
+    }
+    /* The banner image (not the animated wrapper) carries a slight tilt that straightens on hover. */
+    .media img {
+      transform: rotate(-1.5deg);
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+    .media:hover img {
+      transform: rotate(0deg);
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(var(--reveal-distance));
+      }
+    }
   }
 </style>
