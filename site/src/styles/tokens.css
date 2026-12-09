@@ -5,16 +5,17 @@
  */
 :root {
   /*
-   * Accent: teal, taken from the cyan glow of the banner (assets/cover.webp).
-   * The logo (assets/logo.png) is pure black on white, so it offers no brand colour;
-   * the banner's cyan is the only saturated brand hue.
-   * Darkened to #0e7490 so white text on it reaches 5.4:1 (WCAG AA needs 4.5:1)
-   * and it also reads as link text on the white page.
+   * Accent: indigo, taken from the banner and logo gradient (about #5560cf).
+   * That raw value gives only 5.3:1 on white and 4.7:1 on the soft tint, so it is darkened
+   * to #4349b8 for text, links, buttons and the focus ring. Contrast (WCAG AA needs 4.5:1):
+   *   #4349b8 on white 7.3:1, on page sections #f6f7f8 6.8:1, white text on it 7.3:1.
+   *   #363c9e (hover, badge text) on white 9.1:1, on #f6f7f8 8.5:1, on the soft tint 8.1:1.
+   * The soft tint #eef0fd is a pale wash of the same hue for badge backgrounds.
    */
-  --color-accent: #0e7490;
-  --color-accent-strong: #155e75; /* hover, 7.3:1 on white */
+  --color-accent: #4349b8;
+  --color-accent-strong: #363c9e;
   --color-on-accent: #ffffff;
-  --color-accent-soft: #ecfeff; /* tinted badge background; accent text on it stays above 5:1 */
+  --color-accent-soft: #eef0fd;
 
   --color-bg: #ffffff;
   --color-surface: #ffffff;
@@ -42,6 +43,7 @@
 
   --radius-card: 0.75rem;
   --radius-pill: 999px;
+  --radius-logo: 0.5rem; /* softens the square logo corners without hiding its dark frame */
   --shadow-card: 0 1px 3px rgb(16 24 40 / 10%);
   --shadow-card-hover: 0 6px 16px rgb(16 24 40 / 14%);
   --focus-ring: 3px solid var(--color-accent);

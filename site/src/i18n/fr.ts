@@ -8,8 +8,7 @@ export const fr = {
   'site.tagline': 'Les meetups IA générative de Nantes : événements, présentations et ressources.',
   'site.description':
     'Retrouvez tous les événements du meetup GenAI Nantes et consultez les slides des présentations.',
-  'banner.alt': 'Bannière GenAI Nantes : les lettres AI entourées de points lumineux',
-  'logo.alt': 'Logo GenAI Nantes',
+  'banner.alt': 'GenAI Nantes : trois personnes qui discutent autour d’un verre',
   'nav.main': 'Navigation principale',
   'nav.events': 'Événements',
   'nav.skip': 'Aller au contenu',

@@ -1,17 +1,18 @@
 ---
-type Props = { alt: string; size?: number };
+import { LOGO_PATH } from '../../lib/site/assets';
 
-/** Header logo: 2x the displayed size keeps it sharp on high-density screens (source is 500 px). */
+type Props = { size?: number };
+
 const DEFAULT_SIZE = 40;
-const { alt, size = DEFAULT_SIZE } = Astro.props;
+const { size = DEFAULT_SIZE } = Astro.props;
 ---
 
-<img src="/logo.png" alt={alt} width={size} height={size} class="logo" />
+<!-- Decorative: the visible site name sits right next to it. -->
+<img src={LOGO_PATH} alt="" width={size} height={size} class="logo" />
 
 <style>
   .logo {
-    border-radius: var(--radius-pill);
-    background: #fff;
+    border-radius: var(--radius-logo);
     flex: none;
   }
 </style>

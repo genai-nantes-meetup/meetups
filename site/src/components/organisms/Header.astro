@@ -11,7 +11,7 @@ const { lang, pathByLang } = Astro.props;
 <header class="header">
   <div class="inner">
     <a href={homePath(lang)} class="brand">
-      <Logo alt={t(lang, 'logo.alt')} />
+      <Logo />
       <span class="name">{t(lang, 'site.title')}</span>
     </a>
     <LangSwitch lang={lang} pathByLang={pathByLang} />

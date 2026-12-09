@@ -1,19 +1,17 @@
 ---
 import { t, type Lang } from '../../i18n';
 import { EVENTBRITE_URL, LINKEDIN_URL, MEETUP_URL } from '../../lib/site/links';
+import { BANNER_HEIGHT, BANNER_PATH, BANNER_WIDTH } from '../../lib/site/assets';
 import ExternalLink from '../atoms/ExternalLink.astro';
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 
-/** Intrinsic size of assets/cover.webp: lets the browser reserve space and avoids layout shift. */
-const BANNER_WIDTH = 1024;
-const BANNER_HEIGHT = 576;
 ---
 
 <section class="hero">
   <img
-    src="/cover.webp"
+    src={BANNER_PATH}
     alt={t(lang, 'banner.alt')}
     width={BANNER_WIDTH}
     height={BANNER_HEIGHT}
@@ -39,8 +37,9 @@ const BANNER_HEIGHT = 576;
   }
   .banner {
     width: 100%;
-    max-height: 22rem; /* keeps the banner from filling the whole first screen on wide displays */
+    max-height: 24rem; /* keeps the banner from filling the whole first screen on wide displays */
     object-fit: cover;
+    object-position: center bottom; /* silhouettes and the base of the framed square stay visible when cropped */
   }
   .text {
     max-width: var(--page-max-width);

@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import { LANGS, DEFAULT_LANG, t, type Lang } from '../i18n';
+import { FAVICON_PATH, LOGO_LARGE_PATH } from '../lib/site/assets';
 import { absoluteUrl } from '../lib/site/paths';
 import Footer from '../components/organisms/Footer.astro';
 import Header from '../components/organisms/Header.astro';
@@ -22,7 +23,8 @@ const { lang, title, description, pathByLang } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" href={FAVICON_PATH} />
+    <link rel="apple-touch-icon" href={LOGO_LARGE_PATH} />
     <link rel="canonical" href={absoluteUrl(pathByLang[lang])} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absoluteUrl(pathByLang[l])} />)}
     <link rel="alternate" hreflang="x-default" href={absoluteUrl(pathByLang[DEFAULT_LANG])} />
