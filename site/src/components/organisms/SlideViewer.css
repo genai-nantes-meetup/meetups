@@ -1,0 +1,131 @@
+/* Styles of the slide viewer island (SlideViewer, PdfViewer, HtmlDeckFrame). Tokens come from tokens.css. */
+
+.sv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  min-width: 0;
+}
+
+.sv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-btn,
+.sv-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem; /* 44px touch target */
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sv-btn:hover,
+.sv-link:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.sv-btn[aria-pressed='true'],
+.sv-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.sv-btn[aria-pressed='true']:hover,
+.sv-btn--primary:hover {
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+.sv-btn:disabled {
+  border-color: var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.sv-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sv-hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.sv-stage {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.sv-canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.sv-status {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.sv-error {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.sv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sv-counter {
+  min-width: 5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-frame {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 20rem;
+  border: 0;
+  background: var(--color-surface);
+}
+
+.sv-stage:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
