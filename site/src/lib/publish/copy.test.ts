@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Runner } from './compress';
-import { publishSlides } from './copy';
+import { isPublishableEntry, publishSlides, walkFiles } from './copy';
 import { MAX_FILE_BYTES } from './limits';
 
 const README = '# GenAI Nantes\n\n### 2024\n\n- [2024-01-10 - First](./S1E01%20-%20First/)\n';
@@ -39,6 +39,22 @@ afterEach(async () => {
   await Promise.all(created.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
+describe('isPublishableEntry', () => {
+  it.each([
+    ['/deck/.DS_Store', false],
+    ['/deck/.env', false],
+    ['/deck/.', false],
+    ['/deck/node_modules', false],
+    ['/deck/NODE_MODULES_not', true],
+    ['/deck/my.node_modules', true],
+    ['/deck/LICENSE', true],
+    ['/deck/licenses', true],
+    ['/deck/a.dotted.name.js', true],
+  ])('%s -> %s', (p, expected) => {
+    expect(isPublishableEntry(p)).toBe(expected);
+  });
+});
+
 describe('publishSlides', () => {
   it('copies a file with space, apostrophe, accent and + byte-identical', async () => {
     await publishSlides(root, dist);
@@ -52,6 +68,28 @@ describe('publishSlides', () => {
     expect(await readFile(path.join(base, 'deck', 'assets', 'a b.css'), 'utf8')).toBe('body{}');
     expect(await readFile(path.join(base, 'deck', 'index.html'), 'utf8')).toBe('<html></html>');
     expect((await readdir(base)).sort()).toEqual(['deck', WEIRD_NAME].sort());
+  });
+
+  it('skips dot-entries and node_modules at any depth but keeps license files', async () => {
+    await makeRepo(async (event) => {
+      const deck = path.join(event, 'deck');
+      await writeFile(path.join(deck, '.DS_Store'), 'x');
+      await writeFile(path.join(deck, '.env'), 'SECRET=1');
+      await mkdir(path.join(deck, 'node_modules'));
+      await writeFile(path.join(deck, 'node_modules', 'x.js'), 'x');
+      await mkdir(path.join(deck, 'js', 'node_modules'), { recursive: true });
+      await writeFile(path.join(deck, 'js', 'node_modules', 'y.js'), 'y');
+      await mkdir(path.join(deck, 'js', '.git'));
+      await writeFile(path.join(deck, 'js', '.git', 'HEAD'), 'ref');
+      await writeFile(path.join(deck, 'js', 'app.js'), 'app');
+      await writeFile(path.join(deck, 'LICENSE'), 'MIT');
+      await writeFile(path.join(deck, 'CREDITS'), 'credits');
+      await mkdir(path.join(deck, 'licenses'));
+      await writeFile(path.join(deck, 'licenses', 'a.txt'), 'a');
+    });
+    await publishSlides(root, dist);
+    const copied = (await walkFiles(path.join(dist, 'slides', 's1e01', 'deck'))).map((f) => f.path).sort();
+    expect(copied).toEqual(['CREDITS', 'LICENSE', 'assets/a b.css', 'index.html', 'js/app.js', 'licenses/a.txt']);
   });
 
   it('leaves the source files unchanged', async () => {

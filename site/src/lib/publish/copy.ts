@@ -12,6 +12,22 @@ function publishedPath(slide: Slide): string {
   return slide.kind === 'deck' ? path.posix.dirname(slide.file) : slide.file;
 }
 
+/** Folder never shipped: dependency trees are huge and never needed to view a deck. */
+const NODE_MODULES_DIR = 'node_modules';
+
+/** Prefix of hidden entries (`.DS_Store`, `.env`, `.git`): editor and OS leftovers or secrets, never part of a deck. */
+const HIDDEN_PREFIX = '.';
+
+/**
+ * Filter for copying a deck folder from the working tree: skips every dot-entry and `node_modules`
+ * at any depth, so a local build never ships `.env` or `.DS_Store`. LICENSE, CREDITS and `licenses/`
+ * do not start with a dot and stay (third-party license compliance).
+ */
+export function isPublishableEntry(srcPath: string): boolean {
+  const name = path.basename(srcPath);
+  return !name.startsWith(HIDDEN_PREFIX) && name !== NODE_MODULES_DIR;
+}
+
 /** Lists every file below `dir` with its size; paths are relative to `base`, POSIX separators. */
 export async function walkFiles(dir: string, base: string = dir): Promise<PublishedFile[]> {
   const out: PublishedFile[] = [];
@@ -35,7 +51,7 @@ async function copyEvent(event: EventEntry, repoRoot: string, distDir: string, r
     const dest = path.join(destBase, rel);
     await mkdir(path.dirname(dest), { recursive: true });
     // `cp` preserves bytes exactly; only the copy is ever compressed, never the source.
-    await cp(src, dest, { recursive: true });
+    await cp(src, dest, { recursive: true, filter: slide.kind === 'deck' ? isPublishableEntry : undefined });
     const isOversizedPdf = slide.kind === 'pdf' && (await stat(dest)).size > MAX_FILE_BYTES;
     if (isOversizedPdf) {
       const original = `${dest}.original`;
