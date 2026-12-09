@@ -43,11 +43,22 @@ npm run dev
 3. Add one line to the root `README.md`, under the right year heading.
 4. Run `npm run build` and check the new page.
 
-## Update the team or partners
+## Update team, partners and links
 
-- The community page reads `src/lib/site/community.ts`, which mirrors the root README sections `Organisateurs` and `Partenaires`. Edit both by hand.
-- Keep the original image in `assets-src/community/`, add an optimized copy named `<name>-optimized.webp` under `public/community/{team,partners}/` (`cwebp`, 256 px photos, 320 px logos), and put its real size in the entry.
-- `npm test` fails when a referenced image file is missing.
+Site data lives in JSON files under `src/data/`. `src/data/schema.ts` validates them at build time and throws an error naming the file, entry and field.
+
+- `site.json`: `siteUrl` (production origin), `repositoryUrl`, and `links.meetup`, `links.eventbrite`, `links.linkedin`.
+- `team.json`: organizers in display order. Fields: `name`, `linkedin`, `photo`.
+- `partners.json`: partners in display order. Fields: `name`, `url`, `logo`, `width`, `height` (intrinsic size of the optimized logo, integers).
+- Rules: every URL starts with `https://`, names are unique and non-empty, image paths start with `/community/` and exist under `public/`.
+- These lists mirror the root README sections `Organisateurs` and `Partenaires`. Edit both by hand.
+
+Add a partner logo:
+
+1. Copy the original image to `assets-src/community/`.
+2. Create an optimized copy named `<name>-optimized.webp` in `public/community/partners/` (`cwebp`, 320 px wide). Team photos go in `public/community/team/` (256 px).
+3. Add the entry to `partners.json` with the real width and height.
+4. Run `npm test` and the build: both fail when a referenced file is missing or a field is invalid.
 
 ## Deploy on Cloudflare Pages
 
@@ -57,7 +68,7 @@ Settings:
 - Build command: `npm run build`.
 - Output directory: `dist`.
 - Environment variable `NODE_VERSION`: `22.23.4` or later.
-- Custom domain: attach `meetups.naomakers.com` in the Pages project. The origin is defined once as `SITE_URL` in `src/lib/site/links.ts`.
+- Custom domain: attach `meetups.naomakers.com` in the Pages project. The origin is defined once as `siteUrl` in `src/data/site.json`.
 
 Ghostscript:
 

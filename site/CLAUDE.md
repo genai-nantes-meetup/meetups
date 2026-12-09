@@ -18,8 +18,9 @@ Static bilingual (fr/en) Astro site. Lists GenAI Nantes meetup events, shows sli
 - `src/styles/tokens.css`: "Dusk" design tokens for light and dark (`prefers-color-scheme`, no toggle), contrast ratios, shape system, z-index scale, motion, grain; base reset. Components read tokens only. Geist and Geist Mono self-hosted (latin) via `@fontsource-variable`, `@font-face` rules in `Base.astro`; icons from `@phosphor-icons/core` (regular) through `atoms/Icon.astro`.
 - `src/lib/site/stats.ts`: real home-page figures (`computeStats`, `latestEvent`) from `loadEvents`.
 - `src/lib/content/`: parses root and event READMEs, scans slides, `loadEvents` (build-time source of truth).
-- `src/lib/site/`: path helpers, year grouping, external community links, `SITE_URL` (production origin, single definition).
-- `src/lib/site/community.ts`: `TEAM` and `PARTNERS` for `/[lang]/community/`, hand-mirrored from the root README. Images in `public/community/`, originals in `assets-src/community/`.
+- `src/data/`: site data as JSON (`site.json`: production URL, repo URL, Meetup/Eventbrite/LinkedIn links; `team.json`; `partners.json`). `schema.ts` validates by hand and throws naming file, entry, field; `index.ts` loads and exports `SITE_URL`, link constants, `TEAM`, `PARTNERS`. `astro.config.ts` reads `SITE_URL` from it.
+- `src/lib/site/`: path helpers, year grouping, re-exports of the data constants (`links.ts`, `community.ts`), `REPO_ROOT`, `TEAM_PHOTO_SIZE`.
+- Team and partners are hand-mirrored from the root README. Images in `public/community/`, originals in `assets-src/community/`.
 - `src/lib/slide-url.ts`, `viewer-*.ts`: slide URLs and PDF viewer state/labels.
 - `scripts/publish-slides.ts`: post-build step (see `src/lib/publish/`).
 - `assets-src/`: original images, not shipped. `public/`: static assets.
