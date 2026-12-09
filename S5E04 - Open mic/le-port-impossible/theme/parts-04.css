@@ -1,0 +1,378 @@
+/* ════════════════════════════════════════════════════════════════
+   parts-04 · acte 4 « Le chemin THUG » · grammaire THUG1 (charbon, ocre, soleil tramé, pochoir rongé)
+   Se charge après thug-v4.css. Toutes les classes sont préfixées p04-.
+   Les règles sur #id ne visent que les slides de ce fragment.
+   Revue design 24-39 : pochoir rongé rétabli (plus de .net), rythme charbon / soleil / gameplay / papier,
+   schémas en étiquettes déchirées, rubans et tampons, la main riso qui tamponne, les vraies captures au bout des tuyaux.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── commun ── */
+.p04-veil { inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, rgba(0,0,0,.55), transparent 55%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 40%); }
+/* usure large et douce pour les lignes à accents ou cédille : le masque moyen agrandi ne mange plus les petits signes */
+.p04-wf, .st.p04-wf { --ms: 1150px; }
+/* étiquette ocre à texte noir : on agrandit le papier vers le haut, sinon l'accent des capitales sort du papier */
+.lab.p04-hi { --py: .38em; --bs: 104% 150%; }
+:is(#pourquoi-thug, #epaules, #trois-jours, #ia-aplomb, #citation, #pipeline, #outils, #volet, #banc, #optimisation, #budget, #soixante, #un-seul-coeur, #dodo-v1, #diff) .lab {
+  --px: 34px; --py: 12px; --pyb: 16px; }
+:is(#epaules, #trois-jours, #volet, #banc, #pourquoi-thug) .lab.p04-hi { --py: 40px; --pyb: 22px; --bs: 104% 150%; }
+/* masse noire déchirée (cartes REBUILT, ONE MORE TRY) ; sur charbon, un liseré de lumière la détache */
+.p04-masse { background: url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; transform: rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 0 1px rgba(236,230,214,.35)) drop-shadow(0 26px 40px rgba(0,0,0,.55)); }
+.p04-masse.m2 { background: url('../assets/v2/el/c11_mass.png') 53% 63% / 160% 110% no-repeat; }
+/* étiquette de papier crème déchiré (la forme vient d'une barre du trailer) */
+.lab.p04-pap { background: #ece6d6 url('../assets/v2/tex/bg_paper.jpg') center / 700px;
+  -webkit-mask: url('../assets/v2/el/c05_t2_bar.png') 75% 50% / 118% 112% no-repeat; mask: url('../assets/v2/el/c05_t2_bar.png') 75% 50% / 118% 112% no-repeat; }
+:is(#epaules, #pipeline) .lab.p04-pap { --px: 46px; --py: 18px; --pyb: 22px; }
+.lab.p04-ombre { filter: drop-shadow(0 14px 18px rgba(60,20,0,.45)); }
+/* fonds pleins cadre */
+.ug-sun-bg { background: #d98a1c url('../assets/v2/tex/soleil_centre.jpg') center / cover !important; }
+.p04-noir { inset: 0; z-index: 14; background: #0b0a08 url('../assets/v2/tex/bg_charcoal.jpg') center / cover; }
+.p04-noir > * { position: absolute; }
+/* claque : arrive grande, se pose en 160 ms */
+.is-in .p04-claque, .is-in.p04-claque { animation: p04-claque 160ms cubic-bezier(.2,1.6,.4,1) var(--d, 0ms) both; }
+@keyframes p04-claque { 0% { scale: 1.25; opacity: 0; } 1% { opacity: 1; } 100% { scale: 1; opacity: 1; } }
+
+/* ── la main riso qui tamponne ──
+   .p04-main : deux images (main posée, main levée). Elle descend du coin haut droit en 220 ms, reste, puis repart levée.
+   Le tampon (.p04-tamp-in) apparaît sous la main au contact, avec une secousse de 120 ms : on le découvre quand elle repart.
+   Déclenchement : à l'arrivée de la slide (.auto) ou à la révélation du clic parent (.is-in). Délai commun : --hd. */
+.p04-main { position: absolute; width: var(--hw, 600px); aspect-ratio: 760 / 574; pointer-events: none; z-index: 30; translate: 60% -160%; opacity: 0; }
+.p04-main img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.p04-main .r { opacity: 0; }
+deck-root > [active] .p04-main.auto, .is-in .p04-main { animation: p04-main 1150ms linear var(--hd, 0ms) both; }
+deck-root > [active] .p04-main.auto .i, .is-in .p04-main .i { animation: p04-main-i 1150ms steps(1, end) var(--hd, 0ms) both; }
+deck-root > [active] .p04-main.auto .r, .is-in .p04-main .r { animation: p04-main-r 1150ms steps(1, end) var(--hd, 0ms) both; }
+@keyframes p04-main { 0% { opacity: 1; translate: 60% -160%; animation-timing-function: cubic-bezier(.55,0,1,.6); }
+  19% { opacity: 1; translate: 0 0; } 58% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(0,.4,.4,1); } 59% { opacity: 1; translate: 3% -6%; } 99% { translate: 70% -170%; opacity: 1; } 100% { translate: 70% -170%; opacity: 0; } }
+@keyframes p04-main-i { 0% { opacity: 1; } 58% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes p04-main-r { 0% { opacity: 0; } 58% { opacity: 1; } 100% { opacity: 1; } }
+.p04-tamp-in { opacity: 0; }
+deck-root > [active] .p04-tamp-in.auto, .is-in .p04-tamp-in { animation: p04-tamp 150ms steps(1, end) calc(var(--hd, 0ms) + 220ms) both; }
+@keyframes p04-tamp { 0% { opacity: 0; } 1% { opacity: 1; translate: 4px -3px; } 25% { opacity: 1; translate: -4px 3px; } 50% { opacity: 1; translate: 3px 4px; }
+  75% { opacity: 1; translate: -2px -2px; } 100% { opacity: 1; translate: 0 0; } }
+html.v3-still .p04-tamp-in { opacity: 1; }
+/* le tampon rouge : pochoir rongé, cadre épais */
+.p04-tampon { position: absolute; padding: .08em .32em .02em; border: 12px solid var(--ug-red); color: var(--ug-red); rotate: var(--rot, -10deg);
+  font: 900 var(--fs, 120px)/1 'UG Stencil', sans-serif; font-variation-settings: 'opsz' 72; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') 0 0 / 900px auto repeat; mask: url('../assets/v2/tex/mask_M.png') 0 0 / 900px auto repeat luminance; z-index: 6; }
+.p04-tampon.mul { mix-blend-mode: multiply; }
+.p04-tampon .p04-wf { display: inline; }
+
+/* ── 25 · epaules : le code source, tamponné ; le mur des noms sur le soleil ── */
+.p04-src { width: 780px; height: 860px; padding: 110px 70px 0 80px; box-sizing: border-box; rotate: 3deg;
+  background: url('../assets/v2/el/c11_mass.png') 53% 63% / 160% 110% no-repeat; filter: drop-shadow(0 0 70px rgba(235,162,58,.22)) drop-shadow(0 30px 50px rgba(0,0,0,.6)); }
+.p04-src > .p04-tampon, .p04-src > .p04-main { position: absolute; }
+.p04-mur { inset: 0; z-index: 10; }
+.p04-mur > * { position: absolute; }
+.p04-noms { inset: 0; }
+.p04-noms > * { position: absolute; }
+
+/* ── 26 · trois-jours : le journal en grand, l'écran violet, la pile de captures ── */
+.p04-termt { font: 800 40px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--ug-ocre); margin: 0 0 22px; }
+#trois-jours .term.p04-term { font-size: 46px; line-height: 1.32; box-sizing: border-box; padding: 36px 52px 42px; }
+.p04-vfs { inset: 0; z-index: 1; background: #6a2bd0; }
+.p04-vfs::after { content: ''; position: absolute; inset: 0; background: url('../assets/v2/tex/grain.png') center / 512px; opacity: .14; mix-blend-mode: overlay; }
+.p04-vmot { translate: -50% 0; }
+.p04-pile { pointer-events: none; }
+.p04-cap { position: absolute; inset: 0; }
+.p04-cap > * { position: absolute; }
+.p04-cap figure { left: var(--x); top: var(--y); width: 1060px; margin: 0; --b: 12px; }
+.p04-cap figure img { filter: brightness(1); transition: filter .2s steps(2); }
+.p04-cap.is-in:has(~ .p04-cap.is-in) figure img { filter: brightness(.6); }
+.p04-cap .p04-date { left: -10px; top: 40px; }
+.p04-cap .p04-leg { right: -10px; top: 560px; display: flex; flex-direction: column; align-items: flex-end; z-index: 2; }
+.p04-cap.is-in:has(~ .p04-cap.is-in) .p04-date, .p04-cap.is-in:has(~ .p04-cap.is-in) .p04-leg { visibility: hidden; }
+.p04-cap.is-in figure { animation: v2-slap 70ms steps(2, end) both; }
+
+/* ── 27 · ia-aplomb : une fiche par clic, rayée à la craie rouge, la réalité claque dessous ── */
+.p04-ap { position: absolute; left: 60px; top: 330px; width: 1480px; height: 640px; transform-origin: 100% 0;
+  transition: translate .38s steps(6, end), scale .38s steps(6, end), rotate .38s steps(6, end), filter .38s steps(6, end); }
+.p04-ap.is-in:has(~ .p04-ap.is-in) { translate: var(--gx) var(--gy); scale: .3; rotate: var(--gr); filter: brightness(.6); }
+.p04-fiche { position: absolute; inset: 0; padding: 70px 90px 0; box-sizing: border-box;
+  background: #ece6d6 url('../assets/v2/tex/bg_paper.jpg') center / 1400px;
+  -webkit-mask: url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; mask: url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; }
+.p04-ap.is-in .p04-fiche { animation: v2-slap 70ms steps(2, end) both; }
+.p04-croit { --fs: 100px; position: relative; }
+.p04-craie { position: absolute; left: 60px; top: 104px; width: 1340px; height: 64px; rotate: -2deg; background: var(--ug-red);
+  -webkit-mask: url('../assets/v2/el/c12_lines.png') center / 100% 100% no-repeat; mask: url('../assets/v2/el/c12_lines.png') center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); }
+.p04-ap.is-in .p04-craie { animation: p04-craie 250ms steps(8, end) 650ms both; }
+@keyframes p04-craie { to { clip-path: inset(0 0 0 0); } }
+.p04-vrai { position: absolute; left: 90px; right: 60px; top: 250px; display: flex; align-items: center; gap: 34px; }
+.p04-ap.is-in .p04-vrai { animation: p04-claque 160ms cubic-bezier(.2,1.6,.4,1) 950ms both; }
+#ia-aplomb .p06-flip.p06-run > i > b { animation-delay: calc(1050ms + var(--k, 0) * 110ms); }
+.p04-ciel { width: 560px; margin: 0 0 0 30px; }
+
+/* ── 28 · citation : au clic, la citation recule, la thèse au centre ── */
+.p04-q28 { transition: opacity .2s steps(3); }
+#citation:has(.p04-these.is-in) .p04-q28 { opacity: .3; }
+.p04-these { text-align: right; }
+
+/* ── 29 · pipeline : étiquettes déchirées, rubans, tampons ; le creux des 20 jours ── */
+.p04-sun29 { inset: 0; z-index: 0; }
+.p04-pipe > * { position: absolute; margin: 0; }
+/* bloc du schéma : papier crème déchiré, pochoir noir, taille fixe pour un alignement net */
+.p04-bk { display: grid; place-items: center; box-sizing: border-box; rotate: var(--rot, 0deg);
+  background: #ece6d6 url('../assets/v2/tex/bg_paper.jpg') center / 700px;
+  -webkit-mask: url('../assets/v2/el/c05_t2_bar.png') 75% 50% / 118% 112% no-repeat; mask: url('../assets/v2/el/c05_t2_bar.png') 75% 50% / 118% 112% no-repeat; }
+.p04-bk .st { color: var(--ug-black); font-size: 72px; line-height: 1; padding: 0; margin: 0; }
+.p04-bk.dim { opacity: .72; }
+.p04-bk.dim .st { font-size: 54px; }
+.p04-bk.dim .st .o { color: #9a5500; }
+.p04-bk.fant { background: rgba(236,230,214,.12); opacity: .7; }
+.p04-bk.fant .st { color: rgba(236,230,214,.5); }
+.p04-bk.vita { background: var(--ug-ocre) url('../assets/v2/el/ocre_c05_t2_bar.png') center / 100% 100%; }
+.p04-bk.vita .st { font-size: 84px; }
+#pipeline:has(.p04-v5.is-in) .p04-bk.fant { opacity: 0; }
+.p04-v5 > * { position: absolute; margin: 0; }
+#pipeline:has(.p04-sun29.is-in) .p04-lgb { opacity: 0; }
+.p04-fil { overflow: visible; }
+.p04-fil line, .p04-fil path { fill: none; stroke: var(--ug-ocre); stroke-width: 9; stroke-linecap: square; }
+.p04-lg { font: 800 50px/1.02 'UG Display', sans-serif; font-variation-settings: 'opsz' 40; text-transform: uppercase; letter-spacing: .03em; color: var(--ug-grey); white-space: nowrap; }
+.p04-lg.o { color: var(--ug-ocre); }
+.p04-lg sup { font-size: .55em; }
+.p04-arc path { fill: none; stroke: var(--ug-ocre); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 800; stroke-dashoffset: 800; }
+.is-in .p04-arc path { animation: p04-trace 600ms steps(12, end) 250ms forwards; }
+@keyframes p04-trace { to { stroke-dashoffset: 0; } }
+#pipeline:has(.p04-sun29.is-in) .p04-fil :is(line, path) { stroke: var(--ug-black); }
+#pipeline:has(.p04-sun29.is-in) .p04-lg:not(.o) { color: var(--ug-black); }
+#pipeline:has(.p04-sun29.is-in) .p04-lg.o { color: #7a3d00; }
+#pipeline:has(.p04-sun29.is-in) .p04-arc path { stroke: var(--ug-black); }
+#pipeline:has(.p04-sun29.is-in) .ug-dots { opacity: 0; }
+.p04-arret { inset: 0; z-index: 20; background: rgba(6,5,4,.86); }
+.p04-arret > * { position: absolute; }
+.p04-fente { inset: -20%; background: url('../assets/v2/el/crack_alpha.png') 38% 46% / 1900px no-repeat; mix-blend-mode: screen; opacity: .5; }
+.p04-arret.is-in .p04-fente { animation: p04-fente 380ms steps(1, end) both; }
+@keyframes p04-fente { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: .5; } 100% { opacity: .5; } }
+.p04-arret.is-in .p04-masse { animation: v2-cut 1ms linear 300ms both; }
+
+/* ── 30 · outils : deux blocs (Mac, Vita), une liaison par clic, les précédentes s'estompent ;
+   noms d'outils en grand, rôle en 2 ou 3 mots ; la vraie preuve sous la liaison active ── */
+.p04-hd > * { position: relative; }
+.p04-sch .p04-row > *, .p04-lk > *, .p04-pilote > *, .p04-pv { position: absolute; margin: 0; }
+.p04-row { left: 0; width: 1600px; height: 100px; }
+.p04-row > * { transition: opacity .15s steps(2); }
+.p04-row.is-in:has(~ .p04-row.is-in) > * { opacity: .22; }
+.p04-row.is-in:has(~ .p04-row.is-in) .p04-preuve { visibility: hidden; }
+.p04-fn { font: 700 58px/1 'UG Mono', ui-monospace, monospace; color: var(--ug-white); letter-spacing: -.03em; white-space: nowrap; }
+.p04-row .p04-fn { top: 26px; }
+.p04-fn.l { right: calc(100% - 470px); text-align: right; }
+.p04-fn.r { right: 0; font-size: 50px; color: var(--ug-ocre); }
+.p04-lk { left: 500px; top: 0; width: 680px; height: 100px; }
+.p04-role { left: 10px; top: 0; font: 800 46px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 40; text-transform: uppercase; letter-spacing: .03em; color: var(--ug-ocre); white-space: nowrap; }
+.p04-tube { left: 0; right: 0; top: 60px; height: 14px; background: var(--ug-ocre); }
+.p04-tube::before, .p04-tube::after { content: ''; position: absolute; top: -15px; border: 22px solid transparent; }
+.p04-tube.r::after, .p04-tube.lr::after { right: -26px; border-left: 30px solid var(--ug-ocre); border-right: 0; }
+.p04-tube.l::before, .p04-tube.lr::before { left: -26px; border-right: 30px solid var(--ug-ocre); border-left: 0; }
+.p04-pq { top: 58px; width: 30px; height: 18px; background: #fff; opacity: 0; }
+.p04-row.is-in .p04-pq.r { animation: p04-pq-r 1.2s steps(16) infinite; }
+.p04-row.is-in .p04-pq.l { animation: p04-pq-l 1.2s steps(16) infinite; }
+@keyframes p04-pq-r { from { opacity: 1; left: 0; } to { opacity: 1; left: 650px; } }
+@keyframes p04-pq-l { from { opacity: 1; left: 650px; } to { opacity: 1; left: 0; } }
+html.v3-still .p04-pq { animation: none !important; opacity: 1; left: 320px; }
+.p04-vita30 { position: absolute; left: 1210px; top: 300px; width: 720px; rotate: -6deg; z-index: 1; }
+.p04-nouveau { opacity: 0; }
+#outils:has(.p04-row.r4.is-in) .p04-nouveau { opacity: 1; transition: opacity .01s linear .9s; }
+#outils:has(.p04-row.r5.is-in) .p04-nouveau { animation: p04-relance 700ms steps(1, end) .2s both; }
+@keyframes p04-relance { 0% { opacity: 1; } 10% { opacity: 0; } 60% { opacity: 0; } 61%, 100% { opacity: 1; } }
+.p04-preuve { left: 500px; top: 104px; width: 680px; --b: 9px; z-index: 4; }
+.p04-row.is-in .p04-preuve { animation: p04-glisse 500ms steps(10, end) 250ms both; }
+@keyframes p04-glisse { from { translate: 600px -40px; scale: .35; opacity: 0; } 10% { opacity: 1; } to { translate: 0 0; scale: 1; opacity: 1; } }
+.p04-pilote { inset: 0; z-index: 8; }
+.p04-voile30 { left: -400px; right: -400px; top: -320px; bottom: -40px; background: rgba(8,7,6,.94); }
+.p04-pv { width: 780px; }
+.p04-pv > * { position: relative; }
+.p04-pv .p04-fn { font-size: 72px; color: var(--ug-ocre); }
+.is-in .p04-pv figure { animation: v2-slam 120ms cubic-bezier(.1,.7,.2,1) 120ms both; }
+/* ── 31 · volet : la vraie fenêtre xemu sur le Mac, la Vita en rendu 3D ; puis le volet plein cadre 4:3 → 16:9 ── */
+.p04-dev-t { margin: 0; font: 800 54px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--ug-white); white-space: nowrap; }
+.p04-dev-t .o { color: var(--ug-ocre); }
+.p04-win { margin: 0; width: 780px; border-radius: 11px; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 36px 70px rgba(0,0,0,.72), 0 10px 24px rgba(0,0,0,.5); }
+.p04-win .bar { display: block; width: 100%; height: auto; }
+.p04-win .scr { position: relative; width: 780px; height: 585px; }
+.p04-win .scr img { display: block; width: 100%; height: 100%; }
+.p04-vitaimg { margin: 0; filter: drop-shadow(0 34px 40px rgba(0,0,0,.7)); }
+.p04-vitaimg .vscreen img { display: block; }
+.p04-live { position: absolute; right: 14px; top: 12px; padding: 7px 14px 5px 34px; background: rgba(11,10,8,.8); z-index: 3;
+  font: 800 28px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--ug-white); white-space: nowrap; }
+.p04-live::before { content: ''; position: absolute; left: 12px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--ug-red); }
+deck-root > [active] .p04-live::before { animation: p04-rec 1s steps(2, jump-none) infinite; }
+@keyframes p04-rec { 50% { opacity: .25; } }
+.p04-volet { inset: 0; z-index: 5; background: #0b0a08 url('../assets/v2/tex/bg_charcoal.jpg') center / cover; }
+.p04-volet > * { position: absolute; }
+#volet .p04-volet .volet { top: 0; height: 1080px; width: 1440px; outline: 0; }
+#volet .p04-volet .volet .vw { width: 1906px; }
+#volet:has(.vo-go.is-in) .p04-volet .volet { width: 1906px; }
+.p04-cadre43 { left: 50%; top: 0; width: 1440px; height: 1080px; translate: -50% 0; box-sizing: border-box; border: 8px solid var(--ug-ocre); opacity: 0; z-index: 2; }
+#volet:has(.vo-go.is-in) .p04-cadre43 { opacity: 1; transition: opacity .01s linear .85s; }
+.p04-cx { left: calc(50% - 690px); top: 40px; z-index: 3; transition: opacity .01s linear; }
+#volet:has(.vo-go.is-in) .p04-cx { opacity: 0; }
+.p04-cv { left: 50%; bottom: 60px; translate: -50% 0; z-index: 3; opacity: 0; }
+#volet:has(.vo-go.is-in) .p04-cv { animation: p04-claque 160ms cubic-bezier(.2,1.6,.4,1) .85s both; }
+
+/* ── 32 · banc : une paire en grand, le mur des autres autour ── */
+.p04-murb { left: 50%; top: 0; translate: -50% 0; width: 1980px; height: 1080px; display: grid; grid-template-columns: repeat(3, 660px); grid-auto-rows: 216px; z-index: 0; }
+.p04-murb img { display: block; width: 660px; height: 216px; object-fit: cover; filter: brightness(.33) saturate(.8); }
+.p04-paire { width: 1500px; margin: 0; --b: 12px; }
+.p04-voile { position: absolute; inset: 0; background: rgba(11,10,8,.8); }
+
+/* ── 33 · optimisation : un message par clic ── */
+.p04-prompt { margin: 0; font: 700 104px/1.1 'UG Mono', ui-monospace, monospace; color: var(--ug-white); white-space: nowrap; letter-spacing: -.03em; display: flex; align-items: center; }
+.p04-tape { display: inline-block; overflow: hidden; width: 20ch; }
+deck-root > [active] .p04-tape { animation: p04-tape 1.1s steps(20, end) .35s both; }
+@keyframes p04-tape { from { width: 0; } to { width: 20ch; } }
+.p04-curs { display: inline-block; width: .55em; height: .95em; margin-left: .08em; background: var(--ug-ocre); animation: v3-blink 1s steps(1) infinite; }
+.p04-c4 { left: 50%; top: 420px; translate: -50% 0; display: flex; gap: 46px; z-index: 2; }
+.p04-c4 > div { width: 290px; height: 290px; display: grid; place-items: center; background: url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; }
+.p04-c4 > div .st { font-size: 220px; line-height: 1; padding: 0; margin: 0; color: rgba(236,230,214,.3); }
+.p04-c4 > div.on { background: var(--ug-ocre) url('../assets/v2/el/ocre_c05_t2_bar.png') center / 100% 100%; box-shadow: 0 0 0 10px #15130f; }
+.p04-c4 > div.on .st { color: var(--ug-black); }
+.p04-c4 > div.sys { background: repeating-linear-gradient(-45deg, rgba(236,230,214,.14) 0 12px, transparent 12px 26px), url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; }
+.p04-c4-t { left: 50%; top: 760px; translate: -50% 0; margin: 0; z-index: 2; font: 900 64px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--ug-black); white-space: nowrap; }
+.p04-seul { translate: -50% 0; }
+#optimisation:has(.p04-seul.is-in) .p04-c4 > div:not(.on) { opacity: .45; }
+.p04-mp { left: 5%; top: 60px; }
+.p04-pt { left: 50%; top: 52%; translate: -50% -50%; padding: 50px 110px 70px; text-align: center; --rot: -2deg; }
+.p04-pt .st { font-size: 250px; }
+/* ── 34 · budget : barres en ms, ruban rouge ── */
+.p04-fond34 { inset: -10px; background: url('../assets/p04/nj_rue_vita.jpg') center / cover; filter: brightness(.24) blur(2px); }
+.p04-trait { position: absolute; width: 14px; background: var(--ug-red); z-index: 3;
+  -webkit-mask: var(--wear-l) 0 0 / 400px auto; mask: var(--wear-l) 0 0 / 400px auto luminance; }
+.p04-rang { position: absolute; left: 0; top: 40px; width: 470px; text-align: right; margin: 0;
+  font: 800 62px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--ug-white); white-space: nowrap; }
+.p04-bm { position: absolute; left: 500px; top: 0; height: 140px; width: 0; overflow: hidden; background: var(--c, var(--ug-ocre));
+  -webkit-mask: url('../assets/v2/el/c08_t1_bar.png') left center / 1100px 100% no-repeat; mask: url('../assets/v2/el/c08_t1_bar.png') left center / 1100px 100% no-repeat; }
+.p04-bm::after { content: ''; position: absolute; left: 452px; top: 0; bottom: 0; width: 700px; background: #c8321e; mix-blend-mode: multiply; }
+.p04-bm b { position: absolute; top: 50%; translate: 0 -50%; left: 26px;
+  font: 900 90px/1 'UG Stencil', sans-serif; font-variation-settings: 'opsz' 72; color: var(--ug-black); opacity: 0; white-space: nowrap; z-index: 1; }
+.is-in .p04-bm { width: var(--w); transition: width .7s steps(12, end); }
+.is-in .p04-bm b { opacity: 1; transition: opacity .01s linear .7s; }
+
+/* ── 35 · soixante : la Vita sur le soleil, Moscou dans sa vitre ── */
+.p04-vita35 { right: -6%; top: 260px; width: 1180px; rotate: -8deg; z-index: 2; }
+.p04-tard { opacity: 0; }
+deck-root > [active] .p04-tard { animation: p04-claque 160ms cubic-bezier(.2,1.6,.4,1) 1950ms both; }
+
+/* ── 36 · un seul cœur : couloirs vivants ── */
+.p04-lanes > * { position: absolute; }
+.p04-ln { left: 330px; width: 1000px; height: 110px; box-sizing: border-box; border: 4px solid rgba(236,230,214,.38); background: rgba(8,7,6,.6); }
+.p04-ln > * { position: absolute; }
+.p04-ln .nm { right: calc(100% + 30px); top: 50%; translate: 0 -50%; font-size: 72px; }
+.p04-ln.sys { background: repeating-linear-gradient(-45deg, rgba(236,230,214,.14) 0 10px, transparent 10px 22px), rgba(8,7,6,.6); }
+.p04-libre { left: 30px; top: 50%; translate: 0 -50%; font-size: 72px; color: rgba(236,230,214,.24); }
+.p04-flux { left: 6px; top: 8px; bottom: 8px; width: var(--fw, 0px); overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--c, var(--ug-ocre)) 0 60px, transparent 60px 74px);
+  transition: width .6s steps(10, end); }
+deck-root > [active] .p04-flux { animation: p04-flux 1.2s steps(12, end) infinite; }
+@keyframes p04-flux { from { background-position: 0 0; } to { background-position: -296px 0; } }
+.p04-flux.p { --c: #ece6d6; }
+.p04-flux.sat { --fw: 980px; }
+.p04-tb { display: none; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-ta { display: none; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-tb { display: block; }
+.p04-flux.sat::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 74px; background: var(--ug-red); }
+deck-root > [active] .p04-flux.sat::after { animation: p04-rec .5s steps(2, jump-none) infinite; }
+.p04-lt { left: 50%; top: 50%; translate: -50% -50%; }
+.p04-pd { left: 316px; opacity: 0; }
+.p04-q36 { left: 50%; top: 380px; width: 1180px; translate: -50% 0; z-index: 6; transform-origin: 100% 0;
+  transition: translate .5s steps(8, end), scale .5s steps(8, end), top .5s steps(8, end); }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-q36 { translate: calc(-50% + 220px) 0; top: 40px; scale: .44; }
+.p04-lanes { transition: opacity .2s steps(3); }
+#un-seul-coeur:has(.p04-q36.is-in) .p04-lanes { opacity: .3; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-lanes { opacity: 1; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-flux.sat { --fw: 620px; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-flux.sat::after { display: none; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-flux.p { --fw: 600px; transition-delay: .3s; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-libre:not(.p04-wf) { opacity: 0; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-pd { opacity: 1; transition: opacity .01s linear .9s; }
+.p04-pd p { background: #15130f; color: #ece6d6 !important; padding: 10px 18px 6px; }
+#un-seul-coeur:has(.p04-c2.is-in) .p04-ln:first-child .p04-lt { left: 316px; }
+
+/* ── 37 · respire-2 : grain du trailer ── */
+.p04-grain { inset: 0; pointer-events: none; background: url('../assets/v2/tex/grain.png') center / 512px; opacity: .06; mix-blend-mode: overlay; z-index: 2; }
+
+/* ── 38 · dodo-v1 : la nuit de l'agent, en grammaire THUG1 ──
+   charbon, horloge au pochoir sur bande déchirée, tâches sur étiquettes, coches au feutre ;
+   les 107 sauvegardes tombent à leur heure ; le soleil tramé ocre se lève en 6 s. */
+.p04-nuit2 { inset: 0; z-index: 6; overflow: hidden; background: #0b0a08 url('../assets/v2/tex/bg_charcoal.jpg') center / cover; }
+.p04-nuit2 > * { position: absolute; }
+.p04-soleil { inset: -10% -5% 0; background: url('../assets/v2/tex/soleil_centre.jpg') center 100% / cover;
+  -webkit-mask: radial-gradient(ellipse 75% 95% at 50% 100%, #000 45%, transparent 85%); mask: radial-gradient(ellipse 75% 95% at 50% 100%, #000 45%, transparent 85%);
+  opacity: .3; translate: 0 50%; }
+.p04-nuit2.is-in .p04-soleil { animation: p04-leve 6s cubic-bezier(.4,0,.6,1) forwards; }
+@keyframes p04-leve { 0% { opacity: .3; translate: 0 50%; } 100% { opacity: 1; translate: 0 0; } }
+.p04-heure { height: 150px; overflow: hidden; }
+.p04-heure > div { display: flex; flex-direction: column; }
+.p04-heure .st { height: 150px; font-size: 150px; line-height: 150px; padding: 0; margin: 0; letter-spacing: .02em; }
+.p04-nuit2.is-in .p04-heure > div { animation: p04-roule 8s steps(7, end) forwards; }
+@keyframes p04-roule { to { translate: 0 -1050px; } }
+.p04-tache { position: absolute; left: 0; display: flex; align-items: center; gap: 22px; }
+.p04-tache .box { position: relative; flex: none; width: 62px; height: 62px; box-sizing: border-box; border: 6px solid var(--ug-white); background: rgba(11,10,8,.6);
+  -webkit-mask: var(--wear-l) center / 400px; mask: var(--wear-l) center / 400px; mask-mode: luminance; }
+.p04-tache .box svg { position: absolute; left: -6px; top: -16px; width: 76px; height: 76px; overflow: visible; }
+.p04-tache .box path { fill: none; stroke: #7ed957; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; }
+.p04-nuit2.is-in .p04-tache .box path { animation: p04-coche .25s steps(5, end) var(--d) forwards; }
+@keyframes p04-coche { to { stroke-dashoffset: 0; } }
+.p04-tache-t { margin: 0; font: 800 50px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .02em; color: rgba(236,230,214,.5); white-space: nowrap; }
+.p04-tache-t .o { color: inherit; }
+.p04-nuit2.is-in .p04-tache-t { animation: p04-allume .01s linear var(--d) forwards; }
+@keyframes p04-allume { to { color: var(--ug-white); } }
+.p04-nuit2.is-in .p04-tache-t .o { animation: p04-allume-o .01s linear var(--d) forwards; }
+@keyframes p04-allume-o { to { color: var(--ug-ocre); } }
+.p04-bande { background: url('../assets/v2/el/c09_mass.png') center / 104% 112% no-repeat; }
+.p04-bande > * { position: absolute; }
+.p04-nuit-h { border-bottom: 5px solid rgba(236,230,214,.75); }
+.p04-nuit-h i { position: absolute; width: 18px; height: 18px; background: var(--ug-ocre); opacity: 0; }
+.p04-nuit2.is-in .p04-nuit-h i { animation: p04-tombe .01s linear var(--d, 0s) forwards; }
+@keyframes p04-tombe { to { opacity: 1; } }
+.p04-axe2 span { position: absolute; top: 0; translate: -50% 0; font: 800 36px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--ug-grey); white-space: nowrap; }
+@property --p04-n2 { syntax: '<integer>'; inherits: false; initial-value: 0; }
+.p04-compte2 { margin: 0; font: 800 50px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--ug-white); white-space: nowrap; }
+.p04-compte2 b { --p04-n2: 0; counter-reset: p04n2 var(--p04-n2); font: 900 66px/1 'UG Display', sans-serif; color: var(--ug-ocre); }
+.p04-compte2 b::before { content: counter(p04n2); }
+.p04-nuit2.is-in .p04-compte2 b { animation: p04-compte2 7.8s linear forwards; }
+@keyframes p04-compte2 { to { --p04-n2: 107; } }
+html.v3-still .p04-nuit2.is-in *, html.v3-still .p04-nuit2.is-in *::before { animation-duration: .01s !important; animation-delay: 0s !important; }
+/* le tampon v1.0 : rouge, pochoir rongé, cadre épais */
+.p04-v1b { display: grid; place-items: center; padding: 22px 54px 20px; border: 16px solid var(--ug-red); color: var(--ug-red); background: rgba(11,10,8,.72);
+  -webkit-mask: url('../assets/v2/tex/mask_M.png') 0 0 / 900px auto repeat; mask: url('../assets/v2/tex/mask_M.png') 0 0 / 900px auto repeat luminance; }
+.p04-v1b b { font: 900 220px/.88 'UG Stencil', sans-serif; font-variation-settings: 'opsz' 72; text-transform: uppercase; }
+.p04-v1b span { font: 800 60px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .08em; margin-top: 10px; }
+
+/* ── 39 · diff : la première issue sur papier déchiré, le tampon ; puis les retours et les versions sur le soleil ── */
+.p04-issue { width: 1300px; padding: 80px 110px 90px; box-sizing: border-box; background: #ece6d6 url('../assets/v2/tex/bg_paper.jpg') center / 1400px;
+  color: var(--ug-black); rotate: -1.2deg;
+  -webkit-mask: url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; mask: url('../assets/v2/el/c09_mass.png') 32% 57% / 119% 108% no-repeat; }
+.p04-issue-h { position: relative; margin: 0; padding-left: 62px; font: 800 56px/1 'UG Display', sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+.p04-issue-q { margin: 14px 0 0; font: 900 76px/1 'UG Stencil', sans-serif; font-variation-settings: 'opsz' 72; text-transform: uppercase; color: #b86a00; }
+.p04-issue-pt { position: absolute; left: 0; top: 4px; width: 42px; height: 42px; box-sizing: border-box; border-radius: 50%; border: 7px solid #1f883d; }
+.p04-issue-pt::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #1f883d; }
+.p04-issue-t { margin: 30px 0 0; font: 700 62px/1.12 'UG Mono', ui-monospace, monospace; letter-spacing: -.03em; white-space: normal; }
+.p04-stats { position: absolute; left: 4%; right: 4%; top: 170px; display: flex; justify-content: space-around; align-items: flex-start; }
+.p04-stat { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+/* ── revue finale : un seul style de citation pour tout le deck, celui de #citation ──
+   papier crème, pochoir noir en capitales, guillemets, l'étoile rouge. Utilisé aussi par les fragments 05 et 06. */
+.p04-cit { position: relative; width: max-content; max-width: var(--w, 980px); padding: 30px 46px 32px;
+  background: #e9e3d4 url('../assets/v2/tex/bg_paper.jpg') center / 1400px; color: var(--ug-black);
+  box-shadow: 0 22px 44px rgba(0,0,0,.5); transform: rotate(var(--r, -1.5deg)); }
+.p04-cit .st { white-space: normal; font-size: var(--fs, 58px); line-height: .98; color: var(--ug-black); text-wrap: balance; }
+.p04-cit .st .o { color: #b86a00; }
+.p04-cit::before { content: ''; position: absolute; left: -36px; top: -38px; width: 76px; aspect-ratio: 1;
+  background: url('../assets/v2/el/c01_star.png') center / contain no-repeat; transform: rotate(12deg); }
+/* sur le papier riso de l'acte THUG2, le même carton, cerné d'encre pour se détacher du fond */
+.rz .p04-cit { box-shadow: 0 0 0 5px var(--rz-ink), 0 18px 36px rgba(35,31,32,.28); }
+
+/* ── règle « le tampon ne recouvre jamais un texte » (retour Louis) ── */
+/* 29 · clic 2 : « Trop lente » prend la place de la légende « la bibliothèque » */
+.p04-lgb { transition: opacity .12s steps(2); }
+#pipeline:has(.p04-c2-29.is-in) .p04-lgb { opacity: 0; transition-delay: .3s; }
+/* 33 · clic 1 : « 1 seul cœur. » prend la place de la légende sous les cœurs */
+.p04-c4-t { transition: opacity .12s steps(2); }
+#optimisation:has(.p04-seul.is-in) .p04-c4-t { opacity: 0; transition-delay: .2s; }
+/* 30 · le Mac illustré (génération, sans logo), à gauche de son étiquette */
+.p04-mac { position: absolute; left: -12px; top: -30px; width: 340px; margin: 0; rotate: -3deg; z-index: 2;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
+.p04-mac img { display: block; width: 100%; height: auto; }

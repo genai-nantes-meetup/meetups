@@ -1,0 +1,2486 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le port impossible</title>
+<link rel="stylesheet" href="theme/thug-riso.css?v=1796728377">
+<link rel="stylesheet" href="theme/thug-v2.css?v=1796728377">
+<link rel="stylesheet" href="theme/thug-v2-usure.css?v=1796728377">
+<link rel="stylesheet" href="theme/thug-v3.css?v=1796728377">
+<link rel="stylesheet" href="theme/thug-v4.css?v=1796728377">
+<script type="module" src="rikiki/dist/index.js"></script>
+<script type="module">
+  import { installClickStages } from './rikiki/dist/click-stages.js';
+  installClickStages();
+</script>
+<script type="module" src="theme/thug-kit.js?v=1796728377"></script>
+<script type="module" src="theme/thug-v2.js?v=1796728377"></script>
+<script type="module" src="theme/thug-v3.js?v=1796728377"></script>
+<script type="module" src="vita3d/vita-3d.js"></script>
+<style>
+  /* repris de vita3d/demo.html : la slide Vita en 3D */
+  #vita3d.ug { background: #0b0a08; }
+  #vita3d .v3d-halo { inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 46% 52% at 50% 52%, rgba(200,144,26,.20), rgba(200,144,26,.06) 55%, transparent 75%); }
+  #vita3d .v3d-vignette { inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.7)); }
+  #vita3d .v3d-grain { inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: screen; background: url('assets/v2/tex/grain.png') center / 512px; }
+  #vita3d vita-3d { inset: 0; }
+  #vita3d [style*="opacity: 0"] { visibility: hidden; }
+  @media print {
+    #vita3d [data-v3d-print="hide"] { display: none !important; }
+    #vita3d [data-v3d-print="show"] { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="theme/parts-01.css?v=1796728377">
+<link rel="stylesheet" href="theme/parts-03.css?v=1796728377">
+<link rel="stylesheet" href="theme/parts-04.css?v=1796728377">
+<link rel="stylesheet" href="theme/thug2-acte.css?v=1796728377">
+<link rel="stylesheet" href="theme/parts-06.css?v=1796728377">
+<script type="module" src="theme/parts-01.js?v=1796728377"></script>
+<script type="module" src="theme/parts-03.js?v=1796728377"></script>
+<script type="module" src="theme/thug2-acte.js?v=1796728377"></script>
+<script type="module" src="theme/parts-06.js?v=1796728377"></script>
+</head>
+<body>
+<deck-root transition="none" no-hint no-counter no-arrows>
+
+<!-- ═══════ 01-actes-0-2 ═══════ -->
+  <!-- ═══════════ FRAGMENT 01 · ACTES 0 À 2 · cold open, la console, la scène avant l'IA ═══════════ -->
+  <!-- Revue design (déc.) : la matière du trailer grunge-03 revient partout. Soleil ocre une slide sur trois,
+       plaques déchirées géantes, masses noires, tampons rouges, vraie Vita et vrai gameplay entre 4 et 14. -->
+
+  <!-- ═══ ACTE 0 · COLD OPEN ═══ -->
+
+  <!-- 01 · demo-live : la Vita en direct, plein cadre, aucun texte. Touche L = flux USB (getUserMedia) ; sinon la boucle de secours tourne. -->
+  <deck-feature id="demo-live" class="p01 ug p01-live">
+    <div class="p01-duo">
+      <figure class="g1"><video src="media/v4-nj-combo290k.mp4" poster="media/v4-nj-combo290k.jpg" muted playsinline loop preload="auto" autoplay></video>
+        <div class="lab b1 tag" style="--fs:78px;--px:.35em;--rot:-2deg"><span class="st">THUG</span></div></figure>
+      <figure class="g2"><video src="media/t2-be-tour.mp4" poster="media/t2-be-tour.jpg" muted playsinline loop preload="auto" autoplay></video>
+        <div class="lab b1 tag" style="--fs:78px;--px:.35em;--rot:2deg"><span class="st">THUG <span class="o">2</span></span></div></figure>
+    </div>
+    <div class="p01-duo-title">
+      <div class="lab b1" style="--fs:130px;--px:.3em;--rot:-1.5deg"><span class="st">Porter 2 jeux Xbox</span></div>
+      <div class="lab b2" style="--fs:130px;--px:.3em;--rot:1deg;margin-left:auto;margin-top:-10px;width:max-content"><span class="st">sur <span class="o">PS Vita</span></span></div>
+    </div>
+    <div class="p01-filmgrain" aria-hidden="true"></div>
+    <deck-notes>
+• Titre : porter 2 jeux Xbox sur PS Vita
+• À gauche THUG (Xbox 2003), à droite THUG2 (Xbox 2004), tous deux natifs sur Vita
+• 60 fps · pas d'émulation, pas de streaming
+
+[15 secondes sans parler. Montrer le compteur du jeu. Touche L : flux USB de la Vita ; L à nouveau : boucle de secours.]
+
+Ça, c'est Tony Hawk's Underground, la version Xbox de 2003, en natif sur une PS Vita, à 60 images par seconde. Pas d'émulation, pas de streaming.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 02 · zero-ligne : on attaque par le soleil ; un zéro charbon géant qui sort du cadre, les plaques par-dessus -->
+  <deck-feature id="zero-ligne" class="p01 ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <p class="st k p01-zero slam" aria-hidden="true" style="--d:40ms">0</p>
+    <div style="left:4.5%;top:150px;z-index:3">
+      <div class="lab b1 wipe" style="--fs:236px;--rot:-2.2deg;--px:.34em"><span class="st">Zéro ligne</span></div>
+      <div class="lab b2 wipe" style="--fs:236px;--rot:1.2deg;--ml:15%;--d:90ms;--px:.34em;margin-top:-6px"><span class="st" style="--mx:-260px">de <span class="o">C.</span></span></div>
+    </div>
+    <div data-click data-anim="fade" data-anim-duration="1" style="left:6%;top:770px;z-index:4">
+      <div class="slap"><div class="lab b9" style="--fs:118px;--rot:-2.4deg;--px:.42em"><span class="st" style="--mx:-120px">Je viens du <span class="o">no-code.</span></span></div></div>
+    </div>
+    <deck-notes>
+• Il y a 5 mois : zéro ligne de C
+• Je viens du no-code (Zapier)
+• Pas juste « j'ai demandé à une IA »
+
+Il y a cinq mois, je n'avais jamais écrit une ligne de C. [CLIC] Je viens du no-code, de Zapier.
+
+Ce soir, je vous raconte comment on passe de l'un à l'autre, et pourquoi ce n'est pas juste « j'ai demandé à une IA ».
+
+Sources : recherche-parcours (premier port, 9mm, le 24/07 ; « cinq mois » à ajuster à la date du talk).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 03 · couverture : la masse noire « REBUILT » mord sur la Vita, la vitre éclate derrière -->
+  <deck-feature id="couverture" class="p01 ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <div class="p01-shatter slam" aria-hidden="true" style="left:62%;top:520px;--d:60ms"></div>
+    <figure class="vita-png slam push p01-covvita" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966"
+            style="right:-5%;top:290px;width:60%;--d:120ms">
+      <img src="assets/v2/vita/vita_cover.png" alt="Une PS Vita : Tony Hawk's Underground tourne sur son écran, un grind sur le pont de New Jersey">
+      <div class="vscreen"><video src="media/v3-nj-pont.mp4" poster="media/v3-nj-pont.jpg" muted playsinline loop preload="auto"></video></div>
+    </figure>
+    <div class="ug-mass m2 slam p01-covmass" style="left:2.5%;top:86px;--d:200ms">
+      <p class="st o" style="--fs:120px;--mx:-90px">Le port</p>
+      <p class="st" style="--fs:236px;--mx:-300px;margin-top:6px">impossible.</p>
+    </div>
+    <div class="ug-star slam" style="left:calc(2.5% + 1120px);top:92px;--s:96px;--r:14deg;--d:320ms;z-index:5" aria-hidden="true"></div>
+    <div class="lab b9 wipe" style="left:4.5%;top:640px;--fs:64px;--px:.6em;--rot:-1.6deg;--d:300ms;z-index:4">
+      <p class="st" style="--fs:64px;line-height:1">Tony Hawk's Underground</p>
+      <p class="st o" style="--fs:64px;line-height:1;margin-top:10px">natif sur PS Vita</p>
+    </div>
+    <deck-notes>
+• Titre
+
+Le port impossible.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- ═══ ACTE 1 · LA CONSOLE QUE PERSONNE N'A ACHETÉE ═══ -->
+
+  <!-- 04 · japon : EN ATTENTE DE LA PHOTO DE LOUIS (Japon, ou sa Vita en main, couleurs d'origine).
+       Déposer assets/p01/japon.jpg, puis décommenter ce bloc. Sans photo, la phrase se dit sur vita3d.
+  <deck-feature id="japon" class="p01 ug flash">
+    <figure class="p01-photo slam" style="inset:0;margin:0"><img src="assets/p01/japon.jpg" alt="Ma Vita, achetée au Japon"></figure>
+    <div style="left:4.5%;bottom:70px;z-index:3">
+      <div class="lab b3 wipe" style="--fs:110px;--rot:-1.2deg"><span class="st">La mienne vient du <span class="o">Japon.</span></span></div>
+    </div>
+    <deck-notes>
+Ma Vita, je l'ai achetée au Japon, et j'en suis tombé amoureux.
+    </deck-notes>
+  </deck-feature>
+  -->
+
+  <!-- 05 · vita3d : la seule <vita-3d> animée du deck. Étape 0 : entrée de profil, rotation, écran allumé.
+       Soleil centré éteint en fond (le plan « NOT EMULATED » du trailer, en charbon), Vita à ~70 % de la largeur. -->
+  <deck-feature id="vita3d" class="p01 ug flash">
+    <div class="p01-sunlow" aria-hidden="true"></div>
+    <div class="v3d-halo" aria-hidden="true"></div>
+    <vita-3d clicks="0" print-stage="0" no-credit video="media/v4-hi-helico-vita.mp4" poster="media/v4-hi-helico-vita.jpg"></vita-3d>
+    <div class="v3d-vignette" aria-hidden="true"></div>
+    <div class="v3d-grain" aria-hidden="true"></div>
+    <div class="p01-v3dtitle">
+      <div class="lab b3 wipe" style="--fs:104px;--rot:-2deg;--d:900ms"><span class="st">La PS Vita.</span></div>
+      <div class="lab ocre b1 slam" style="--fs:150px;--rot:-3deg;--d:1600ms;--px:.42em;margin-top:-14px"><span class="st k" style="--mx:-200px">La console parfaite.</span></div>
+    </div>
+    <deck-notes>
+• Achetée au Japon, coup de cœur
+• La console parfaite :
+• Vrais sticks · écran OLED · tient dans la poche
+
+[La Vita pivote, l'écran s'allume sur Hawaï. Photo du Japon en attente : quand elle arrive, réactiver la slide « japon ».]
+
+Ma Vita, je l'ai achetée au Japon, et j'en suis tombé amoureux. C'est la console portable parfaite : des vrais sticks, un écran OLED, et elle tient dans la poche.
+
+Sources : recherche-scene (le modèle 3D est une PCH-2000, à écran LCD ; l'OLED, c'est la PCH-1000).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 06 · quinze-millions : soleil ocre ; une raison par clic, plein cadre, l'une chasse l'autre ; puis 15 M contre 80 M+ -->
+  <deck-feature id="quinze-millions" class="p01 ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <!-- la Vita éteinte, en bas à droite, reste là pendant les raisons -->
+    <figure class="vita-png slam p01-qmvita" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966" style="right:-9%;top:560px;width:46%;--d:100ms">
+      <img src="assets/v2/vita/vita_cover.png" alt="Une PS Vita, écran éteint">
+      <div class="vscreen"><div class="glass-off"></div></div>
+    </figure>
+    <!-- étape 0 : la question -->
+    <div data-click-hide="1" data-anim="fade" data-anim-duration="1" style="left:4.5%;top:120px;z-index:3">
+      <div class="lab b1 wipe" style="--fs:210px;--rot:-2deg;--px:.36em"><span class="st">Pourquoi</span></div>
+      <div class="lab b2 wipe" style="--fs:210px;--rot:1.4deg;--ml:9%;--d:90ms;--px:.36em;margin-top:-4px"><span class="st" style="--mx:-240px">elle <span class="o">a coulé ?</span></span></div>
+    </div>
+    <!-- les cinq raisons : chacune remplace la précédente -->
+    <div class="p01-why" data-click-hide="2" data-anim="fade" data-anim-duration="1">
+      <div data-click="1" data-anim="fade" data-anim-duration="1">
+        <p class="ug-ghost p01-whyn" aria-hidden="true">1</p>
+        <div class="slap" style="left:5%;top:150px"><div class="lab b1" style="--fs:250px;--rot:-3deg;--px:.34em"><span class="st">Sortie</span></div>
+          <div class="lab b4" style="--fs:250px;--rot:1.5deg;--ml:12%;--px:.34em;margin-top:-10px"><span class="st o" style="--mx:-200px">trop tard.</span></div></div>
+      </div>
+    </div>
+    <div class="p01-why" data-click-hide="3" data-anim="fade" data-anim-duration="1">
+      <div data-click="2" data-anim="fade" data-anim-duration="1">
+        <p class="ug-ghost p01-whyn" aria-hidden="true">2</p>
+        <div class="slap" style="left:3.5%;top:200px"><div class="lab b6" style="--fs:220px;--rot:2deg;--px:.34em"><span class="st">Les éditeurs</span></div>
+          <div class="lab b3" style="--fs:250px;--rot:-2.5deg;--ml:20%;--px:.34em;margin-top:-6px"><span class="st o" style="--mx:-330px">partent.</span></div></div>
+      </div>
+    </div>
+    <div class="p01-why" data-click-hide="4" data-anim="fade" data-anim-duration="1">
+      <div data-click="3" data-anim="fade" data-anim-duration="1">
+        <p class="ug-ghost p01-whyn" aria-hidden="true">3</p>
+        <div class="slap ug-mass m2" style="left:3%;top:110px;padding:70px 110px 90px 90px;transform:rotate(-1.5deg)">
+          <p class="st" style="--fs:230px">Sony mise</p>
+          <p class="st" style="--fs:230px;margin-top:8px">sur la <span class="o">PS4.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="p01-why" data-click-hide="5" data-anim="fade" data-anim-duration="1">
+      <div data-click="4" data-anim="fade" data-anim-duration="1">
+        <p class="ug-ghost p01-whyn" aria-hidden="true">4</p>
+        <div class="slap" style="left:4%;top:230px"><div class="lab b9" style="--fs:150px;--rot:-1.5deg;--px:.4em"><span class="st">Les</span></div>
+          <div class="lab b1" style="--fs:270px;--rot:-3.5deg;--ml:3%;--px:.3em;margin-top:-4px"><span class="st o" style="--mx:-410px">smartphones.</span></div></div>
+      </div>
+    </div>
+    <div class="p01-why" data-click-hide="6" data-anim="fade" data-anim-duration="1">
+      <div data-click="5" data-anim="fade" data-anim-duration="1">
+        <p class="ug-ghost p01-whyn" aria-hidden="true">5</p>
+        <div class="slap" style="left:5%;top:170px"><div class="lab b3" style="--fs:200px;--rot:2deg;--px:.38em"><span class="st">Puis</span></div>
+          <div class="lab b2" style="--fs:280px;--rot:-2.5deg;--ml:6%;--px:.34em;margin-top:-10px"><span class="st o" style="--mx:-160px">la Switch.</span></div></div>
+      </div>
+    </div>
+    <!-- clic 6 : les ventes, sur le soleil -->
+    <div class="p01-sales" data-click="6" data-anim="fade" data-anim-duration="1">
+      <div class="ug-film" aria-hidden="true"></div>
+      <!-- deux barres à l'échelle : 15 contre 80 -->
+      <div class="lab b9 slap" style="left:120px;top:110px;--fs:90px;--rot:-2deg;--px:.45em"><span class="st">PS Vita</span></div>
+      <div class="ug-mass m2 p01-bar15 wipe" style="--d:120ms"></div>
+      <p class="st k p01-big15 slap" style="--d:260ms">≈ 15 M</p>
+      <div class="lab b9 slap" style="left:120px;top:540px;--fs:90px;--rot:1.5deg;--px:.45em;--d:420ms"><span class="st o">PSP</span></div>
+      <div class="ug-mass m2 p01-bar80 wipe" style="--d:540ms"><p class="st">80 M+</p></div>
+      <div class="p01-stamp slap p01-ink" style="right:110px;top:400px;--fs:150px;--rot:-8deg;--d:900ms"><span class="st">Fin : 2019.</span></div>
+    </div>
+    <deck-notes>
+• 5 raisons à l'écran : trop tard · éditeurs partis · Sony mise sur la PS4 · smartphones · Switch
+• ≈ 15 M de Vita contre 80 M+ de PSP
+• Fin de production : 2019
+
+[Les raisons s'affichent une par une, chacune chasse la précédente : c'est l'écran qui les raconte, pas besoin de les lire.]
+
+Sauf que personne ne l'a achetée. [CLIC ×5 : les raisons] Les éditeurs sont partis, Sony a misé sur la PS4, puis la Switch est arrivée.
+
+[CLIC] Environ 15 millions de consoles, contre plus de 80 millions pour la PSP. Fin de production en 2019. Dommage, parce que la machine était très en avance.
+
+Sources : recherche-scene, « Pourquoi le bide » (Koller : sortie trop tard dans le cycle PS3 ; Ubisoft et Activision lâchent, Monster Hunter part sur 3DS ; Yoshida : « split all our efforts » entre Vita et PS4 ; smartphones, puis Switch), ventes (≈ 15-16 M estimés, dernier chiffre officiel 4 M fin 2012 ; PSP plus de 80 M), fin de production le 01/03/2019.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 08 · dedans : vue éclatée. La Vita en rayons X en haut ; à chaque clic une pièce sort de la puce (vraie photo découpée)
+       avec sa métaphore et son chiffre : la puce aux 4 cœurs = le cerveau ; la puce peinte au pinceau = le dessinateur ; les barrettes = la mémoire -->
+  <deck-feature id="dedans" class="p01 ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div class="p01-xhalo" aria-hidden="true"></div>
+    <img class="p01-xray slam" src="assets/p01/xray_4coeurs.webp" alt="La PS Vita vue en transparence : sous la coque, la puce et ses quatre cœurs" style="--d:80ms">
+    <div class="p01-xglow" data-click="1" data-anim="fade" data-anim-duration="1" aria-hidden="true"></div>
+    <div style="left:60px;top:56px;z-index:3">
+      <div class="lab b6 wipe" style="--fs:150px;--rot:-2deg;--px:.4em"><span class="st">Sous la coque.</span></div>
+    </div>
+    <!-- les traits de l'éclaté : de la puce vers chaque pièce -->
+    <svg class="p01-leads" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g data-click="1" data-anim="fade" data-anim-duration="1"><path d="M1352 262 L420 560"/><circle cx="1352" cy="262" r="10"/></g>
+      <g data-click="2" data-anim="fade" data-anim-duration="1"><path d="M1368 272 L1000 530"/><circle cx="1368" cy="272" r="10"/></g>
+      <g data-click="3" data-anim="fade" data-anim-duration="1"><path d="M1384 282 L1560 590"/><circle cx="1384" cy="282" r="10"/></g>
+    </svg>
+    <div class="p01-part cpu" data-click="1" data-anim="fade" data-anim-duration="1" style="left:40px">
+      <img class="pic slap" src="assets/p01/puce_cpu_decoupe.webp" alt="Une puce dont le centre est découpé en quatre carrés allumés : les quatre cœurs">
+      <div class="slap tag" style="--d:120ms;left:340px;top:40px"><div class="lab ocre b6" style="--fs:92px;--rot:-4deg;--px:.4em"><span class="st k">4 cœurs</span></div></div>
+      <div class="slap name" style="--d:60ms"><p class="p01-tagk">CPU</p><div class="lab b1" style="--fs:100px;--rot:-2deg;--px:.4em"><span class="st">Le cerveau</span></div></div>
+    </div>
+    <div class="p01-part gpu" data-click="2" data-anim="fade" data-anim-duration="1" style="left:650px">
+      <img class="pic slap" src="assets/p01/puce_gpu_decoupe.webp" alt="Une puce sur laquelle un pinceau étale de la peinture orange : la puce qui dessine l'image">
+      <div class="slap name" style="--d:60ms"><p class="p01-tagk">GPU</p><div class="lab b4" style="--fs:100px;--rot:1.4deg;--px:.4em"><span class="st">Le dessinateur</span></div></div>
+    </div>
+    <div class="p01-part mem" data-click="3" data-anim="fade" data-anim-duration="1" style="left:1290px">
+      <img class="pic slap" src="assets/p01/barrettes_ram_decoupe.webp" alt="Deux barrettes de mémoire">
+      <div class="slap tag" style="--d:120ms;left:300px;top:20px"><div class="lab ocre b9" style="--fs:92px;--rot:3deg;--px:.42em"><span class="st k">512 Mo</span></div></div>
+      <div class="slap name" style="--d:60ms"><p class="p01-tagk">RAM</p><div class="lab b3" style="--fs:100px;--rot:-1deg;--px:.4em"><span class="st">La mémoire</span></div></div>
+    </div>
+    <deck-notes>
+• 3 mots : CPU = cerveau (4 cœurs)
+• GPU = dessinateur
+• Mémoire
+
+Pour la suite, trois mots. [CLIC] Le processeur, c'est le cerveau ; la Vita a quatre cœurs. [CLIC] Le GPU, c'est le dessinateur : il fabrique l'image. [CLIC] Et la mémoire.
+
+Sources : recherche-scene ; vitasdk (Cortex-A9 jusqu'à 444 MHz, 3 cœurs pour le jeu et le 4e au système ; SGX543MP4+ ; 512 Mo + 128 Mo de VRAM). Images : rendu du modèle 3D de la Vita (étape « rayons X » du composant vita-3d) ; puce aux quatre cœurs, puce peinte au pinceau et barrettes de mémoire générées pour le deck (sans marque), détourées en papier découpé.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 09 · vita-duel : ×8 de mémoire, puis 733 contre 444 en jauges épaisses, puis la puce à un seul cœur rouge, puis le tampon -->
+  <deck-feature id="vita-duel" class="p01 ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4%;top:50px;z-index:6">
+      <div class="lab b1 wipe" style="--fs:140px;--rot:-2deg;--px:.4em"><span class="st">Plus de tout,</span></div>
+      <div class="lab ocre b2 wipe" style="--fs:140px;--rot:1.2deg;--ml:6%;--d:80ms;--px:.4em;margin-top:-4px"><span class="st k">sauf le cœur.</span></div>
+    </div>
+    <!-- clic 1 : la mémoire -->
+    <div data-click-hide="1" data-anim="fade" data-anim-duration="1" style="inset:0">
+      <div style="position:absolute;inset:0">
+        <div class="slam p01-x8" style="--d:260ms">
+          <p class="st">×8</p>
+          <div class="lab ocre b6" style="--fs:110px;--rot:-3deg;--px:.45em;margin:-40px 0 0 6%"><span class="st k">de mémoire</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- clic 2 : un cœur contre un cœur -->
+    <div data-click-hide="3" data-anim="fade" data-anim-duration="1" style="inset:0">
+      <div class="p01-mhz" data-click="1" data-anim="fade" data-anim-duration="1">
+        <i class="p01-fill" data-click="2" data-anim="fade" data-anim-duration="1"></i>
+        <div class="row x">
+          <p class="who">Xbox</p>
+          <div class="gauge"><i style="--w:100%"></i></div>
+          <p class="st num">733 <small>MHz</small></p>
+        </div>
+        <div class="row v">
+          <p class="who o">Vita</p>
+          <div class="gauge"><i style="--w:60.6%"></i><b class="crk" style="left:60.6%"></b></div>
+          <p class="st o num" style="left:calc(60.6% + 300px)">444 <small>MHz</small></p>
+        </div>
+      </div>
+    </div>
+    <!-- clic 3 : le jeu n'en utilise qu'un -->
+    <div data-click="3" data-anim="fade" data-anim-duration="1" style="inset:0">
+      <img class="p01-xray1 slap" src="assets/p01/xray_1coeur.webp" alt="La puce de la Vita en transparence : un seul de ses quatre cœurs est allumé, en rouge">
+      <div class="slap" style="position:absolute;left:5%;top:560px;--d:160ms">
+        <div class="lab b9" style="--fs:150px;--rot:-2deg;--px:.42em"><span class="st">1 seul cœur</span></div>
+        <div class="lab b3" style="--fs:110px;--rot:1.5deg;--px:.45em;--ml:8%;margin-top:-6px"><span class="st o">utilisé</span></div>
+      </div>
+    </div>
+    <!-- clic 4 : le tampon -->
+    <div data-click="4" data-anim="fade" data-anim-duration="1" style="inset:0;z-index:8">
+      <div class="p01-stamp slap" style="left:70px;top:880px;--fs:80px;--rot:-4deg;padding:.2em .36em .12em"><span class="st">1 cœur plus lent.</span></div>
+    </div>
+    <deck-notes>
+• 8× plus de mémoire (512 contre 64 Mo)
+• Un cœur : 733 MHz (Xbox) contre 444 (Vita)
+• Moteur 2003 = 1 seul cœur → plus lent que la Xbox
+• « Retenez ça »
+
+Sur le papier, la Vita a huit fois plus de mémoire. [CLIC] Mais trois choses changent tout.
+
+Un : le processeur. [CLIC] Un cœur de Xbox va plus vite qu'un cœur de Vita. [CLIC] Et un moteur de 2003 n'utilise qu'un cœur. Sur la Vita, il tourne donc sur un cœur plus lent que celui de la Xbox. [CLIC] Retenez ça, on y reviendra.
+
+Sources : recherche-scene (Xbox : Pentium III 733 MHz, 64 Mo ; Vita : Cortex-A9 444 MHz, 512 + 128 Mo). Image : rendu du modèle 3D de la Vita (étape « un seul cœur » du composant vita-3d).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 10 · binaire : la recette, le plat, deux cuisines (illustrations Codex) ; les flèches deviennent des bandes déchirées -->
+  <deck-feature id="binaire" class="p01 ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div class="stage" style="top:0;height:1080px">
+      <div style="left:-20px;top:50px;z-index:3">
+        <div class="lab b3 wipe" style="--fs:108px;--rot:-1.6deg;--px:.42em"><span class="st">Code source = <span class="o">la recette.</span></span></div>
+      </div>
+      <figure class="p01-cut slam" style="left:-10px;top:330px;width:400px;--r:-5deg;--d:120ms"><img src="assets/p01/recette.webp" alt="Une fiche de recette manuscrite, cornée, tachée de café"></figure>
+      <!-- bande « compiler » vers le burger -->
+      <div class="p01-band" data-click="1" data-anim="fade" data-anim-duration="1" style="left:400px;top:520px;width:680px;--r:-20deg">
+        <div class="wipe2"><span>compiler</span></div>
+      </div>
+      <figure class="p01-cut" data-click="1" data-anim="fade" data-anim-duration="1" style="left:1050px;top:150px;width:440px;--r:3deg"><img class="slap" src="assets/p01/plat_xbox.webp" alt="Une assiette : burger et frites"></figure>
+      <div data-click="1" data-anim="fade" data-anim-duration="1" style="left:1340px;top:170px;z-index:4">
+        <div class="slap" style="--d:120ms"><div class="lab b9" style="--fs:96px;--rot:5deg;--px:.45em"><span class="st">Xbox</span></div></div>
+      </div>
+      <div data-click="1" data-anim="fade" data-anim-duration="1" style="left:30px;top:190px;z-index:4">
+        <div class="slap" style="--d:200ms"><div class="lab b4" style="--fs:108px;--rot:1.2deg;--px:.42em"><span class="st">Binaire = <span class="o">le plat.</span></span></div></div>
+      </div>
+      <!-- bande vers le bol -->
+      <div class="p01-band" data-click="2" data-anim="fade" data-anim-duration="1" style="left:390px;top:640px;width:680px;--r:10deg">
+        <div class="wipe2"><span>compiler</span></div>
+      </div>
+      <figure class="p01-cut" data-click="2" data-anim="fade" data-anim-duration="1" style="left:1060px;top:570px;width:420px;--r:-3deg"><img class="slap" src="assets/p01/bol_vita.webp" alt="Un bol de ramen et ses baguettes"></figure>
+      <div data-click="2" data-anim="fade" data-anim-duration="1" style="left:1330px;top:880px;z-index:4">
+        <div class="slap" style="--d:120ms"><div class="lab ocre b9" style="--fs:96px;--rot:-4deg;--px:.45em"><span class="st k">Vita</span></div></div>
+      </div>
+      <div data-click="2" data-anim="fade" data-anim-duration="1" style="left:-30px;top:850px;z-index:5">
+        <div class="slap" style="--d:260ms"><div class="lab ocre b1" style="--fs:84px;--rot:-2deg;--px:.42em"><span class="st k">Xbox et Vita</span></div><div class="lab ocre b2" style="--fs:84px;--rot:1deg;--px:.42em;--ml:50px;margin-top:-4px"><span class="st k">ne mangent pas pareil.</span></div></div>
+      </div>
+    </div>
+    <deck-notes>
+• Code source = la recette · binaire = le plat
+• Xbox et Vita ne lisent pas le même langage machine
+• → tout recompiler
+
+Deux : le langage machine. Un jeu, c'est d'abord du code source, un texte écrit par des humains : la recette.
+
+[CLIC] Pour que la console le lise, on le compile en binaire : le plat.
+
+[CLIC] Le processeur de la Xbox et celui de la Vita ne lisent pas le même langage machine. Il faut tout recompiler.
+
+Sources : recherche-scene (x86 et MSVC contre ARM et GCC, même boutisme).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 11 · interprete : DirectX → ? → GXM, les vraies fonctions défilent sur le jeu tramé ; au clic l'écran de la Vita s'allume -->
+  <deck-feature id="interprete" class="p01 ug flash">
+    <div class="p01-bgvid" aria-hidden="true"><video src="media/v3-no-combo.mp4" poster="media/v3-no-combo.jpg" muted playsinline loop preload="auto"></video></div>
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div class="stage p01-itp" style="top:0;height:1080px">
+      <figure class="vita-png p01-itpvita slam" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966" style="left:420px;top:600px;width:760px;--d:80ms">
+        <img src="assets/v2/vita/vita_cover.png" alt="La PS Vita">
+        <div class="vscreen"><div class="glass-off"></div><div class="p01-scr"><video class="p01-itpscreen" data-click="1" data-anim="fade" data-anim-duration="1" src="media/vita-gameplay-nj.mp4" poster="media/vita-gameplay-nj.jpg" muted playsinline loop preload="auto"></video></div></div>
+      </figure>
+      <div style="left:0;top:70px;z-index:3"><div class="lab b3 wipe" style="--fs:84px;--rot:-2deg;--px:.45em"><span class="st">Xbox</span></div></div>
+      <p class="st p01-lang slam" style="left:-10px;top:150px;--d:60ms">DirectX</p>
+      <div style="right:0;top:70px;z-index:3"><div class="lab ocre b6 wipe" style="--fs:84px;--rot:2deg;--px:.45em;--d:80ms"><span class="st k">Vita</span></div></div>
+      <p class="st o p01-lang slam" style="right:-10px;top:150px;--d:100ms;text-align:right">GXM</p>
+      <div class="p01-q slam" style="--d:160ms"><div class="lab ocre b1" style="--fs:330px;--px:.34em;--rot:-5deg"><span class="st k">?</span></div></div>
+      <!-- des milliers de phrases : vrais appels DirectX 8 → libgxm -->
+      <div class="p01-feed dx" style="left:-20px;top:400px;width:560px" aria-hidden="true">
+        <div class="roll"><p>SetTexture</p><p>SetRenderState</p><p>SetVertexShader</p><p>DrawIndexedPrimitive</p><p>SetTransform</p><p>SetStreamSource</p><p>SetTexture</p><p>SetRenderState</p><p>SetVertexShader</p><p>DrawIndexedPrimitive</p><p>SetTransform</p><p>SetStreamSource</p></div>
+      </div>
+      <div class="p01-feed gxm" style="right:-40px;top:400px;width:640px" aria-hidden="true">
+        <div class="roll"><p>sceGxmSetFragmentTexture</p><p>sceGxmSetFrontDepthFunc</p><p>sceGxmSetVertexProgram</p><p>sceGxmDraw</p><p>sceGxmSetUniformDataF</p><p>sceGxmSetVertexStream</p><p>sceGxmSetFragmentTexture</p><p>sceGxmSetFrontDepthFunc</p><p>sceGxmSetVertexProgram</p><p>sceGxmDraw</p><p>sceGxmSetUniformDataF</p><p>sceGxmSetVertexStream</p></div>
+      </div>
+      <div class="p01-go" data-click data-anim="fade" data-anim-duration="1" style="left:-40px;top:880px;z-index:6">
+        <div class="p01-blink" aria-hidden="true"></div>
+        <div class="slap" style="--d:80ms"><div class="lab ocre b1" style="--fs:120px;--rot:-2.4deg;--px:.42em"><span class="st k">60 fois par seconde.</span></div></div>
+      </div>
+    </div>
+    <deck-notes>
+• DirectX (Microsoft) → GXM (Vita)
+• Mon boulot : l'interprète
+• Des milliers de phrases, 60 fois par seconde
+
+Trois : le rendu. Le jeu parle DirectX, la langue graphique de Microsoft. La Vita ne parle que GXM. Mon boulot, c'est d'écrire l'interprète entre les deux.
+
+[CLIC] Des milliers de phrases à traduire, 60 fois par seconde, sans jamais se tromper d'ordre. [L'écran de la Vita s'allume : c'est le résultat de la traduction.]
+
+Sources : recherche-scene (DirectX 8.1 contre libgxm ; les noms qui défilent sont de vrais appels).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- ═══ ACTE 2 · LA SCÈNE AVANT L'IA ═══ -->
+
+  <!-- 12 · verrou : sur le soleil, la Vita cadenassée ; au clic le cadenas s'ouvre, la vitre se fend, l'écran d'accueil s'allume -->
+  <deck-feature id="verrou" class="p01 ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <figure class="vita-png p01-lockvita slam" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966" style="right:-4%;top:330px;width:58%;--d:60ms">
+      <img src="assets/v2/vita/vita_cover.png" alt="Une PS Vita, écran éteint">
+      <div class="vscreen"><div class="glass-off"></div><div class="p01-homewrap"><div class="p01-home" data-click="1" data-anim="fade" data-anim-duration="1" aria-hidden="true">
+          <i class="o" style="left:180px;top:105px;--d:460ms"></i>
+          <i class="w" style="left:380px;top:105px;--d:515ms"></i>
+          <i class="r" style="left:580px;top:105px;--d:570ms"></i>
+          <i class="o" style="left:780px;top:105px;--d:625ms"></i>
+          <i class="w" style="left:280px;top:272px;--d:680ms"></i>
+          <i class="o" style="left:480px;top:272px;--d:735ms"></i>
+          <i class="g" style="left:680px;top:272px;--d:790ms"></i>
+          <i class="w" style="left:180px;top:439px;--d:845ms"></i>
+          <i class="o" style="left:380px;top:439px;--d:900ms"></i>
+          <i class="r" style="left:580px;top:439px;--d:955ms"></i>
+          <b class="pg"><u class="on"></u><u></u><u></u></b>
+        </div></div><div class="p01-crackwrap"><div class="p01-glasscrack" data-click="1" data-anim="fade" data-anim-duration="1"></div></div></div>
+      <img class="p01-lock shut" data-click-hide="1" data-anim="fade" data-anim-duration="1" src="assets/p01/cadenas_ferme.webp" alt="Un cadenas fermé sur l'écran">
+      <img class="p01-lock open" data-click="1" data-anim="fade" data-anim-duration="1" src="assets/p01/cadenas_ouvert.webp" alt="">
+    </figure>
+    <div style="left:3%;top:60px;z-index:3">
+      <div class="lab b1 wipe" style="--fs:160px;--rot:-2.2deg;--px:.38em"><span class="st">Une console</span></div>
+      <div class="lab b2 wipe" style="--fs:160px;--rot:1.2deg;--ml:4%;--d:80ms;--px:.38em;margin-top:-6px"><span class="st">est <span class="o">verrouillée.</span></span></div>
+    </div>
+    <div data-click="1" data-anim="fade" data-anim-duration="1" style="left:4%;top:810px;z-index:4">
+      <div class="slap" style="--d:420ms"><div class="lab b9" style="--fs:110px;--rot:-2.4deg;--px:.45em"><span class="st"><span class="o">Homebrew :</span> tout le reste.</span></div></div>
+    </div>
+    <deck-notes>
+• Console = ne lance que ce qui est signé
+• Homebrew = tout le reste · il faut craquer
+
+Une console, d'origine, ne lance que ce que le constructeur a signé.
+
+[CLIC] Le homebrew, c'est tout le reste : les jeux et les outils faits maison, qui s'installent comme n'importe quelle appli, en bulles sur l'écran d'accueil. Pour ça, il faut d'abord craquer la console.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 13 · frise-scene : chaque date plein cadre en coupe sèche ; le rail en bas sert de compteur ; 2026 sur le soleil -->
+  <deck-feature id="frise-scene" class="p01 ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <!-- 2016 -->
+    <div class="p01-era" data-click-hide="2" data-anim="fade" data-anim-duration="1">
+      <div class="p01-y1" data-click="1" data-anim="fade" data-anim-duration="1">
+        <p class="st p01-year slap" style="left:3.5%;top:10px">2016</p>
+        <div class="slap" style="position:absolute;right:4%;top:470px;--d:120ms">
+          <div class="lab b1" style="--fs:220px;--rot:-2.5deg;--px:.4em"><span class="st o">HENkaku</span></div>
+          <div class="lab b9" style="--fs:96px;--rot:1.5deg;--px:.45em;--ml:12%;margin-top:-8px"><span class="st">Un site web.</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- 2017 + les 3 à 5 devs -->
+    <div class="p01-era" data-click-hide="3" data-anim="fade" data-anim-duration="1">
+      <div class="p01-y2" data-click="2" data-anim="fade" data-anim-duration="1">
+        <p class="st p01-year slap" style="right:3.5%;top:10px">2017</p>
+        <div class="slap" style="position:absolute;left:4%;top:110px;--d:120ms">
+          <div class="lab b6" style="--fs:200px;--rot:2deg;--px:.4em"><span class="st o">Ensō</span></div>
+          <div class="lab b9" style="--fs:96px;--rot:-1.5deg;--px:.45em;--ml:6%;margin-top:-8px"><span class="st">Pour de bon.</span></div>
+        </div>
+        <div class="slap" style="position:absolute;left:4%;top:600px;--d:300ms">
+          <div class="lab ocre b1" style="--fs:120px;--rot:-2deg;--px:.42em"><span class="st k">Toute la scène : 3 à 5 devs.</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- 2021 -->
+    <div class="p01-era" data-click-hide="4" data-anim="fade" data-anim-duration="1">
+      <div class="p01-y3" data-click="3" data-anim="fade" data-anim-duration="1">
+        <p class="st p01-year slap" style="left:3.5%;top:10px">2021</p>
+        <div class="slap ug-mass m2" style="position:absolute;right:3%;top:430px;padding:60px 110px 80px 100px;transform:rotate(-2deg);--d:120ms">
+          <p class="st" style="--fs:150px">GTA</p>
+          <p class="st o" style="--fs:150px;margin-top:6px">San Andreas</p>
+        </div>
+      </div>
+    </div>
+    <!-- 2026 : le soleil -->
+    <div class="p01-y4" data-click="4" data-anim="fade" data-anim-duration="1">
+      <div class="ug-film" aria-hidden="true"></div>
+      <p class="st k p01-year slap" style="right:3%;top:10px">2026</p>
+      <div class="slap ug-mass m2" style="position:absolute;left:3%;top:230px;padding:70px 110px 90px 100px;transform:rotate(-2.5deg);--d:140ms">
+        <p class="st o" style="--fs:150px">La vague</p>
+        <p class="st" style="--fs:300px;margin-top:8px">IA.</p>
+      </div>
+    </div>
+    <!-- le rail : compteur de progression, l'année en cours s'allume -->
+    <div class="p01-rail slam" aria-hidden="true" style="--d:60ms">
+      <span class="r1">2016</span><span class="r2">2017</span><span class="r3">2021</span><span class="r4">2026</span>
+    </div>
+    <deck-notes>
+• 2016 HENkaku : un site web, 100 000 installs en 1 mois
+• 2017 Ensō : permanent · scène = 3 à 5 devs
+• 2021 GTA SA via Android, en 1 mois
+• 2026 : la vague IA
+
+[CLIC] En 2016, la Vita se fait hacker avec HENkaku : un simple site web, et 100 000 installations en un mois.
+
+[CLIC] Un an plus tard, le hack devient permanent. Ensuite, pendant des années, toute la scène tient sur trois à cinq devs.
+
+[CLIC] En 2021, l'un d'eux trouve comment faire tourner la version Android d'un jeu directement sur la Vita. Résultat : GTA San Andreas en un mois.
+
+[CLIC] Et en 2026, la vague IA. On y vient.
+
+[Ne nommer aucun dev.] Sources : recherche-scene (HENkaku le 29/07/2016, Ensō le 29/07/2017, GTA SA v1.0 le 17/02/2021).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 14 · deux-fois-par-an : avant l'IA, la Vita dort ; à chaque mois où un port sort, son écran s'allume un instant -->
+  <deck-feature id="deux-fois-par-an" class="p01 ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <figure class="vita-png p01-sleep slam" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966" style="right:-2%;top:380px;width:44%;--d:60ms">
+      <img src="assets/v2/vita/vita_cover.png" alt="Une PS Vita qui dort ; son écran ne s'allume que quelques fois par an">
+      <div class="vscreen"><div class="glass-off"></div><div class="p01-homewrap p01-wake"><div class="p01-home on" aria-hidden="true">
+          <i class="o" style="left:180px;top:105px"></i><i class="w" style="left:380px;top:105px"></i><i class="r" style="left:580px;top:105px"></i><i class="o" style="left:780px;top:105px"></i>
+          <i class="w" style="left:280px;top:272px"></i><i class="o" style="left:480px;top:272px"></i><i class="g" style="left:680px;top:272px"></i>
+          <i class="w" style="left:180px;top:439px"></i><i class="o" style="left:380px;top:439px"></i><i class="r" style="left:580px;top:439px"></i>
+          <b class="pg"><u class="on"></u><u></u><u></u></b>
+        </div></div></div>
+    </figure>
+    <div style="left:4%;top:60px;z-index:3">
+      <div class="lab ocre b6 wipe" style="--fs:76px;--rot:-2deg;--px:.45em"><span class="st k">Avant l'IA</span></div>
+      <div class="lab b1 wipe" style="--fs:132px;--rot:-1.2deg;--d:90ms;--px:.4em;margin-top:18px"><span class="st">Un nouveau port ?</span></div>
+      <div class="lab b2 wipe" style="--fs:132px;--rot:1deg;--ml:4%;--d:160ms;--px:.4em;margin-top:-4px"><span class="st"><span class="o">Quelques fois</span> par an.</span></div>
+    </div>
+    <div class="p01-cal" aria-label="Un calendrier : la Vita ne s'allume que trois mois sur douze, quand un port sort">
+      <i>J</i><i>F</i><i class="on" style="--d:700ms">M</i><i>A</i><i>M</i><i>J</i><i class="on" style="--d:1500ms">J</i><i>A</i><i>S</i><i>O</i><i class="on" style="--d:2300ms">N</i><i>D</i>
+    </div>
+    <div data-click data-anim="fade" data-anim-duration="1" style="left:4%;top:520px;z-index:4">
+      <div class="slap"><div class="lab ocre b1" style="--fs:104px;--rot:-2.4deg;--px:.42em"><span class="st k">Contribuer ? Pas le niveau.</span></div></div>
+    </div>
+    <deck-notes>
+• Avant l'IA : Vita ressortie quelques fois par an
+• Quand un des rares devs sortait un port
+• J'admirais · contribuer ? pas le niveau
+
+[À l'arrivée, trois mois s'allument : à chacun, l'écran de la Vita s'allume un instant puis se rendort.]
+
+Avant l'IA, je ressortais ma Vita quelques fois par an : à chaque fois qu'un des rares devs de la scène sortait un nouveau port. Le reste du temps, elle dormait dans un tiroir.
+
+J'admirais, et j'aurais adoré contribuer, [CLIC] mais je n'avais pas le niveau.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 15 · meme-histoire : sur le soleil, trois mots tombent en escalier ; au clic, le tampon PROCÈS tombe dans la place vide en haut à droite (sans recouvrir les mots) et tout tremble -->
+  <deck-feature id="meme-histoire" class="p01 ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <div class="p01-shake" style="inset:0">
+      <div style="position:absolute;left:4%;top:56px;z-index:3">
+        <div class="lab b9 wipe" style="--fs:120px;--rot:-1.6deg;--px:.45em"><span class="st">3DS · Switch · <span class="o">Vita</span></span></div>
+      </div>
+      <div class="slap" style="position:absolute;left:5%;top:300px;--d:250ms"><div class="lab b1" style="--fs:200px;--rot:-3deg;--px:.38em"><span class="st">Faille</span></div></div>
+      <div class="slap" style="position:absolute;left:27%;top:520px;--d:500ms"><div class="lab b3" style="--fs:200px;--rot:2deg;--px:.38em"><span class="st">Hack</span></div></div>
+      <div class="slap" style="position:absolute;left:44%;top:740px;--d:750ms"><div class="lab b2" style="--fs:200px;--rot:-2deg;--px:.38em"><span class="st o">Homebrew</span></div></div>
+    </div>
+    <div class="p01-proces" data-click data-anim="fade" data-anim-duration="1" style="inset:0;z-index:8">
+      <div class="p01-stamp big slap p01-ink" style="--fs:240px;--rot:-9deg;left:74%;top:34%;padding:.26em .4em .06em"><span class="st">Procès.</span></div>
+    </div>
+    <deck-notes>
+• 3DS, Switch : faille → hack → homebrew
+• → riposte juridique
+
+Sur 3DS et Switch, c'est la même histoire : une faille, un hack permanent, du homebrew, [CLIC] puis la riposte juridique contre le piratage.
+
+Sources : recherche-scene (exemples pour les questions : Team Xecuter condamné en 02/2022, Yuzu fermé le 04/03/2024).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 16 · les-mots : « Un peu de vocabulaire », 2×2, un mot en plaque + une image chacun ; les définitions passent à l'oral -->
+  <deck-feature id="les-mots" class="p01 ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4%;top:44px;z-index:3">
+      <div class="lab b3 wipe" style="--fs:120px;--rot:-1.6deg;--px:.42em"><span class="st">Un peu de <span class="o">vocabulaire.</span></span></div>
+    </div>
+    <div class="stage p01-words" style="top:210px;height:860px">
+      <div class="p01-word" data-click="1" data-anim="fade" data-anim-duration="1" style="left:0;top:0">
+        <div class="pic slap"><figure class="vita-png p01-emu" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966"><img src="assets/v2/vita/vita_cover.png" alt="Dans l'écran de la Vita, une Xbox fantôme fait tourner le jeu en tout petit, par saccades"><div class="vscreen"><div class="glass-off"></div><div class="p01-emuscr" aria-hidden="true"><img class="ghost" src="assets/p01/console_salon.webp" alt=""><div class="tv"><img src="assets/gameplay/paires/banc_ny_muret_xbox.png" alt=""><img class="tear" src="assets/gameplay/paires/banc_ny_muret_xbox.png" alt=""></div></div></div></figure>
+          <div class="p01-xbtag"><div class="lab ocre b6" style="--fs:58px;--rot:-6deg;--px:.36em"><span class="st k">Xbox</span></div></div></div>
+        <div class="slap" style="--d:90ms"><div class="lab b1 w" style="--fs:110px;--rot:-2deg"><span class="st">Émulation</span></div></div>
+      </div>
+      <div class="p01-word" data-click="2" data-anim="fade" data-anim-duration="1" style="left:820px;top:0">
+        <div class="pic slap"><img src="assets/p01/plat_xbox.webp" alt="Le plat"><span class="ar">→</span><img src="assets/p01/recette.webp" alt="La recette retrouvée"></div>
+        <div class="slap" style="--d:90ms"><div class="lab b4 w" style="--fs:110px;--rot:1.5deg"><span class="st">Décompilation</span></div></div>
+      </div>
+      <div class="p01-word rec" data-click="3" data-anim="fade" data-anim-duration="1" style="left:0;top:430px">
+        <div class="pic slap"><img src="assets/p01/plat_xbox.webp" alt="Le plat de la Xbox"><span class="ar">→</span><img src="assets/p01/bol_vita.webp" alt="Le plat de la Vita"></div>
+        <div class="slap" style="--d:90ms"><div class="lab b6 w" style="--fs:110px;--rot:-1.5deg"><span class="st">Recompilation</span></div></div>
+      </div>
+      <div class="p01-word me" data-click="4" data-anim="fade" data-anim-duration="1" style="left:820px;top:430px">
+        <div class="pic slap"><img src="assets/p01/recette.webp" alt="La recette"><span class="ar">→</span><img src="assets/p01/bol_vita.webp" alt="Le plat de la Vita"></div>
+        <div class="slap" style="--d:90ms"><div class="lab ocre b1 w" style="--fs:110px;--rot:2deg"><span class="st k">Portage</span></div></div>
+      </div>
+      <div class="p01-moncas" data-click="5" data-anim="fade" data-anim-duration="1" style="left:180px;top:560px">
+        <div class="p01-stamp slap" style="--fs:150px;--rot:-12deg"><span class="st">Mon cas.</span></div>
+      </div>
+    </div>
+    <deck-notes>
+• Émulation : on simule la machine
+• Décompilation : réécrire jusqu'au même binaire
+• Recompilation : un outil traduit le binaire
+• Portage : le code source, ailleurs → mon cas
+
+[Les définitions ne sont plus écrites : elles se disent. Émulation : dans l'écran de la Vita, une Xbox fantôme fait tourner le jeu en tout petit, par saccades ; la Vita fait semblant d'être une Xbox, une machine simulée dans la machine, d'où la lenteur. Les trois autres suivent la métaphore de la recette : le plat qui redevient recette, le plat traduit en un autre plat, la recette cuisinée ailleurs. Au dernier clic, « Recompilation » s'efface et le tampon se pose à sa place.]
+
+Un peu de vocabulaire, parce qu'on va beaucoup en parler.
+
+[CLIC] Émulation : la Vita fait semblant d'être une Xbox. On simule toute la machine, dans la machine, et ça rame.
+
+[CLIC] Décompilation : on réécrit le code jusqu'à retrouver exactement le même binaire.
+
+[CLIC] Recompilation : un outil traduit automatiquement le code machine.
+
+[CLIC] Portage : on fait tourner du code source sur une autre machine. [CLIC] C'est mon cas.
+
+Sources : recherche-scene (exemples : Vita3K ; Super Mario 64 et Ocarina of Time ; N64Recomp). Image de l'émulation : console de salon générique générée pour le deck (sans logo) ; le jeu dans l'écran est une capture Xbox (xemu) du banc de test.
+    </deck-notes>
+  </deck-feature>
+
+
+<!-- ═══════ 03-acte3 ═══════ -->
+  <!-- ═══════════ ACTE 3 · L'IA arrive, avec ses déchets (6:30–11:00) ═══════════ -->
+
+  <!-- 16b · communaute : où vit la scène. Soleil ocre ; collage de vrais fils (titres recadrés, ni pseudo, ni score) déchirés et scotchés
+       sous les vrais noms de forums en pochoir ; au clic, le collage s'éteint et « plus de 500 000 abonnés » tombe en énorme -->
+  <deck-feature id="communaute" class="ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <div class="p03-scene" role="img" aria-label="Les forums de la scène Vita et des titres de vrais fils de discussion sur des ports">
+      <div style="left:60px;top:40px;z-index:4">
+        <div class="lab b3 wipe" style="--fs:104px;--rot:-1.2deg;--py:.3em"><span class="st">Où vit <span class="o">la scène ?</span></span></div>
+      </div>
+      <!-- colonne gauche : r/vitapiracy et ses fils -->
+      <div class="p03-sub slap" style="left:70px;top:236px;--d:80ms"><div class="lab b1" style="--fs:112px;--rot:-2deg;--px:.36em"><span class="st">r/vitapiracy</span></div></div>
+      <figure class="p03-pap slap" style="left:70px;top:396px;width:820px;--r:-2.4deg;--d:160ms"><img src="assets/p03/papiers/pb.webp" alt=""></figure>
+      <figure class="p03-pap slap" style="left:150px;top:520px;width:790px;--r:1.6deg;--d:200ms;--t:-6deg"><img src="assets/p03/papiers/pa.webp" alt=""></figure>
+      <figure class="p03-pap slap" style="left:90px;top:648px;width:640px;--r:-1deg;--d:240ms;--t:5deg"><img src="assets/p03/papiers/pe.webp" alt=""></figure>
+      <!-- colonne droite : r/vitahacks, r/psvitahomebrew -->
+      <div class="p03-sub slap" style="left:1040px;top:216px;--d:120ms"><div class="lab b4" style="--fs:104px;--rot:1.6deg;--px:.36em"><span class="st">r/vitahacks</span></div></div>
+      <figure class="p03-pap slap" style="left:1050px;top:372px;width:800px;--r:2deg;--d:200ms"><img src="assets/p03/papiers/pc.webp" alt=""></figure>
+      <div class="p03-sub slap" style="left:1000px;top:540px;--d:160ms"><div class="lab b9" style="--fs:96px;--rot:-1.4deg;--px:.36em"><span class="st">r/psvitahomebrew</span></div></div>
+      <figure class="p03-pap slap" style="left:1040px;top:688px;width:820px;--r:-1.6deg;--d:240ms;--t:4deg"><img src="assets/p03/papiers/pd.webp" alt=""></figure>
+      <!-- en bas : r/vita et le Discord -->
+      <div class="p03-sub slap" style="left:110px;top:868px;--d:200ms"><div class="lab b6" style="--fs:112px;--rot:2deg;--px:.4em"><span class="st">r/vita</span></div></div>
+      <div class="p03-sub slap" style="left:900px;top:880px;--d:260ms"><div class="p03-tear red" style="--rot:-2.5deg"><p class="st" style="--fs:104px">Discord HENkaku</p></div></div>
+    </div>
+    <div class="p03-big" data-click="1" data-anim="fade" data-anim-duration="1">
+      <div class="ug-mass p03-500mass slap"></div>
+      <div class="p03-500plus slap" style="--d:40ms"><div class="lab b3" style="--fs:110px;--rot:-2deg;--px:.4em"><span class="st">Plus de</span></div></div>
+      <p class="st p03-500 slap" style="--d:80ms">500 000</p>
+      <div class="p03-500abo slap" style="--d:140ms"><div class="lab ocre b1" style="--fs:130px;--rot:-1.5deg;--px:.4em"><span class="st k">abonnés.</span></div></div>
+    </div>
+    <deck-notes>
+• La scène vit sur Discord et sur Reddit
+• Plusieurs subreddits très actifs
+• r/vitapiracy 177 k · r/vita 175 k · r/vitahacks 132 k · r/psvitahomebrew 41 k ≈ 524 k abonnements (doublons possibles) · Discord HENkaku 17 k
+
+Où vit cette scène ? Surtout sur Discord, dans des serveurs découpés en salons, et sur Reddit, où plusieurs forums consacrés à la Vita sont très actifs. Les noms, ce sont les vrais forums : r/vitapiracy, r/vita, r/vitahacks, r/psvitahomebrew, et le Discord HENkaku. Les papiers scotchés, ce sont de vrais fils : des ports de GTA sur Vita, annoncés, promis, rêvés.
+
+[CLIC] Plus d'un demi-million d'abonnés sur Reddit, des dizaines de milliers sur Discord.
+
+Sources : chiffres-2026-12-03.md (reddapi.dev pour Reddit, invitations Discord), relevé du 03.12. Collage : titres et débuts de fils recadrés depuis reddapi.dev (recherche « GTA »), sans pseudo, sans date, sans score ; chaque papier est sous le forum d'où il vient (r/vitapiracy : GTA V, GTA IV, {popular game} ; r/vitahacks : Liberty City Stories ; r/psvitahomebrew : GTA 8).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 17-18 · agent + ruée : l'IA tape ses commandes toute seule et l'écran de la Vita s'allume ; puis 532 dans la masse noire, sur soleil tramé -->
+  <deck-feature id="ruee-532" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:56px;z-index:2">
+      <div class="lab b3 wipe" style="--fs:120px;--rot:-1.2deg"><span class="st">Une IA <span class="o">qui agit.</span></span></div>
+    </div>
+    <figure class="vita-png p03-tvita slam" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966" style="right:-1.5%;top:300px;width:46%;--d:140ms">
+      <img src="assets/v2/vita/vita_cover.png" alt="Une PS Vita : quand l'IA relance le jeu, l'écran s'allume sur une partie">
+      <div class="vscreen"><video src="media/v3-nj-combo.mp4" poster="media/v3-nj-combo.jpg" muted playsinline loop preload="auto"></video><div class="glass-off p03-off"></div></div>
+    </figure>
+    <div class="p03-term slam" data-p03-type style="left:4.5%;top:250px;--d:60ms" aria-label="Un terminal : l'IA compile, lit l'erreur, corrige, recompile, lance, lit le journal, corrige, relance : ça tourne">
+      <div class="p03-ln cmd"><b>›</b> compile le jeu</div>
+      <div class="p03-ln out bad">✗ erreur, ligne 212</div>
+      <div class="p03-ln cmd"><b>›</b> lit l'erreur · corrige</div>
+      <div class="p03-ln cmd"><b>›</b> compile le jeu</div>
+      <div class="p03-ln out ok">✓ ça compile</div>
+      <div class="p03-ln cmd"><b>›</b> lance sur la console</div>
+      <div class="p03-ln out bad">✗ écran noir</div>
+      <div class="p03-ln cmd"><b>›</b> lit le journal · corrige · relance</div>
+      <div class="p03-ln out ok">✓ ça tourne</div>
+    </div>
+    <div class="p03-sun" data-click="1" data-anim="fade" data-anim-duration="1">
+      <div class="ug-film" aria-hidden="true"></div>
+      <div class="ug-mass m2 p03-mass532 slap"><p class="st p03-532" aria-label="532">532</p></div>
+      <p class="st k p03-532cap slap" style="--d:80ms">homebrews faits avec l'IA.</p>
+      <div data-click="2" data-anim="fade" data-anim-duration="1" class="p03-mine">
+        <div class="slap"><div class="p03-tear paper" style="--rot:-4deg"><p class="st k" style="--fs:132px">Dont le mien.</p></div></div>
+      </div>
+    </div>
+    <deck-notes>
+• Mi-2026 : l'IA agentique agit seule
+• GameBrew : 532 homebrews assistés par IA
+• Dont le mien, assumé
+
+Mi-2026, l'IA agentique devient bonne en bas niveau : elle lance elle-même les commandes, lit le résultat, et recommence, jusqu'à ce que le jeu tourne sur la console.
+
+[CLIC] Et c'est la ruée. GameBrew, le wiki de la scène, recense aujourd'hui 532 homebrews assistés par IA.
+
+[CLIC] Mon port en fait partie, et je l'assume.
+
+Sources : recherche-scene, « Bait et polémiques » (GameBrew, 532 homebrews « AI-assisted »).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 19 · Les records de décompilation : une seule échelle de temps (6 ans = toute la largeur), les jours sont des traits ; la barre de 6 ans casse -->
+  <deck-feature id="decomp-records" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:56px;z-index:2">
+      <div class="lab b5 wipe" style="--fs:110px;--rot:-1deg;--py:.3em"><span class="st">Décompiler un jeu.</span></div>
+    </div>
+    <div class="p03-rec" style="left:4.5%;right:4.5%;top:250px;height:800px">
+      <div class="p03-row slam" style="top:0;--d:120ms">
+        <i class="p03-tick" style="--j:22"></i><p class="st">22 jours</p><p class="ug-small">Fallout New Vegas</p>
+      </div>
+      <div class="p03-row" data-click="1" data-anim="fade" data-anim-duration="1" style="top:135px">
+        <i class="p03-tick slap" style="--j:18"></i><p class="st slap">18 jours</p><p class="ug-small slap">Fallout 3</p>
+      </div>
+      <div class="p03-gta" data-click="2" data-anim="fade" data-anim-duration="1" style="top:290px">
+        <p class="st slap p03-gtanm">GTA San Andreas</p>
+        <div class="p03-years slap" style="--d:60ms">
+          <i class="p03-half l"></i><i class="p03-half r"></i><span class="st k p03-6ans">6 ans</span>
+          <i class="p03-crack" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="p03-row p03-after" data-click="3" data-anim="fade" data-anim-duration="1" style="top:580px">
+        <i class="p03-tick o" style="--j:28"></i><p class="ug-small o" style="--fs:56px">avec l'IA</p>
+        <div class="slap" style="--d:60ms"><div class="lab ocre b1 p03-4sem" style="--fs:190px;--rot:-3deg;--px:.4em"><span class="st k">4 semaines</span></div></div>
+      </div>
+    </div>
+    <deck-notes>
+• Fallout New Vegas : 70 000 fonctions, 22 jours
+• Fallout 3 : 18 jours
+• GTA SA : 6 ans pour la moitié → 4 semaines (5 personnes + Claude Code)
+• Même échelle : 6 ans = toute la largeur ; 22 jours = un trait
+
+Côté décompilation, c'est l'explosion. Fallout New Vegas, 70 000 fonctions, en 22 jours. Regardez la taille du trait : c'est à l'échelle.
+
+[CLIC] Fallout 3, 18 jours.
+
+[CLIC] GTA San Andreas : six ans de communauté pour en faire la moitié, [CLIC] puis cinq personnes avec Claude Code l'ont fini en quatre semaines.
+
+Sources : recherche-scene, « La vague IA 2026 » (FNV : 47 contributeurs, du 9 au 31/10 ; F3 : du 2 au 20/11 ; gtasa-pc-matching : 5 contributeurs, 4 semaines).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 20 · Ils sont organisés : une vraie capture du port découpée en lots, qui se remplit ; chaque nuit tout s'assemble. Puis seul : gros jeu / petit jeu -->
+  <deck-feature id="organises" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:56px;z-index:2">
+      <div class="lab b1 wipe" style="--fs:130px;--rot:-1.2deg;--py:.3em"><span class="st">Ils sont <span class="o">organisés.</span></span></div>
+    </div>
+    <div class="p03-team" data-click-hide="1" data-anim="fade" data-anim-duration="1" style="inset:0">
+      <div class="p03-lots slam" data-p03-grid="team" style="left:4.5%;top:262px;width:980px;--d:80ms;background-image:url('assets/p03/lots/gros.jpg')" role="img" aria-label="Une image du jeu découpée en cases, qui se remplit lot par lot"></div>
+      <div class="p03-side" style="left:calc(4.5% + 1030px);top:300px">
+        <div class="lab b3 wipe" style="--fs:96px;--rot:-1.5deg;--d:200ms"><span class="st">Le jeu,</span></div>
+        <div class="lab ocre b4 wipe" style="--fs:96px;--rot:1deg;--d:290ms;--ml:30px;margin-top:8px"><span class="st k">en lots.</span></div>
+        <div class="p03-nightlab lab b9 wipe" style="--fs:76px;--rot:-1deg;--d:380ms;margin-top:90px;--py:.3em"><span class="st">Chaque nuit,<br>tout s'assemble.</span></div>
+      </div>
+    </div>
+    <div class="p03-solo" data-click="1" data-anim="fade" data-anim-duration="1" style="inset:0">
+      <div class="p03-lots" data-p03-grid="solo-big" style="left:4.5%;top:330px;width:960px;background-image:url('assets/p03/lots/gros.jpg')" role="img" aria-label="La même image, presque toute éteinte"></div>
+      <div style="left:4.5%;top:240px;z-index:3"><div class="lab b3 slap" style="--fs:64px;--rot:-1.5deg"><span class="st">Seul + gros jeu</span></div></div>
+      <div style="left:calc(4.5% + 250px);top:620px;z-index:4"><div class="slap" style="--d:160ms"><div class="p03-tear red" style="--rot:-6deg"><p class="st" style="--fs:150px">Pas assez.</p></div></div></div>
+      <div class="p03-lots small" data-p03-grid="solo-small" style="left:calc(4.5% + 1030px);top:330px;width:500px;background-image:url('assets/p03/lots/petit.jpg')" role="img" aria-label="Une petite image, toute remplie"></div>
+      <div style="left:calc(4.5% + 1020px);top:240px;z-index:3"><div class="lab b3 slap" style="--fs:64px;--rot:1.2deg;--d:90ms"><span class="st">Seul + petit jeu</span></div></div>
+      <div style="left:calc(4.5% + 1070px);top:760px;z-index:4"><div class="slap" style="--d:240ms"><div class="lab ocre b3" style="--fs:120px;--rot:-3deg;--px:.45em"><span class="st k">Jouable.</span></div></div></div>
+    </div>
+    <deck-notes>
+• Ça marche parce qu'ils sont organisés : lots, agents, intégration chaque nuit
+• Seul + gros jeu : pas assez de quota · petit jeu : jouable
+
+Mais retenez ceci : ces projets marchent parce qu'ils sont organisés. Le jeu est découpé en lots, chacun prend le sien, ses agents bossent dessus, et chaque nuit tout est intégré.
+
+[CLIC] Tout seul, sur un gros jeu, vous n'aurez jamais assez de quota. Sur un petit jeu, en revanche, c'est jouable.
+
+Sources : recherche-scene, « La vague IA 2026 ». Images : captures du port Vita (Hawaï, Slam City Jam).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 21 · deux-baits (id historique trois-baits) : BAIT énorme sur soleil ; l'hameçon porte une vraie Vita qui fait rêver ; deux familles -->
+  <deck-feature id="trois-baits" class="ug ug-sun flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <div class="p03-hook" style="right:7%;top:0;width:620px;height:1000px" aria-label="Un hameçon : l'appât est une PS Vita qui fait tourner un jeu flou" role="img">
+      <svg viewBox="0 0 620 1000" aria-hidden="true">
+        <line x1="330" y1="-10" x2="330" y2="300" class="ln"/>
+        <circle cx="330" cy="318" r="18" class="eye"/>
+        <path d="M330 336 L330 600 Q330 760 200 760 Q90 760 90 650 L90 600" class="hk"/>
+        <path d="M90 600 L140 652" class="hk"/>
+      </svg>
+      <figure class="vita-png p03-bait" data-quad="334.6,102.4 1515.2,214.6 1433.4,993.6 295.9,773.9" data-w="1966">
+        <img src="assets/v2/vita/vita_cover.png" alt="">
+        <div class="vscreen"><img class="p03-dream" src="assets/p03/bait/b1.jpg" alt=""></div>
+      </figure>
+      <svg class="p03-hookfront" viewBox="0 0 620 1000" aria-hidden="true">
+        <path d="M330 600 Q330 760 200 760 Q90 760 90 650" class="hk"/>
+      </svg>
+    </div>
+    <div style="left:4%;top:40px;z-index:2">
+      <p class="st k slam p03-baitword">Bait</p>
+      <div class="lab b3 wipe" style="--fs:120px;--rot:-1.5deg;--d:120ms;--ml:30px;--py:.3em;margin-top:-10px"><span class="st">= un appât.</span></div>
+    </div>
+    <div class="p03-fam" data-click="1" data-anim="fade" data-anim-duration="1" style="left:4.5%;top:760px">
+      <div class="slap"><div class="lab b1" style="--fs:170px;--rot:-4deg;--px:.35em"><span class="st">#1</span></div></div>
+      <div class="slap" style="--d:90ms"><div class="lab b2" style="--fs:170px;--rot:3deg;--px:.35em"><span class="st o">#2</span></div></div>
+    </div>
+    <deck-notes>
+• Tout ce qui ressemble à un port attire la communauté
+• Bait = un appât
+• 2 familles
+
+Et sur ces forums, tout ce qui ressemble à un port attire la communauté par milliers. Un bait, c'est un appât : on montre un rêve, la communauté mord.
+
+[CLIC] Il y a deux grandes familles de bait.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 22 · Bait #1 · la fausse vidéo de progrès : la vidéo du post, recomposée à partir de ses vraies images (recadrées : ni logo, ni pseudo) ; au clic elle se fige -->
+  <deck-feature id="bait-progres" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:46px;z-index:2">
+      <div class="lab ocre b6 wipe" style="--fs:60px;--rot:-1.5deg;--px:.45em"><span class="st k">Bait #1</span></div>
+      <div class="lab b3 wipe" style="--fs:100px;--rot:-.8deg;--d:80ms;margin-top:10px;--py:.3em"><span class="st">La fausse vidéo de progrès</span></div>
+    </div>
+    <figure class="p03-reel slam" style="left:4.5%;top:300px;--d:120ms" role="img" aria-label="La vidéo du post : un faux port de GTA sur Vita, filmé au téléphone">
+      <img src="assets/p03/bait/b1.jpg" alt=""><img src="assets/p03/bait/b2.jpg" alt=""><img src="assets/p03/bait/b3.jpg" alt=""><img src="assets/p03/bait/b4.jpg" alt="">
+      <i class="bar" aria-hidden="true"></i>
+      <i class="p03-reelcrack" aria-hidden="true"></i>
+    </figure>
+    <div class="p03-unity" style="right:4.5%;top:380px;z-index:3">
+      <div class="slap" style="--d:300ms"><div class="lab b3" style="--fs:110px;--rot:-1.5deg;--px:.45em"><span class="st">Des assets</span></div></div>
+      <div class="slap" style="--d:420ms"><div class="lab b1" style="--fs:110px;--rot:1deg;--px:.45em;--ml:40px;margin-top:6px"><span class="st">dans <span class="o">Unity.</span></span></div></div>
+    </div>
+    <div class="p03-stop" data-click="1" data-anim="fade" data-anim-duration="1" style="right:3%;top:720px;z-index:6">
+      <div class="slap"><div class="p03-tear red" style="--rot:-5deg"><p class="st" style="--fs:96px">Pas un port.</p></div></div>
+    </div>
+    <deck-notes>
+• #1 fausse vidéo de progrès
+• Des assets du jeu remis dans Unity
+• Ça appâte tout le monde · pas un port
+
+Un : la fausse vidéo de progrès. Quelqu'un poste la vidéo d'un « port » de GTA sur Vita. En réalité, ce sont des assets du jeu remis dans Unity. Ça appâte tout le monde.
+
+[CLIC] Sauf que des assets dans Unity, ce n'est pas un port.
+
+Sources : r/VitaPiracy, page collée par Louis le 03.12 (commentaire : « des bouts de Unity mis ensemble ») ; la boucle reprend quatre images de la vidéo du post, recadrées sans logo ni pseudo.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 24 · Bait #2 · le port vibecodé : « 3 fps » avance à 3 images par seconde, puis casse ; les trois temps en plaques -->
+  <deck-feature id="bait-3fps" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:46px;z-index:2">
+      <div class="lab ocre b6 wipe" style="--fs:60px;--rot:-1.5deg;--px:.45em"><span class="st k">Bait #2</span></div>
+      <div class="lab b3 wipe" style="--fs:100px;--rot:-.8deg;--d:80ms;margin-top:10px;--py:.3em"><span class="st">Le port vibecodé</span></div>
+    </div>
+    <div class="p03-lag" aria-label="3 fps, qui avance par saccades puis casse" role="img">
+      <p class="st o g3">3 fps</p><p class="st o g2">3 fps</p><p class="st o g1">3 fps</p><p class="st o now">3 fps</p>
+      <i class="p03-lagcrack" aria-hidden="true"></i>
+    </div>
+    <div class="p03-three" style="left:4.5%;right:4.5%;bottom:60px">
+      <div class="slam" style="--d:300ms"><div class="lab b3" style="--fs:96px;--rot:-2deg;--py:.3em"><span class="st">Ça boote</span></div></div>
+      <div class="slam" style="--d:650ms"><div class="lab b4" style="--fs:96px;--rot:1.5deg;--py:.3em"><span class="st">ça rame</span></div></div>
+      <div class="slam" style="--d:1000ms"><div class="p03-tear red" style="--rot:-3deg"><p class="st" style="--fs:110px">ça plante.</p></div></div>
+    </div>
+    <deck-notes>
+• #2 port vibecodé à 3 fps
+• Vibecodé = codé à l'IA sans comprendre
+• Boote, rame, plante, abandonné
+
+Deux : le port vibecodé à 3 fps. Vibecodé, ça veut dire codé à l'IA sans comprendre ce qu'on fait. L'IA fait démarrer le jeu, le mec le publie, ça rame, ça plante, et ça s'arrête là.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 25 · Gatekeeping : le mot dans la masse noire, sur soleil ; deux rubans barrent le cadre ; puis le conseil, sur papier -->
+  <deck-feature id="gatekeeping" class="ug ug-sun-c flash">
+    <div class="ug-film" aria-hidden="true"></div>
+    <div class="ug-mass m2 p03-gkmass slam">
+      <p class="st">Gatekeeping.</p>
+      <p class="ug-small o">= garder la porte.</p>
+    </div>
+    <div class="p03-tape" data-click="1" data-anim="fade" data-anim-duration="1" style="top:575px;--rot:-5deg">
+      <div class="slap"><p class="st">Pas de mode d'emploi.</p></div>
+    </div>
+    <div class="p03-tape red" data-click="1" data-anim="fade" data-anim-duration="1" style="top:735px;--rot:4deg">
+      <div class="slap" style="--d:160ms"><p class="st">Des insultes si vous essayez.</p></div>
+    </div>
+    <div data-click="2" data-anim="fade" data-anim-duration="1" style="right:4%;top:915px;z-index:8">
+      <div class="slap"><div class="p03-tear paper" style="--rot:-2deg"><p class="st k" style="--fs:100px">Faites-le de votre côté.</p></div></div>
+    </div>
+    <deck-notes>
+• Une partie de la scène déteste l'IA : je comprends
+• Gatekeeping = garder la porte
+• Pas de mode d'emploi · insultes si vous essayez
+• → faites vos ports de votre côté, renseignez-vous
+
+C'est pour ça qu'une partie de la scène déteste l'IA, et je le comprends. Mais retenez ce mot : gatekeeping, garder la porte.
+
+[CLIC] Ces communautés ne vous diront pas comment faire. Et si vous essayez de faire des ports, on vous insultera.
+
+[CLIC] Alors faites vos ports de votre côté, renseignez-vous, et ne comptez pas sur eux. Ce n'est pas de la haine, c'est un avertissement.
+    </deck-notes>
+  </deck-feature>
+
+
+<!-- ═══════ 04-chemin-thug ═══════ -->
+  <!-- ═══════════ ACTE 4 · LE CHEMIN THUG (11:00–18:00) · grammaire THUG1 ═══════════
+       Rythme (revue design) : gameplay 24 · charbon → soleil 25 · charbon / violet / soleil 26 · charbon 27 · papier 28 ·
+       charbon → soleil → nuit 29 · charbon 30 · plein cadre 31 · mur de captures 32 · soleil 33 · gameplay 34 · soleil 35 ·
+       charbon 36 · gameplay 37 · nuit → soleil 38 · papier → soleil 39.
+       Pochoir rongé partout ; .p04-wf (usure large, plus douce) sur les lignes à accents ou cédille. -->
+
+  <!-- 4.01 · Pourquoi THUG : un vrai combo plein cadre (Manhattan, 152 864 points), deux cartons -->
+  <deck-feature id="pourquoi-thug" class="ug flash">
+    <div class="breath">
+      <video src="media/p04-ny-quai.mp4" poster="media/p04-ny-quai.jpg" muted playsinline loop preload="auto"></video>
+    </div>
+    <div class="p04-veil" aria-hidden="true"></div>
+    <div class="p04-masse wipe" style="left:3%;top:40px;z-index:3;--rot:-1.5deg;padding:46px 90px 50px 70px">
+      <p class="st" style="--fs:230px">Dopamine</p>
+      <div class="lab ocre b4" style="--fs:120px;--rot:1deg;--ml:8%;margin-top:8px"><span class="st k">en 10 secondes.</span></div>
+    </div>
+    <div data-click data-anim="fade" data-anim-duration="1" style="right:4%;top:560px;z-index:4">
+      <div class="p04-claque"><div class="lab b5" style="--px:44px;--rot:1.5deg"><span class="st" style="--fs:120px">Un jeu de rythme</span></div></div>
+      <div class="p04-claque" style="--d:140ms;margin-top:10px"><div class="lab ocre b3 p04-hi" style="--px:44px;margin-left:auto;--rot:-1.5deg"><span class="st k p04-wf" style="--fs:170px">déguisé.</span></div></div>
+      <!-- étoile retirée : aucune zone vide à côté de « déguisé. » (texte du jeu dessous) -->
+    </div>
+    <deck-notes>
+• Pas un jeu d'enfance · collectionneur GameCube
+• Dopamine en 10 secondes
+• Jeu de rythme déguisé, BO énorme
+
+[La vidéo : un vrai combo du port, à Manhattan, de 2 475 à 152 864 points en 8 secondes.]
+
+Pourquoi Tony Hawk's Underground ? Ce n'est même pas un jeu de mon enfance. Je suis collectionneur GameCube, et THUG, c'est exactement ce que j'aime : tu rentres le soir, tu prends la manette, et tu as ta dopamine en dix secondes.
+
+[CLIC] C'est un jeu de rythme déguisé, avec une BO énorme.
+
+Sources : rushes de gameplay du 05/10 (session sur Vita, combo « P05 long », Manhattan, 152 864 points).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.02 · La recette a fuité : le code source sur une masse déchirée, la main tamponne « FUITÉ » ; kisak ; puis le mur des épaules sur le soleil -->
+  <deck-feature id="epaules" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:70px;z-index:3">
+      <div class="lab b3 wipe" style="--fs:140px;--rot:-1.2deg"><span class="st">La recette</span></div>
+      <div class="lab ocre b4 wipe p04-hi" style="--fs:140px;--rot:.8deg;--ml:4%;--d:90ms;margin-top:6px"><span class="st k p04-wf">a fuité.</span></div>
+    </div>
+    <!-- le code source : masse noire déchirée ; la main tombe à 400 ms, le tampon reste quand elle repart -->
+    <div class="p04-src slam" style="right:5%;top:120px;--d:60ms;--hd:420ms" role="img" aria-label="Le code source de Tony Hawk's Underground, tamponné : fuité">
+      <p class="st o" style="--fs:54px">Tony Hawk's Underground</p>
+      <p class="st" style="--fs:176px;margin-top:26px">Le code</p>
+      <p class="st" style="--fs:176px">source</p>
+      <div class="p04-tampon p04-tamp-in auto" style="left:250px;top:615px;--fs:150px;--rot:-12deg"><span class="p04-wf">Fuité</span></div>
+      <div class="p04-main auto" style="left:200px;top:215px;--hw:620px" aria-hidden="true"><img class="i" src="assets/p04/main_impact.png" alt=""><img class="r" src="assets/p04/main_raised.png" alt=""></div>
+    </div>
+    <div data-click data-anim="fade" data-anim-duration="1" style="left:4.5%;top:500px;z-index:4">
+      <div class="slap" style="transform:rotate(-1.5deg)"><div class="lab ocre b5" style="--px:40px"><span class="st k" style="--fs:230px">kisak</span></div></div>
+      <div class="slap" style="transform:rotate(.6deg);margin-top:14px;--d:90ms"><div class="lab b10" style="--px:50px"><p class="ug-small" style="--fs:66px">l'a remise en marche <span class="o">sur PC.</span></p></div></div>
+    </div>
+    <!-- le mur : sur le soleil, un collage d'autocollants qui se remplit en cascade -->
+    <div class="p04-mur ug-sun-bg" data-click data-anim="fade" data-anim-duration="1">
+      <div class="p04-masse" style="left:4.5%;top:46px;--rot:-2deg;padding:20px 60px 26px 50px">
+        <p class="st p04-wf" style="--fs:150px">Grâce à</p>
+      </div>
+      <div class="p04-noms">
+        <div class="slap" style="left:46%;top:70px;--d:0ms"><div class="lab ocre b5 p04-ombre" style="--rot:-3deg"><span class="st k" style="--fs:170px">kisak</span></div></div>
+        <div class="slap" style="left:4%;top:330px;--d:90ms"><div class="lab p04-pap" style="--rot:2deg"><span class="st k" style="--fs:120px">TONYRE</span></div></div>
+        <div class="slap" style="left:36%;top:320px;--d:180ms"><div class="lab b4" style="--rot:-1.5deg"><span class="st" style="--fs:130px">THUG Pro</span></div></div>
+        <div class="slap" style="left:70%;top:300px;--d:270ms"><div class="lab p04-pap" style="--rot:3.5deg"><span class="st k" style="--fs:115px">vitaGL</span></div></div>
+        <div class="slap" style="left:6%;top:560px;--d:360ms"><div class="lab b10" style="--rot:-3.5deg"><span class="st" style="--fs:125px">xemu</span></div></div>
+        <div class="slap" style="left:30%;top:575px;--d:450ms"><div class="lab p04-pap" style="--rot:1.2deg"><span class="st k" style="--fs:110px">Ghidra</span></div></div>
+        <div class="slap" style="left:56%;top:545px;--d:540ms"><div class="lab b3" style="--rot:-2deg"><span class="st" style="--fs:120px">PARTYMOD</span></div></div>
+        <div class="slap" style="left:10%;top:790px;--d:630ms"><div class="lab b5" style="--rot:1.5deg"><span class="st o" style="--fs:160px">neversoft-multitool</span></div></div>
+      </div>
+    </div>
+    <deck-notes>
+• Code source de THUG : fuité depuis des années
+• Kisak l'a remis en marche sur PC
+• Son, HUD HD (THUG Pro), outils de moddeurs
+• On avance grâce aux autres
+
+Et je ne pars pas de zéro. Le code source de THUG traîne sur Internet depuis des années.
+
+[CLIC] Un développeur, Kisak, l'a remis en état pour le PC.
+
+[CLIC] D'autres ont fait le son, l'équipe de THUG Pro a refait le HUD en HD, et des moddeurs ont écrit des outils pour lire les fichiers du jeu. En rétro-ingénierie, on ne part jamais de zéro : on avance grâce aux autres.
+
+Sources : recherche-parcours, « Crédits communautaires ».
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.03 · Trois jours : le vrai journal du 3 août en grand, l'écran devient violet ; les captures datées s'empilent, une par clic ;
+       trois jours pour voir le jeu ; coupe sur le soleil : deux mois pour le finir -->
+  <deck-feature id="trois-jours" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <!-- frame 120 : tout l'écran passe au violet, coupe sèche -->
+    <div class="p04-vfs term-out" aria-hidden="true"></div>
+    <div style="left:4.5%;top:44px;z-index:3">
+      <div class="lab b5 wipe" style="--rot:-1deg"><span class="st p04-wf" style="--fs:110px">3 août · <span class="o">jour 1</span></span></div>
+    </div>
+    <div class="term p04-term" data-type data-speed="0.8" data-lead="500" style="left:50%;translate:-50% 0;width:1540px;top:230px;z-index:3">
+      <p class="p04-termt">Le journal de la Vita</p>
+      <div class="ln" data-t="0.053"><span class="ts">[    0.053]</span> <span class="sys">[SYS]</span> horloges: ARM=444 BUS=222 GPU=222</div>
+      <div class="ln" data-t="2.846"><span class="ts">[    2.846]</span> <span class="gfx">[GFX]</span> vglInit rendu -&gt; 0</div>
+      <div class="ln" data-t="2.855"><span class="ts">[    2.855]</span> <span class="gfx">[GFX]</span> GL_RENDERER=SGX543MP4+</div>
+      <div class="ln" data-t="4.858"><span class="ts">[    4.858]</span> <span class="sys">[SYS]</span> <span class="hot">frame 60</span></div>
+      <div class="ln" data-t="5.859"><span class="ts">[    5.859]</span> <span class="sys">[SYS]</span> <span class="hot">frame 120</span><span class="cur"></span></div>
+    </div>
+    <div class="term-out p04-vmot" style="left:50%;top:640px;z-index:4">
+      <div class="p04-masse" style="--rot:-1.5deg;padding:34px 80px 40px"><p class="st p04-wf" style="--fs:200px">Un écran violet.</p></div>
+    </div>
+    <!-- les captures du port, datées : une par clic, elles s'empilent -->
+    <div class="p04-noir" data-click="1" data-anim="fade" data-anim-duration="1" aria-hidden="true"><div class="ug-dots"></div></div>
+    <div class="stage p04-pile" style="top:0;height:1080px;z-index:15">
+      <div class="p04-cap" data-click="1" data-anim="fade" data-anim-duration="1" style="--x:0px;--y:250px;--r:-2.5deg">
+        <figure class="ug-paste"><img src="assets/aout/2026-08-04T15h02_050.png" alt="4 août : le skater rendu en trois blocs de couleur sur fond bleu nuit"></figure>
+        <div class="p04-date"><div class="lab ocre b10" style="--px:30px;--rot:-1.5deg"><span class="st k" style="--fs:200px">04.08</span></div></div>
+        <div class="p04-leg"><div class="lab b10" style="--px:40px"><p class="ug-small" style="--fs:64px">le skater :</p></div><div class="lab ocre b4" style="--px:40px;--ml:30px;margin-top:6px"><p class="ug-small" style="--fs:64px;color:#15130f">3 blocs</p></div></div>
+      </div>
+      <div class="p04-cap" data-click="2" data-anim="fade" data-anim-duration="1" style="--x:50px;--y:284px;--r:1.5deg">
+        <figure class="ug-paste"><img src="assets/aout/2026-08-04T16h42_053.png" alt="4 août : le logo du jeu à l'envers"></figure>
+        <div class="p04-date"><div class="lab ocre b10" style="--px:30px;--rot:1deg"><span class="st k" style="--fs:200px">04.08</span></div></div>
+        <div class="p04-leg"><div class="lab b10" style="--px:40px"><p class="ug-small" style="--fs:64px">le logo</p></div><div class="lab ocre b4 p04-hi" style="--px:40px;--ml:30px;margin-top:6px"><p class="ug-small" style="--fs:64px;color:#15130f">à l'envers</p></div></div>
+      </div>
+      <div class="p04-cap" data-click="3" data-anim="fade" data-anim-duration="1" style="--x:100px;--y:318px;--r:-1deg">
+        <figure class="ug-paste"><img src="assets/aout/2026-08-05T08h59_072.png" alt="5 août : le menu, les textes en bouillie"></figure>
+        <div class="p04-date"><div class="lab ocre b10" style="--px:30px;--rot:-1deg"><span class="st k" style="--fs:200px">05.08</span></div></div>
+        <div class="p04-leg"><div class="lab b10" style="--px:40px"><p class="ug-small" style="--fs:64px">les textes</p></div><div class="lab ocre b4" style="--px:40px;--ml:30px;margin-top:6px"><p class="ug-small" style="--fs:64px;color:#15130f">en bouillie</p></div></div>
+      </div>
+      <div class="p04-cap" data-click="4" data-anim="fade" data-anim-duration="1" style="--x:150px;--y:352px;--r:2.5deg">
+        <figure class="ug-paste"><img src="assets/p04/2026-08-05T20h27_014.png" alt="5 août : le skater debout, bras en croix, sans animation"></figure>
+        <div class="p04-date"><div class="lab ocre b10" style="--px:30px;--rot:1.5deg"><span class="st k" style="--fs:200px">05.08</span></div></div>
+        <div class="p04-leg"><div class="lab b10" style="--px:40px"><p class="ug-small" style="--fs:64px">le skater,</p></div><div class="lab ocre b4" style="--px:40px;--ml:30px;margin-top:6px"><p class="ug-small" style="--fs:64px;color:#15130f">bras en croix</p></div></div>
+      </div>
+      <div class="p04-cap" data-click="5" data-anim="fade" data-anim-duration="1" style="--x:200px;--y:386px;--r:-2deg">
+        <figure class="ug-paste"><img src="assets/aout/2026-08-05T22h17_027.jpg" alt="5 août : le skater grinde dans New Jersey, combo affiché"></figure>
+        <div class="p04-date"><div class="lab ocre b10" style="--px:30px;--rot:-1deg"><span class="st k" style="--fs:200px">05.08</span></div></div>
+        <div class="p04-leg"><div class="lab b10" style="--px:40px"><p class="ug-small" style="--fs:64px">premiers</p></div><div class="lab ocre b4" style="--px:40px;--ml:30px;margin-top:6px"><p class="ug-small" style="--fs:64px;color:#15130f">tricks</p></div></div>
+      </div>
+    </div>
+    <!-- trois jours (charbon), puis la coupe sur le soleil : deux mois -->
+    <div class="p04-noir" data-click="6" data-anim="fade" data-anim-duration="1" style="z-index:20">
+      <div class="ug-dots" aria-hidden="true"></div>
+      <div style="position:absolute;left:5%;top:150px">
+        <div class="lab b5 slap" style="--rot:-1deg;--px:40px"><span class="st" style="--fs:200px">Trois jours</span></div>
+        <div class="lab b3 slap" style="--rot:.6deg;--px:40px;margin-top:6px;--ml:4%;--d:70ms"><span class="st o" style="--fs:200px">pour voir le jeu.</span></div>
+      </div>
+    </div>
+    <div class="p04-noir ug-sun-bg" data-click="7" data-anim="fade" data-anim-duration="1" style="z-index:22">
+      <div style="position:absolute;left:5%;top:70px">
+        <div class="lab b5" style="--rot:-1deg;--px:40px"><span class="st" style="--fs:100px">Trois jours pour voir le jeu.</span></div>
+      </div>
+      <div class="p04-masse slap" style="position:absolute;left:5%;top:330px;--rot:1.5deg;padding:40px 90px 50px 70px">
+        <p class="st" style="--fs:250px">Deux mois</p>
+        <p class="st o" style="--fs:170px;margin-top:10px">pour le finir.</p>
+      </div>
+      <div class="ug-star slap" style="position:absolute;left:calc(5% + 1150px);top:250px;--s:130px;--r:-12deg;--d:120ms" aria-hidden="true"></div>
+    </div>
+    <deck-notes>
+• 3 août : écran violet
+• 4 août : skater en 3 blocs, logo à l'envers
+• 5 août : textes en bouillie, bras en croix, premiers tricks (et crash)
+• Captures au clic · trois jours pour voir · deux mois pour finir
+
+3 août : un écran violet.
+
+[CLIC] Le 4 : le skater, c'est trois blocs de couleur. [CLIC] Le logo à l'envers. [CLIC] Le 5 au matin, les textes en bouillie. [CLIC] Le skater debout, bras en croix. [CLIC] Et le 5 au soir, mes premiers tricks dans un niveau. Ça laguait de fou, et tomber faisait crasher le jeu.
+
+L'IA va très, très vite pour faire démarrer un jeu. Si je m'arrêtais là, j'avais le port à 3 fps de tout à l'heure.
+
+[CLIC] Trois jours pour voir le jeu. [CLIC] Deux mois pour le finir.
+
+Sources : PORTING_NOTES, palier 0 (03.08) ; recherche-parcours, chronologie du 03 au 05/08 et citation n° 3.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.04 · L'IA se trompe, avec aplomb : un geste par clic. La croyance s'affiche sur une fiche déchirée, la craie rouge la raye,
+       la réalité claque dessous ; la fiche suivante pousse la précédente dans le coin -->
+  <deck-feature id="ia-aplomb" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:48px">
+      <div class="lab b3 wipe" style="--fs:120px;--rot:-1deg"><span class="st">L'IA se trompe,</span></div>
+      <div class="lab ocre b4 wipe" style="--fs:120px;--rot:.8deg;--ml:4%;--d:80ms;margin-top:6px"><span class="st k">avec aplomb.</span></div>
+    </div>
+    <div class="stage" style="top:0;height:1080px">
+      <div class="p04-ap" data-click="1" data-anim="fade" data-anim-duration="1" style="--gx:0px;--gy:-300px;--gr:4deg">
+        <div class="p04-fiche">
+          <p class="st k p04-wf p04-croit">« Le jeu est bloqué. »</p>
+          <i class="p04-craie" aria-hidden="true"></i>
+          <div class="p04-vrai">
+            <div class="lab b5" style="--rot:-1.5deg;--px:36px"><span class="st" style="--fs:76px">Il chargeait</span></div>
+            <span class="p06-flip p06-ug" data-to="1 158" style="--fs:130px;--dur:900ms" aria-label="1 158"></span>
+            <div class="lab b3" style="--rot:1.5deg;--px:36px"><span class="st o" style="--fs:76px">animations.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="p04-ap" data-click="2" data-anim="fade" data-anim-duration="1" style="--gx:30px;--gy:-110px;--gr:-3deg">
+        <div class="p04-fiche">
+          <p class="st k p04-wf p04-croit">« La manette ne répond pas. »</p>
+          <i class="p04-craie" aria-hidden="true"></i>
+          <div class="p04-vrai">
+            <div class="lab b5" style="--rot:-1.5deg;--px:36px"><span class="st p04-wf" style="--fs:84px">Le journal débordait.</span></div>
+            <span class="st k" style="--fs:150px">3 →</span>
+            <span class="p06-flip p06-ug" data-to="60" style="--fs:150px;--dur:900ms" aria-label="60"></span>
+            <span class="st k" style="--fs:150px">fps</span>
+          </div>
+        </div>
+      </div>
+      <div class="p04-ap" data-click="3" data-anim="fade" data-anim-duration="1" style="--gx:0px;--gy:0px;--gr:0deg">
+        <div class="p04-fiche">
+          <p class="st k p04-wf p04-croit">« Le ciel est mal rangé. »</p>
+          <i class="p04-craie" aria-hidden="true"></i>
+          <div class="p04-vrai">
+            <div>
+              <div class="lab b5" style="--rot:-1.5deg;--px:36px"><span class="st p04-wf" style="--fs:84px">Il n'était</span></div>
+              <div class="lab b3" style="--rot:1deg;--px:36px;margin-top:8px"><span class="st o p04-wf" style="--fs:84px">pas dessiné.</span></div>
+            </div>
+            <figure class="ug-paste p04-ciel" style="--r:2.5deg"><img src="assets/aout/2026-08-05T14h09_008.jpg" alt="Une maison de New Jersey sur la Vita : derrière elle, pas de ciel, seulement le fond bleu nuit de l'écran"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <deck-notes>
+• Elle se trompe, elle est têtue
+• « Bloqué » → 1 158 animations en 12 s · 82 rapports de plantage non lus
+• « Manette » → 36 000 lignes de log par image · 3 → 60 fps
+• « Ciel » → il n'était pas dessiné
+
+L'IA se trompe, et elle est têtue : elle se trompe avec aplomb. Quelques exemples.
+
+[CLIC] Le jeu est « bloqué », et l'IA cherche pendant des heures. En fait, il chargeait 1 158 animations en 12 secondes. Pendant ce temps, 82 rapports de plantage dormaient sur la console sans que personne les ait lus.
+
+[CLIC] Je lui dis : « la manette ne répond pas ». Elle fouille le mapping des boutons. En vrai, le jeu écrivait 36 000 lignes de log par image. On coupe le log, et on passe de 3 à 60 fps.
+
+[CLIC] Une journée entière à théoriser sur l'ordre de dessin du ciel… qui n'était pas dessiné du tout.
+
+Sources : recherche-parcours, « Bugs racontables » n° 1, 2 et 8 (3 → 60 fps le 05/08, dans le menu).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.05 · Citation : la meilleure ligne du talk ; au clic, la thèse au centre -->
+  <deck-feature id="citation" class="ug ug-paper flash">
+    <div class="p04-q28" style="left:5%;top:110px">
+      <p class="st k slam" style="--fs:112px;--d:60ms">« Tu lis les screenshots,</p>
+      <p class="st k p04-wf slam" style="--fs:112px;--d:60ms;margin-top:10px">mais tu ne sais même pas</p>
+      <div class="lab b5 wipe" style="--fs:150px;margin:24px 0 0 0;--rot:-1deg;--d:200ms;--px:56px;padding-right:120px;z-index:2"><span class="st o p04-wf">à quoi ça devrait</span></div>
+      <div class="lab b4 wipe" style="--fs:150px;margin:-2px 0 0 3%;--rot:.8deg;--d:260ms;--px:56px;padding-right:120px"><span class="st o">ressembler. »</span></div>
+    </div>
+    <div class="p04-these" data-click data-anim="fade" data-anim-duration="1" style="right:4%;top:700px;z-index:5">
+      <p class="st k p04-claque" style="--fs:120px">L'IA ne sait pas.</p>
+      <div class="p04-masse p04-claque" style="--d:260ms;--rot:-3deg;margin:14px 0 0 auto;padding:20px 80px 34px 70px;width:max-content">
+        <p class="st o" style="--fs:190px">Moi, si.</p>
+      </div>
+      <div class="ug-star s2 p04-claque" style="position:absolute;left:-110px;top:160px;--s:140px;--r:14deg;--d:380ms" aria-hidden="true"></div>
+    </div>
+    <deck-notes>
+• « tu ne sais même pas à quoi ça devrait ressembler »
+• L'IA ne sait pas. Moi, si.
+
+Un jour, je lui écris : « Tu lis les screenshots, mais tu ne sais même pas à quoi ça devrait ressembler. »
+
+[CLIC] C'est le cœur du sujet : l'IA ne sait pas à quoi le jeu doit ressembler. Moi, si.
+
+Sources : recherche-parcours, citation n° 6 (21 août).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.06 · Le mur du rendu : la couche commune, 4 versions déjà écrites, la 5e (Vita) tamponnée ; vitaGL trop lente, GXM en direct
+       sur le soleil ; puis le creux : 20 jours d'arrêt, l'écran se fend -->
+  <deck-feature id="pipeline" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <!-- soleil du clic 2 retiré : illisible derrière le schéma (retour Louis) -->
+    <div style="left:4.5%;top:44px;z-index:3">
+      <div class="lab b3 wipe" style="--fs:130px;--rot:-1deg"><span class="st">Le mur :</span></div>
+      <div class="lab ocre b4 wipe" style="--fs:130px;--rot:.8deg;--ml:4%;--d:80ms;margin-top:6px"><span class="st k">le rendu.</span></div>
+    </div>
+    <div class="stage p04-pipe" style="top:330px;height:720px;z-index:3">
+      <svg class="p04-fil" style="left:0;top:0;width:1600px;height:720px" viewBox="0 0 1600 720" aria-hidden="true">
+        <line x1="250" y1="310" x2="310" y2="310"/>
+        <line x1="500" y1="310" x2="540" y2="310"/>
+        <path d="M540 42 V520 M540 42 H570 M540 142 H570 M540 242 H570 M540 342 H570 M540 520 H570"/>
+        <line x1="870" y1="520" x2="920" y2="520"/>
+        <line x1="1170" y1="520" x2="1220" y2="520"/>
+        <line x1="1390" y1="520" x2="1430" y2="520"/>
+      </svg>
+      <p class="p04-lg" style="left:570px;top:-76px">4 versions déjà écrites</p>
+      <div class="p04-bk" style="left:0;top:250px;width:250px;height:120px;--rot:-1.5deg"><span class="st">Le jeu</span></div>
+      <p class="p04-lg" style="left:8px;top:392px">2003</p>
+      <div class="p04-bk" style="left:310px;top:250px;width:190px;height:120px;--rot:1deg"><span class="st">Nx</span></div>
+      <p class="p04-lg" style="left:290px;top:392px">la couche<br>commune</p>
+      <div class="p04-bk dim" style="left:570px;top:4px;width:300px;height:76px;--rot:-1deg"><span class="st">Xbox</span></div>
+      <div class="p04-bk dim" style="left:570px;top:104px;width:300px;height:76px;--rot:.8deg"><span class="st">PS2</span></div>
+      <div class="p04-bk dim" style="left:570px;top:204px;width:300px;height:76px;--rot:-.6deg"><span class="st">GameCube</span></div>
+      <div class="p04-bk dim" style="left:570px;top:304px;width:300px;height:76px;--rot:1deg"><span class="st">PC <span class="o">· kisak</span></span></div>
+      <div class="p04-bk fant" style="left:570px;top:460px;width:300px;height:120px"><span class="st">Vita ?</span></div>
+      <!-- clic 1 : la 5e version, tamponnée -->
+      <div class="p04-v5" data-click="1" data-anim="fade" data-anim-duration="1" style="left:0;top:0;width:1600px;height:720px;--hd:100ms">
+        <div class="p04-bk vita p04-tamp-in" style="left:570px;top:460px;width:300px;height:120px;--rot:-2.5deg"><span class="st">Vita</span></div>
+        <p class="p04-lg o p04-tamp-in" style="left:590px;top:604px">la 5<sup>e</sup>,<br>écrite ici</p>
+        <div class="p04-main" style="left:560px;top:20px;--hw:560px" aria-hidden="true"><img class="i" src="assets/p04/main_impact.png" alt=""><img class="r" src="assets/p04/main_raised.png" alt=""></div>
+      </div>
+      <div class="p04-bk" style="left:920px;top:460px;width:250px;height:120px;--rot:1deg"><span class="st">vitaGL</span></div>
+      <p class="p04-lg p04-lgb" style="left:890px;top:604px">la bibliothèque</p>
+      <div class="p04-bk" style="left:1220px;top:460px;width:170px;height:120px;--rot:-1.5deg"><span class="st">GXM</span></div>
+      <p class="p04-lg" style="left:1240px;top:604px">la langue<br>du GPU</p>
+      <div class="p04-bk" style="left:1430px;top:460px;width:170px;height:120px;--rot:1.5deg"><span class="st">GPU</span></div>
+      <!-- clic 2 : vitaGL ne suit pas, on parle à GXM en direct -->
+      <div class="p04-c2-29" data-click="2" data-anim="fade" data-anim-duration="1" style="left:0;top:0;width:1600px;height:720px">
+        <div class="p04-tampon p04-tamp-in" style="left:885px;top:598px;--fs:60px;--rot:-5deg;--hd:100ms;border-width:8px">Trop lente</div>
+        <svg class="p04-arc" style="position:absolute;left:0;top:0;width:1600px;height:720px" viewBox="0 0 1600 720" aria-hidden="true">
+          <path d="M884 454 C 950 300, 1230 300, 1300 446"/><path d="M1268 414 L1302 452 L1326 404"/>
+        </svg>
+        <div class="p04-claque" style="position:absolute;left:900px;top:170px;--d:500ms"><div class="lab b5" style="--rot:-2deg"><span class="st o" style="--fs:110px">En direct.</span></div></div>
+      </div>
+    </div>
+    <!-- clic 3 : septembre, le port s'arrête vingt jours -->
+    <div class="p04-arret" data-click="3" data-anim="fade" data-anim-duration="1">
+      <i class="p04-fente" aria-hidden="true"></i>
+      <div class="p04-masse m2" style="left:50%;top:50%;translate:-50% -50%;--rot:-2deg;padding:60px 110px 74px">
+        <p class="st p04-wf" style="--fs:240px">20 jours</p>
+        <p class="st o p04-wf" style="--fs:240px">d'arrêt.</p>
+      </div>
+    </div>
+    <deck-notes>
+• Couche commune : 4 versions (Xbox, PS2, GameCube, PC)
+• J'écris la 5e : Vita
+• Septembre : le mur du rendu, parler au GPU en direct
+• 20 jours d'arrêt : j'ai failli lâcher · retour avec des outils
+
+Le jeu ne parle jamais au GPU directement : il passe par une couche commune, qui existait déjà en quatre versions, Xbox, PS2, GameCube, et le PC de kisak.
+
+[CLIC] Mon travail, c'est d'écrire la cinquième : la Vita.
+
+[CLIC] En septembre, on attaque le vrai mur : le rendu. Il faut parler directement au GPU, et la bibliothèque qu'utilise toute la scène n'est pas faite pour un jeu 3D de cette taille.
+
+[CLIC] Et là, j'ai failli lâcher. Ça plante, ça clignote, rien n'est dans le bon ordre. J'en ai marre, il se passe des trucs dans ma vie, et le projet s'arrête vingt jours. Ce n'est pas un robot qui tourne H24 : quand l'humain s'arrête, le port s'arrête. Et quand je reviens, ce n'est pas avec une meilleure IA. C'est avec des outils.
+
+Sources : PORTING_NOTES, « Le coût d'un dessin », 02.10 ; recherche-parcours, chronologie (commits : août 139, septembre 40, octobre 351 ; aucun du 7 au 26/09).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.08 · La boucle de test : le Mac ⇄ la Vita, 5 vrais tuyaux, un par clic, paquets qui circulent ; au bout de chaque tuyau, la vraie preuve
+       (capture, journal, écran USB ; le nouveau jeu dans la Vita) ; au dernier clic, compare.py et banc.py, côté Mac -->
+  <deck-feature id="outils" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:34px;z-index:3">
+      <div class="lab b3 wipe" style="--fs:78px;--rot:-1deg"><span class="st">Pas une meilleure IA.</span></div>
+      <div class="lab ocre b3 wipe" style="--fs:112px;--rot:.8deg;--ml:3%;--d:90ms;margin-top:4px"><span class="st k">Des outils.</span></div>
+    </div>
+    <div class="stage p04-sch" style="top:290px;height:770px">
+      <!-- le Mac -->
+      <figure class="p04-mac slam" style="--d:40ms"><img src="assets/p04/macbook.webp" alt="Un MacBook ouvert, un terminal à l'écran"></figure>
+      <div class="p04-hd slam" style="left:345px;top:-14px">
+        <div class="lab ocre b4" style="--rot:-1.5deg"><span class="st k" style="--fs:100px">Le Mac</span></div>
+        <div class="lab b10" style="--rot:1deg;--ml:24px;margin-top:2px"><p class="ug-small" style="--fs:48px">Claude Code</p></div>
+      </div>
+      <!-- la Vita, en grand -->
+      <div class="p04-hd slam" style="left:1210px;top:0;--d:80ms">
+        <div class="lab ocre b4" style="--rot:1.5deg"><span class="st k" style="--fs:100px">La Vita</span></div>
+        <div class="lab b10" style="--rot:-1deg;--ml:24px;margin-top:2px"><p class="ug-small" style="--fs:48px">le jeu</p></div>
+      </div>
+      <figure class="vita-png p04-vita30 slam" data-quad="460,144 1778,105 1797,838 496,920" data-w="2188" style="--d:120ms">
+        <img src="assets/v2/vita/vita_outils.png" alt="La PS Vita, le jeu à l'écran">
+        <div class="vscreen p04-nouveau"><img src="assets/gameplay/outils/hud-debug_fps_usb.png" alt="Le nouveau jeu, lancé sur la Vita, avec son compteur d'images"></div>
+      </figure>
+      <div data-click-children data-anim="fade" data-anim-duration="1" style="left:0;top:0;width:1600px;height:770px">
+        <div class="p04-row" style="top:180px">
+          <p class="p04-fn l">vctl.py</p>
+          <div class="p04-lk"><p class="p04-role">boutons, captures, téléport</p><i class="p04-tube lr"></i><i class="p04-pq r"></i></div>
+          <p class="p04-fn r">vita_dbgsrv.c</p>
+          <figure class="ug-paste p04-preuve" style="--r:-1.5deg"><img src="assets/gameplay/outils/burst_moscou.png" alt="Une rafale de huit captures prises à distance sur la Vita, à Moscou"></figure>
+        </div>
+        <div class="p04-row" style="top:295px">
+          <p class="p04-fn l">vctl.py</p>
+          <div class="p04-lk"><p class="p04-role">le journal du jeu</p><i class="p04-tube l"></i><i class="p04-pq l"></i></div>
+          <figure class="ug-paste p04-preuve" style="--r:1.2deg"><img src="assets/p04/log_boot.jpg" alt="Le journal de démarrage du jeu, reçu sur le Mac"></figure>
+        </div>
+        <div class="p04-row" style="top:410px">
+          <p class="p04-fn l">usb_stream.sh</p>
+          <div class="p04-lk"><p class="p04-role">l'écran, même planté</p><i class="p04-tube l"></i><i class="p04-pq l"></i></div>
+          <figure class="ug-paste p04-preuve" style="--r:-1deg"><img src="assets/gameplay/outils/burst_usb_slamcity.png" alt="L'écran de la Vita reçu par USB : une rafale de huit images"></figure>
+        </div>
+        <div class="p04-row r4" style="top:525px">
+          <p class="p04-fn l">run.py</p>
+          <div class="p04-lk"><p class="p04-role">le nouveau jeu</p><i class="p04-tube r"></i><i class="p04-pq r"></i></div>
+        </div>
+        <div class="p04-row r5" style="top:640px">
+          <p class="p04-fn l">run.py</p>
+          <div class="p04-lk"><p class="p04-role">lancer, relancer</p><i class="p04-tube r"></i><i class="p04-pq r"></i></div>
+        </div>
+        <!-- dernier clic : sur le Mac, les deux outils de mesure et leurs vraies sorties -->
+        <div class="p04-pilote">
+          <div class="p04-voile30" aria-hidden="true"></div>
+          <div class="p04-pv" style="left:0;top:20px">
+            <p class="p04-fn">compare.py</p>
+            <div class="lab ocre b4" style="--rot:-1deg;margin-top:10px"><p class="ug-small" style="--fs:44px;color:#15130f">la Vita contre la Xbox</p></div>
+            <figure class="ug-paste" style="--r:-1.5deg;width:780px;margin:30px 0 0"><img src="assets/gameplay/outils/compare_planche_create-a-trick.png" alt="compare.py : le même écran, la Xbox à gauche, la Vita à droite"></figure>
+          </div>
+          <div class="p04-pv" style="left:820px;top:20px">
+            <p class="p04-fn">banc.py</p>
+            <div class="lab ocre b4" style="--rot:1deg;margin-top:10px"><p class="ug-small" style="--fs:44px;color:#15130f">mesure tout, tout seul</p></div>
+            <figure class="ug-paste" style="--r:1.5deg;width:780px;margin:30px 0 0"><img src="assets/gameplay/outils/banc_planche_hotterthanhell.png" alt="banc.py : la même vue, la Xbox à gauche, la Vita à droite, mesurée automatiquement"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <deck-notes>
+• Fabriqués un par un · le Mac ⇄ la Vita, 5 tuyaux
+• TCP 9990 : vctl.py ⇄ vita_dbgsrv.c (boutons, captures, tp)
+• Journal · écran par USB même planté
+• run.py : envoie, relance
+• Sur le Mac : compare.py (Vita contre Xbox), banc.py
+
+Je construis l'environnement dans lequel l'IA peut travailler sans moi. Ce ne sont pas des outils qu'on télécharge : je les ai fabriqués, un par un. À gauche le Mac, où tourne Claude Code. À droite la Vita. Entre les deux, cinq tuyaux.
+
+[CLIC] Un serveur caché dans le jeu, vita_dbgsrv. Depuis le Mac, avec vctl, l'IA appuie sur les boutons, prend des captures, téléporte le skater.
+
+[CLIC] Le journal du jeu, ligne par ligne.
+
+[CLIC] L'écran de la Vita par USB, même quand le jeu a planté.
+
+[CLIC] run.py compile et envoie le nouveau jeu sur la console… [CLIC] …et le relance. Moins d'une minute, sans que je touche la console.
+
+[CLIC] Et par-dessus, sur le Mac : compare, qui met la Vita face à la Xbox, et le banc, qui mesure tout, tout seul.
+
+Sources : recherche-parcours, « Toolchain » ; PORTING_NOTES, « Outillage — serveur de debug TCP + vctl.py » (27/09), Cat-A-Log TCP 8888 (03/08), « capture vidéo USB » udcd_uvc (02/10), FTP 1337 et vitacompanion TCP 1338 (04/08), banc (05/10) ; vita/tools (run.py, vctl.py, compare.py, banc.py, usb_stream.sh) et vita/src/vita_dbgsrv.c. Schéma repris de test-v4.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.09 · Côte à côte : sur le Mac de Louis, la Xbox émulée (vraie fenêtre xemu) ; la Vita (rendu 3D, la capture dans son écran) ; même scène d'Hawaï, en même temps.
+       Clics : le volet passe en plein cadre ; le 4:3 de 2003 (toute la hauteur) s'ouvre en 16:9 sur la Vita, le cadre 4:3 reste tracé en ocre -->
+  <deck-feature id="volet" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:36px;z-index:3">
+      <div class="lab b3 wipe" style="--fs:80px;--rot:-1deg"><span class="st">Pour la première fois,</span></div>
+      <div class="lab ocre b4 wipe p04-hi" style="--fs:80px;--rot:.6deg;--ml:3%;--d:80ms;margin-top:6px;z-index:2"><span class="st k p04-wf">l'IA sait à quoi ça doit ressembler.</span></div>
+    </div>
+    <div class="stage" style="top:300px;height:760px">
+      <!-- le Mac : la vraie fenêtre de l'émulateur, barre de titre comprise -->
+      <p class="p04-dev-t" style="left:0;top:20px">Mon Mac · <span class="o">la Xbox, émulée</span></p>
+      <figure class="p04-win slam" style="left:0;top:96px;--d:60ms">
+        <img class="bar" src="assets/p04/xemu-barre.png" alt="">
+        <div class="scr"><img src="assets/gameplay/paires/banc_hi_depart_xbox.png" alt="Hawaï, point de départ : le jeu Xbox d'origine, dans l'émulateur xemu, sur le Mac de Louis"><span class="p04-live" style="left:14px;right:auto;top:auto;bottom:14px">en direct</span></div>
+      </figure>
+      <!-- la Vita : rendu 3D, la capture posée dans la vitre -->
+      <p class="p04-dev-t" style="left:840px;top:110px">La Vita · <span class="o">le port</span></p>
+      <figure class="vita-png p04-vitaimg slam" data-quad="460,144 1778,105 1797,838 496,920" data-w="2188" style="left:700px;top:190px;width:900px;z-index:2;--d:160ms">
+        <img src="assets/v2/vita/vita_outils.png" alt="La PS Vita : la même scène d'Hawaï, au même moment, sur le port">
+        <div class="vscreen"><img src="assets/gameplay/paires/banc_hi_depart_vita.png" alt=""></div>
+        <span class="p04-live" style="left:520px;top:62px;right:auto">en direct</span>
+      </figure>
+    </div>
+    <!-- clic 1 : le volet, plein cadre ; le 4:3 de la Xbox sur toute la hauteur -->
+    <div class="p04-volet" data-click="1" data-anim="fade" data-anim-duration="1">
+      <div class="volet">
+        <img class="x" src="assets/gameplay/paires/banc_hi_depart_xbox.png" alt="Hawaï, point de départ, sur la Xbox émulée : le jeu original en 4:3">
+        <div class="vw"><img src="assets/gameplay/paires/banc_hi_depart_vita.png" alt="Le même point de vue sur la Vita, en 16:9"><i class="wb"></i></div>
+      </div>
+      <i class="p04-cadre43" aria-hidden="true"></i>
+      <div class="p04-cx">
+        <div class="lab b5" style="--rot:-1.5deg;--px:36px"><span class="st" style="--fs:90px">Xbox · 2003</span></div>
+        <div class="lab ocre b4" style="--rot:1deg;--px:36px;--ml:30px;margin-top:6px"><span class="st k" style="--fs:110px">4:3</span></div>
+      </div>
+      <div class="p04-cv">
+        <div class="lab ocre b4" style="--rot:-1.5deg;--px:40px"><span class="st k" style="--fs:120px">16:9 sur Vita</span></div>
+      </div>
+    </div>
+    <!-- clic 2 : le cadre s'ouvre -->
+    <i class="vo-go" data-click="2" style="width:0;height:0"></i>
+    <deck-notes>
+• Mon Mac : xemu, la Xbox émulée, pilotée pareil
+• La Vita : même scène, au même moment
+• Volet : 4:3 en 2003 → 16:9 sur Vita
+• L'IA sait enfin à quoi ça doit ressembler
+
+À gauche, mon Mac. Dans cette fenêtre, l'émulateur Xbox, xemu, fait tourner le jeu d'origine. L'IA le pilote à distance, exactement comme la Vita. À droite, la Vita, au même endroit du même niveau, au même moment.
+
+[CLIC] L'IA met les deux images l'une sur l'autre. La Xbox, en 4:3, comme en 2003.
+
+[CLIC] Et la Vita, en 16:9 : même hauteur, plus large. Pour la première fois, elle sait à quoi le jeu doit ressembler.
+
+Sources : recherche-parcours, « Toolchain » (xemu piloté à distance depuis le 03/10) ; paire du banc, Hawaï, point de départ (même tp des deux côtés). Barre de titre : capture réelle de la fenêtre xemu sur le Mac de Louis (v0.8.136).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.11 · Le banc : 9 niveaux, la même vue Xbox | Vita, en grand ; le mur des autres vues autour ; l'humain décide quoi mesurer -->
+  <deck-feature id="banc" class="ug flash">
+    <div class="p04-murb" aria-hidden="true">
+      <img class="slam" style="--d:0ms" src="assets/p04/mur_00.jpg" alt=""><img class="slam" style="--d:60ms" src="assets/p04/mur_01.jpg" alt=""><img class="slam" style="--d:120ms" src="assets/p04/mur_02.jpg" alt="">
+      <img class="slam" style="--d:180ms" src="assets/p04/mur_03.jpg" alt=""><img class="slam" style="--d:240ms" src="assets/p04/mur_04.jpg" alt=""><img class="slam" style="--d:300ms" src="assets/p04/mur_05.jpg" alt="">
+      <img class="slam" style="--d:360ms" src="assets/p04/mur_06.jpg" alt=""><img class="slam" style="--d:420ms" src="assets/p04/mur_07.jpg" alt=""><img class="slam" style="--d:480ms" src="assets/p04/mur_08.jpg" alt="">
+      <img class="slam" style="--d:540ms" src="assets/p04/mur_09.jpg" alt=""><img class="slam" style="--d:600ms" src="assets/p04/mur_10.jpg" alt=""><img class="slam" style="--d:660ms" src="assets/p04/mur_11.jpg" alt="">
+      <img class="slam" style="--d:720ms" src="assets/p04/mur_12.jpg" alt=""><img class="slam" style="--d:780ms" src="assets/p04/mur_13.jpg" alt=""><img class="slam" style="--d:840ms" src="assets/p04/mur_14.jpg" alt="">
+    </div>
+    <div style="left:4.5%;top:34px;z-index:7;display:flex;align-items:center;gap:40px">
+      <div class="lab b3 wipe" style="--rot:-1deg"><span class="st" style="--fs:120px">9 niveaux.</span></div>
+      <div class="wipe" style="--d:80ms;display:flex;align-items:center;gap:18px">
+        <span class="p06-flip p06-ug" data-to="20" style="--fs:100px;--dur:900ms" aria-label="20"></span>
+        <div class="lab ocre b3" style="--rot:.8deg"><span class="st k" style="--fs:120px">points de vue.</span></div>
+      </div>
+    </div>
+    <div class="stage" style="top:300px;height:640px;z-index:5">
+      <div class="lab b5 slam" style="left:0;top:0;--rot:-2deg;--px:36px;--d:200ms"><span class="st" style="--fs:84px">Xbox</span></div>
+      <div class="lab ocre b4 slam" style="left:650px;top:0;--rot:1.5deg;--px:36px;--d:260ms"><span class="st k" style="--fs:84px">Vita</span></div>
+      <figure class="ug-paste p04-paire slam" style="left:0;top:130px;--r:-.6deg;--d:120ms"><img src="assets/p04/ny_muret_paire.jpg" alt="Manhattan, le muret : la Xbox émulée à gauche, la Vita à droite, même point de vue"></figure>
+    </div>
+    <div class="p04-dec" data-click data-anim="fade" data-anim-duration="1" style="inset:0;z-index:8;--hd:100ms">
+      <div class="p04-voile"></div>
+      <div style="position:absolute;left:50%;top:400px;translate:-50% 0">
+        <div class="p04-tamp-in"><div class="lab ocre b3 p04-hi" style="--px:44px;--rot:-2.5deg"><p class="st k p04-wf" style="--fs:160px">Décider quoi mesurer.</p></div></div>
+        <div class="slap" style="margin-top:22px;--d:700ms"><div class="lab b10" style="--px:50px;margin-left:auto;--rot:1deg"><p class="ug-small" style="--fs:66px">C'est là qu'est <span class="o">l'humain.</span></p></div></div>
+        <div class="p04-main" style="left:560px;top:-480px;--hw:640px" aria-hidden="true"><img class="i" src="assets/p04/main_impact.png" alt=""><img class="r" src="assets/p04/main_raised.png" alt=""></div>
+      </div>
+    </div>
+    <deck-notes>
+• Cheats de playtest
+• Banc : 9 niveaux, 20 points de vue · gauche Xbox émulée, droite Vita
+• L'humain : décider quoi mesurer
+
+Des cheat codes de playtest, et un banc de test : 9 niveaux, 20 points de vue. Dans chaque vignette, à gauche la Xbox émulée sur mon ordi, à droite la Vita. Captures et performances, avec un rapport automatique.
+
+[CLIC] Rien de tout ça n'est du code de jeu. C'est là qu'est l'humain : décider quoi mesurer, et comment savoir si c'est bon.
+
+Sources : recherche-parcours, « Toolchain » (banc du 05/10).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.12 · Optimisation, sur le soleil : un message par clic. Le prompt et les 4 cœurs ; tampon « 1 seul cœur » ;
+       puis les quatre pistes, une par clic, en très gros -->
+  <deck-feature id="optimisation" class="ug ug-sun-c flash">
+    <div class="p04-masse" style="left:4%;top:50px;--rot:-1.5deg;padding:40px 80px 50px 64px;z-index:2">
+      <p class="p04-prompt"><span class="p04-tape">« Claude, optimise. »</span><span class="p04-curs"></span></p>
+    </div>
+    <div class="p04-c4" aria-label="Les 4 cœurs de la Vita : le jeu tourne sur le premier">
+      <div class="on"><span class="st k">1</span></div>
+      <div><span class="st">2</span></div>
+      <div><span class="st">3</span></div>
+      <div class="sys"><span class="st">4</span></div>
+    </div>
+    <p class="p04-c4-t">Les 4 cœurs de la Vita</p>
+    <div class="p04-seul" data-click data-anim="fade" data-anim-duration="1" style="left:50%;top:768px;z-index:6;--hd:40ms">
+      <div class="p04-tampon p04-tamp-in mul" style="position:relative;--fs:150px;--rot:-4deg;border-width:14px"><span>1 seul cœur.</span></div>
+      <div class="p04-main" style="left:300px;top:-330px;--hw:600px" aria-hidden="true"><img class="i" src="assets/p04/main_impact.png" alt=""><img class="r" src="assets/p04/main_raised.png" alt=""></div>
+    </div>
+    <!-- les pistes : une par clic, plein cadre -->
+    <div class="p04-noir ug-sun-bg p04-piste" data-click data-anim="fade" data-anim-duration="1" style="z-index:10">
+      <div class="lab b5 p04-mp"><p class="ug-small" style="--fs:54px">Mes pistes · <span class="o">1</span></p></div>
+      <div class="p04-masse p04-pt slap"><p class="st">Ignorer</p><p class="st o">l'invisible.</p></div>
+    </div>
+    <div class="p04-noir ug-sun-bg p04-piste" data-click data-anim="fade" data-anim-duration="1" style="z-index:11">
+      <div class="lab b5 p04-mp"><p class="ug-small" style="--fs:54px">Mes pistes · <span class="o">2</span></p></div>
+      <div class="p04-masse p04-pt slap"><p class="st">Le GPU</p><p class="st o">bosse.</p></div>
+    </div>
+    <div class="p04-noir ug-sun-bg p04-piste" data-click data-anim="fade" data-anim-duration="1" style="z-index:12">
+      <div class="lab b5 p04-mp"><p class="ug-small" style="--fs:54px">Mes pistes · <span class="o">3</span></p></div>
+      <div class="p04-masse p04-pt slap"><p class="st">Les autres</p><p class="st o">cœurs.</p></div>
+    </div>
+    <div class="p04-noir ug-sun-bg p04-piste" data-click data-anim="fade" data-anim-duration="1" style="z-index:13">
+      <div class="lab b5 p04-mp"><p class="ug-small" style="--fs:54px">Mes pistes · <span class="o">4</span></p></div>
+      <div class="p04-masse p04-pt slap"><p class="st">GPU</p><p class="st o">en direct.</p></div>
+    </div>
+    <deck-notes>
+• Claude réoptimise ce qui l'était déjà · reste sur 1 cœur
+• Ma culture : Post-Process
+• 4 pistes, une par clic : l'invisible, le GPU, les autres cœurs, le GPU en direct
+
+Demandez à Claude d'optimiser : il réécrit des fonctions qui étaient déjà optimisées sur Xbox, [CLIC] et il reste sur un seul cœur.
+
+Je ne suis pas développeur, mais j'ai une culture de game dev, celle de Post-Process, une émission YouTube d'il y a dix ans. Alors je donne des pistes. [CLIC] Ne pas calculer ce qu'on ne voit pas. [CLIC] Faire bosser le GPU. [CLIC] Répartir le travail sur les autres cœurs. [CLIC] Parler au GPU sans intermédiaire. Je ne comprends pas tout ce que Claude écrit, mais ces pistes, la plupart des porteurs ne les ont jamais tentées.
+
+Sources : recherche-parcours, « Perf THUG1 ».
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.13 · Le budget d'une image : la ligne des 16,7 ms en ruban rouge, sur la pire vue de New Jersey ; les barres déchirées poussent,
+       ce qui dépasse la ligne vire au rouge. Échelle : 27,5 px/ms à partir de x = 500 -->
+  <deck-feature id="budget" class="ug flash">
+    <div class="p04-fond34" aria-hidden="true"></div>
+    <div style="left:4.5%;top:30px;z-index:3">
+      <div class="p04-masse wipe" style="--rot:-1.5deg;padding:20px 70px 30px 54px"><p class="st" style="--fs:220px">16,7 ms</p></div>
+      <div class="lab b10 wipe" style="--rot:.6deg;--ml:5%;--d:80ms;margin-top:-6px;--px:50px"><p class="ug-small" style="--fs:56px">pour fabriquer une image, <span class="o">à 60 fps</span></p></div>
+    </div>
+    <div class="stage" style="top:400px;height:640px;z-index:3">
+      <div class="p04-trait" style="left:952px;top:-70px;height:680px"></div>
+      <div class="p04-tampon" style="left:990px;top:-110px;--fs:70px;--rot:-6deg;border-width:7px;background:rgba(11,10,8,.6)">60 fps</div>
+      <div data-click style="left:0;top:40px;width:1600px" data-anim="fade" data-anim-duration="1">
+        <p class="p04-rang">Le matin</p>
+        <div class="p04-bm" style="--w:963px;--c:#ece6d6"><b>35 ms</b></div>
+      </div>
+      <div data-click style="left:0;top:240px;width:1600px" data-anim="fade" data-anim-duration="1">
+        <p class="p04-rang">GPU en direct</p>
+        <div class="p04-bm" style="--w:723px"><b>26 ms</b></div>
+      </div>
+      <div data-click style="left:0;top:440px;width:1600px" data-anim="fade" data-anim-duration="1">
+        <p class="p04-rang">Le soir</p>
+        <div class="p04-bm" style="--w:550px;--c:#f1c27a"><b>20 ms</b></div>
+      </div>
+    </div>
+    <deck-notes>
+• 60 fps = 16,7 ms par image
+• 35 ms → 26 (GPU en direct) → ~20 le soir
+
+À 60 images par seconde, on a 16,7 millisecondes pour fabriquer une image. Le trait rouge.
+
+[CLIC] Le 2 octobre au matin, sur la pire vue de New Jersey : 35 ms, le double. [CLIC] On parle au GPU en direct : 26. [CLIC] Le soir même : environ 20.
+
+Sources : PORTING_NOTES, « Le coût d'un dessin : chemin GXM direct et états précalculés », 02.10.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.14 · 60 fps, la récompense de l'acte : soleil ocre, le compteur à volets roule ; la Vita, Moscou dans sa vitre -->
+  <deck-feature id="soixante" class="ug ug-sun flash">
+    <figure class="vita-png p04-vita35 slam" data-quad="460,144 1778,105 1797,838 496,920" data-w="2188" style="--d:120ms">
+      <img src="assets/v2/vita/vita_outils.png" alt="La PS Vita : le port tourne à Moscou">
+      <div class="vscreen"><video src="media/p04-ru-survol.mp4" poster="media/p04-ru-survol.jpg" muted playsinline loop preload="auto"></video></div>
+    </figure>
+    <div class="p04-masse" style="left:3.5%;top:110px;--rot:-1.5deg;padding:50px 70px 60px 60px;z-index:3">
+      <div style="display:flex;align-items:center;gap:30px"><span class="p06-flip p06-ug" data-to="60" style="--fs:300px;--dur:1800ms" aria-label="60 fps"></span><span class="st" style="--fs:230px">fps</span></div>
+    </div>
+    <div class="p04-tard" style="left:4.5%;top:700px;z-index:4">
+      <div class="lab b3" style="--rot:-1deg"><span class="st" style="--fs:120px">Sur les</span></div>
+      <div class="lab b5" style="--rot:.8deg;--ml:4%;margin-top:6px"><span class="st o" style="--fs:120px">9 niveaux.</span></div>
+      <div class="ug-star" style="position:absolute;right:-150px;top:10px;--s:120px;--r:-14deg" aria-hidden="true"></div>
+    </div>
+    <deck-notes>
+• 60 fps en médiane sur les 9 niveaux (3 octobre)
+
+[Laisser le compteur rouler, 2 secondes.] 60 fps en médiane sur les 9 niveaux.
+
+Sources : recherche-parcours, chronologie du 03/10 et « Perf THUG1 ».
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.15 · Deux cœurs dormaient : les couloirs vivants (le cœur 1 sature, 2 et 3 libres), la citation au centre ; le dessin part sur 2 et 3 -->
+  <deck-feature id="un-seul-coeur" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:40px;z-index:3">
+      <div class="lab b3 wipe" style="--rot:-1deg"><span class="st" style="--fs:120px">Deux cœurs</span></div>
+      <div class="lab ocre b4 wipe" style="--rot:.8deg;--ml:4%;--d:80ms;margin-top:6px"><span class="st k" style="--fs:120px">dormaient.</span></div>
+    </div>
+    <div class="stage p04-lanes" style="top:380px;height:600px">
+      <div class="p04-ln" style="top:0"><span class="nm st">Cœur 1</span>
+        <div class="p04-flux sat"></div>
+        <div class="p04-lt"><div class="lab b5" style="--px:36px;--rot:-1deg"><p class="ug-small p04-ta" style="--fs:52px">tout le jeu</p><p class="ug-small p04-tb" style="--fs:52px">le jeu</p></div></div>
+      </div>
+      <div class="p04-ln" style="top:150px"><span class="nm st">Cœur 2</span><span class="p04-libre st">libre</span>
+        <div class="p04-flux p"></div>
+        <div class="p04-lt p04-pd"><p class="ug-small" style="--fs:46px;color:#15130f">préparer le dessin</p></div>
+      </div>
+      <div class="p04-ln" style="top:300px"><span class="nm st">Cœur 3</span><span class="p04-libre st">libre</span>
+        <div class="p04-flux p"></div>
+        <div class="p04-lt p04-pd"><p class="ug-small" style="--fs:46px;color:#15130f">préparer le dessin</p></div>
+      </div>
+      <div class="p04-ln sys" style="top:450px"><span class="nm st">Cœur 4</span><span class="p04-libre st p04-wf" style="opacity:.75">système</span></div>
+    </div>
+    <div class="p04-q36" data-click="1" data-anim="fade" data-anim-duration="1">
+      <div class="p04-cit" style="--w:1180px;--fs:96px;--r:-2deg"><p class="st p04-wf">« Att mais depuis le début on utilise qu'un core ?? »</p></div>
+    </div>
+    <i class="p04-c2" data-click="2" style="width:0;height:0"></i>
+    <deck-notes>
+• Tout tournait sur le cœur 1
+• « att mais depuis le début on utilise qu'un core ?? »
+• Dessin préparé sur les cœurs 2 et 3
+• La citation revient sur t2-perf
+
+Mon anecdote préférée : en novembre, je découvre qu'une partie du travail tourne encore sur un seul cœur. [CLIC] Mon message : « att mais depuis le début on utilise qu'un core ?? »
+
+[CLIC] Alors la préparation du dessin part sur les cœurs 2 et 3, pendant que le premier fait tourner le jeu.
+
+Sources : recherche-parcours, citation n° 10 (11/11, THUG2) ; PORTING_NOTES, thread de listes.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.16 · Montage : les moments les plus forts du trailer de Louis, sans son (voulu) -->
+  <deck-feature id="respire-2" class="ug flash">
+    <div class="breath">
+      <video src="media/p04-trailer.mp4" poster="media/p04-trailer.jpg" muted playsinline loop preload="auto"></video>
+    </div>
+    <div class="p04-grain" aria-hidden="true"></div>
+    <deck-notes>
+• Montage du trailer · sans son, voulu · se taire
+
+[Montage du trailer, sans son. C'est voulu. Ne rien dire, laisser tourner une boucle.]
+
+Sources : trailer « thug-grunge-03 » de Louis (93 s, 05/10) ; plans retenus : pont de New Jersey, la Vita dans la vitre, « Not emulated. Rebuilt. », le combo à 290 160, l'hélicoptère d'Hawaï, « One more try. ». Logo du jeu coupé.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.17 · Savoir quand sortir · grammaire THUG1 : charbon, étiquettes déchirées, pochoir rongé.
+       Clic 1 : fini sans triche. Clic 2 : la nuit ; l'horloge roule de minuit à 7 h, l'agent coche ses tâches, les 107 sauvegardes du code tombent à leur heure réelle,
+       et le soleil tramé ocre se lève derrière. Clic 3 : le tampon v1.0 et l'étoile rouge. -->
+  <deck-feature id="dodo-v1" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:44px">
+      <div class="lab b3 wipe" style="--rot:-1deg"><span class="st" style="--fs:130px">Savoir</span></div>
+      <div class="lab ocre b4 wipe p04-hi" style="--rot:.8deg;--ml:3%;--d:80ms;margin-top:6px"><span class="st k" style="--fs:130px">quand sortir.</span></div>
+    </div>
+    <div data-click="1" data-anim="fade" data-anim-duration="1" style="left:4.5%;top:400px">
+      <div class="slap"><div class="p04-masse" style="--rot:-1.5deg;padding:26px 70px 34px 56px"><span class="st" style="--fs:160px">Fini <span class="o">sans triche.</span></span></div></div>
+      <div class="slap" style="margin-top:4px;--d:90ms"><div class="lab ocre b4" style="--rot:1deg;--px:.5em;--ml:6%"><span class="st k" style="--fs:96px">Puis cinq fois avec.</span></div></div>
+    </div>
+    <!-- clic 2 : la nuit -->
+    <div class="p04-nuit2" data-click="2" data-anim="fade" data-anim-duration="1">
+      <i class="p04-soleil" aria-hidden="true"></i>
+      <div class="ug-dots" aria-hidden="true"></div>
+      <div style="left:4.5%;top:48px">
+        <div class="lab b3" style="--rot:-1.5deg;--px:.4em;--py:.12em;--pyb:.14em"><div class="p04-heure" aria-label="De minuit à 7 h"><div><span class="st">00:00</span><span class="st">01:00</span><span class="st">02:00</span><span class="st">03:00</span><span class="st">04:00</span><span class="st">05:00</span><span class="st">06:00</span><span class="st o">07:00</span></div></div></div>
+      </div>
+      <div style="left:4.5%;top:300px">
+        <div class="lab b10" style="--rot:-1deg;--px:.45em"><span class="st" style="--fs:100px">Je dors.</span></div>
+        <div class="lab ocre b4 p04-hi" style="--rot:.8deg;--px:.45em;--ml:5%;margin-top:10px"><span class="st k" style="--fs:100px">Elle bosse.</span></div>
+      </div>
+      <div class="p04-taches2" style="left:40%;top:56px">
+          <div class="p04-tache" style="top:0px;--d:0.7s"><b class="box" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M10 33 L25 47 L52 12"/></svg></b><div class="lab b6" style="--rot:-1.2deg;--px:.45em;--py:.16em;--pyb:.2em"><p class="p04-tache-t">lance le jeu <span class="o">sur la Vita</span></p></div></div>
+          <div class="p04-tache" style="top:104px;--d:2.1s"><b class="box" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M10 33 L25 47 L52 12"/></svg></b><div class="lab b9" style="--rot:0.8deg;--px:.45em;--py:.16em;--pyb:.2em"><p class="p04-tache-t">compare <span class="o">avec la Xbox</span></p></div></div>
+          <div class="p04-tache" style="top:208px;--d:3.5s"><b class="box" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M10 33 L25 47 L52 12"/></svg></b><div class="lab b3" style="--rot:-0.6deg;--px:.45em;--py:.16em;--pyb:.2em"><p class="p04-tache-t">rejoue <span class="o">les tests</span></p></div></div>
+          <div class="p04-tache" style="top:312px;--d:4.9s"><b class="box" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M10 33 L25 47 L52 12"/></svg></b><div class="lab b10" style="--rot:1deg;--px:.45em;--py:.16em;--pyb:.2em"><p class="p04-tache-t">mesure <span class="o">les perfs</span></p></div></div>
+          <div class="p04-tache" style="top:416px;--d:6.3s"><b class="box" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M10 33 L25 47 L52 12"/></svg></b><div class="lab b6" style="--rot:-0.8deg;--px:.45em;--py:.16em;--pyb:.2em"><p class="p04-tache-t">corrige, recompile, <span class="o">relance</span></p></div></div>
+      </div>
+      <div class="stage" style="top:640px;height:420px">
+        <div class="p04-bande" style="left:0;top:20px;width:1600px;height:330px">
+          <p class="p04-compte2" style="left:70px;top:44px"><b></b> sauvegardes du code</p>
+          <div class="p04-nuit-h" style="left:100px;top:110px;width:1400px;height:140px"><i style="left:0px;bottom:0px;--d:0.00s"></i><i style="left:0px;bottom:19px;--d:0.04s"></i><i style="left:0px;bottom:38px;--d:0.08s"></i><i style="left:0px;bottom:57px;--d:0.12s"></i><i style="left:0px;bottom:76px;--d:0.16s"></i><i style="left:40px;bottom:0px;--d:0.22s"></i><i style="left:80px;bottom:0px;--d:0.43s"></i><i style="left:120px;bottom:0px;--d:0.65s"></i><i style="left:160px;bottom:0px;--d:0.87s"></i><i style="left:180px;bottom:0px;--d:0.98s"></i><i style="left:180px;bottom:19px;--d:1.02s"></i><i style="left:180px;bottom:38px;--d:1.06s"></i><i style="left:180px;bottom:57px;--d:1.10s"></i><i style="left:180px;bottom:76px;--d:1.14s"></i><i style="left:180px;bottom:95px;--d:1.18s"></i><i style="left:220px;bottom:0px;--d:1.19s"></i><i style="left:220px;bottom:19px;--d:1.23s"></i><i style="left:220px;bottom:38px;--d:1.27s"></i><i style="left:220px;bottom:57px;--d:1.31s"></i><i style="left:280px;bottom:0px;--d:1.52s"></i><i style="left:280px;bottom:19px;--d:1.56s"></i><i style="left:360px;bottom:0px;--d:1.95s"></i><i style="left:360px;bottom:19px;--d:1.99s"></i><i style="left:360px;bottom:38px;--d:2.03s"></i><i style="left:360px;bottom:57px;--d:2.07s"></i><i style="left:380px;bottom:0px;--d:2.06s"></i><i style="left:380px;bottom:19px;--d:2.10s"></i><i style="left:380px;bottom:38px;--d:2.14s"></i><i style="left:400px;bottom:0px;--d:2.17s"></i><i style="left:400px;bottom:19px;--d:2.21s"></i><i style="left:400px;bottom:38px;--d:2.25s"></i><i style="left:400px;bottom:57px;--d:2.29s"></i><i style="left:400px;bottom:76px;--d:2.33s"></i><i style="left:420px;bottom:0px;--d:2.28s"></i><i style="left:440px;bottom:0px;--d:2.39s"></i><i style="left:440px;bottom:19px;--d:2.43s"></i><i style="left:440px;bottom:38px;--d:2.47s"></i><i style="left:440px;bottom:57px;--d:2.51s"></i><i style="left:440px;bottom:76px;--d:2.55s"></i><i style="left:460px;bottom:0px;--d:2.50s"></i><i style="left:460px;bottom:19px;--d:2.54s"></i><i style="left:480px;bottom:0px;--d:2.61s"></i><i style="left:500px;bottom:0px;--d:2.71s"></i><i style="left:500px;bottom:19px;--d:2.75s"></i><i style="left:500px;bottom:38px;--d:2.79s"></i><i style="left:500px;bottom:57px;--d:2.83s"></i><i style="left:500px;bottom:76px;--d:2.87s"></i><i style="left:520px;bottom:0px;--d:2.82s"></i><i style="left:520px;bottom:19px;--d:2.86s"></i><i style="left:520px;bottom:38px;--d:2.90s"></i><i style="left:540px;bottom:0px;--d:2.93s"></i><i style="left:560px;bottom:0px;--d:3.04s"></i><i style="left:580px;bottom:0px;--d:3.15s"></i><i style="left:600px;bottom:0px;--d:3.26s"></i><i style="left:640px;bottom:0px;--d:3.47s"></i><i style="left:640px;bottom:19px;--d:3.51s"></i><i style="left:640px;bottom:38px;--d:3.55s"></i><i style="left:640px;bottom:57px;--d:3.59s"></i><i style="left:640px;bottom:76px;--d:3.63s"></i><i style="left:640px;bottom:95px;--d:3.67s"></i><i style="left:640px;bottom:114px;--d:3.71s"></i><i style="left:680px;bottom:0px;--d:3.69s"></i><i style="left:680px;bottom:19px;--d:3.73s"></i><i style="left:680px;bottom:38px;--d:3.77s"></i><i style="left:700px;bottom:0px;--d:3.80s"></i><i style="left:700px;bottom:19px;--d:3.84s"></i><i style="left:700px;bottom:38px;--d:3.88s"></i><i style="left:700px;bottom:57px;--d:3.92s"></i><i style="left:720px;bottom:0px;--d:3.91s"></i><i style="left:760px;bottom:0px;--d:4.13s"></i><i style="left:760px;bottom:19px;--d:4.17s"></i><i style="left:760px;bottom:38px;--d:4.21s"></i><i style="left:820px;bottom:0px;--d:4.45s"></i><i style="left:840px;bottom:0px;--d:4.56s"></i><i style="left:860px;bottom:0px;--d:4.67s"></i><i style="left:860px;bottom:19px;--d:4.71s"></i><i style="left:860px;bottom:38px;--d:4.75s"></i><i style="left:860px;bottom:57px;--d:4.79s"></i><i style="left:920px;bottom:0px;--d:4.99s"></i><i style="left:920px;bottom:19px;--d:5.03s"></i><i style="left:940px;bottom:0px;--d:5.10s"></i><i style="left:940px;bottom:19px;--d:5.14s"></i><i style="left:960px;bottom:0px;--d:5.21s"></i><i style="left:960px;bottom:19px;--d:5.25s"></i><i style="left:960px;bottom:38px;--d:5.29s"></i><i style="left:960px;bottom:57px;--d:5.33s"></i><i style="left:1000px;bottom:0px;--d:5.43s"></i><i style="left:1000px;bottom:19px;--d:5.47s"></i><i style="left:1000px;bottom:38px;--d:5.51s"></i><i style="left:1000px;bottom:57px;--d:5.55s"></i><i style="left:1000px;bottom:76px;--d:5.59s"></i><i style="left:1020px;bottom:0px;--d:5.54s"></i><i style="left:1020px;bottom:19px;--d:5.58s"></i><i style="left:1040px;bottom:0px;--d:5.65s"></i><i style="left:1060px;bottom:0px;--d:5.75s"></i><i style="left:1200px;bottom:0px;--d:6.51s"></i><i style="left:1220px;bottom:0px;--d:6.62s"></i><i style="left:1240px;bottom:0px;--d:6.73s"></i><i style="left:1260px;bottom:0px;--d:6.84s"></i><i style="left:1280px;bottom:0px;--d:6.95s"></i><i style="left:1300px;bottom:0px;--d:7.06s"></i><i style="left:1300px;bottom:19px;--d:7.10s"></i><i style="left:1320px;bottom:0px;--d:7.17s"></i><i style="left:1320px;bottom:19px;--d:7.21s"></i><i style="left:1380px;bottom:0px;--d:7.49s"></i><i style="left:1380px;bottom:19px;--d:7.53s"></i><i style="left:1380px;bottom:38px;--d:7.57s"></i></div>
+          <div class="p04-axe2" style="left:100px;top:262px;width:1400px"><span style="left:0">minuit</span><span style="left:200px">1 h</span><span style="left:400px">2 h</span><span style="left:600px">3 h</span><span style="left:800px">4 h</span><span style="left:1000px">5 h</span><span style="left:1200px">6 h</span><span style="left:1400px">7 h</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- clic 3 : la v1.0 -->
+    <div data-click="3" data-anim="fade" data-anim-duration="1" style="right:1.5%;top:70px;z-index:8;--hd:60ms">
+      <div class="p04-tamp-in" style="transform:rotate(-8deg) scale(.8)"><div class="p04-v1b"><b>v1.0</b><span>5 octobre</span></div></div>
+      <div class="ug-star p04-tamp-in" style="position:absolute;left:-20px;top:-10px;--s:100px;--r:-14deg" aria-hidden="true"></div>
+      <div class="p04-main" style="left:100px;top:-280px;--hw:600px" aria-hidden="true"><img class="i" src="assets/p04/main_impact.png" alt=""><img class="r" src="assets/p04/main_raised.png" alt=""></div>
+    </div>
+    <deck-notes>
+• Savoir quand sortir : qualité d'un vrai dev
+• Fini sans triche, puis 5-6 fois avec cheats
+• La nuit : l'IA teste, compare à la Xbox, corrige, seule · 107 sauvegardes, minuit → 7 h
+• v1.0 le 5 octobre
+
+Le plus dur, c'est de savoir quand sortir. Le jeu était jouable bien avant, mais je voulais la qualité d'un vrai dev.
+
+[CLIC] Je l'ai fini sans triche sur la console en notant tout ce qui cassait, puis cinq ou six fois avec les cheats.
+
+[CLIC] Et les dernières nuits, je branchais l'IA à la Vita et j'allais dormir. [Laisser tourner l'horloge, 8 secondes.] Toute seule, elle lance le jeu, compare avec la Xbox, rejoue les tests, mesure, corrige, recompile, relance. Chaque carré, c'est une sauvegarde du code, à son heure réelle : 107 entre minuit et 7 heures. Au réveil, mon message : « wow le système de dodo a marché ».
+
+[CLIC] Le 5 octobre, je sors la v1.0.
+
+Sources : git du port, toutes branches (107 commits entre 0 h et 7 h le 05/10, placés à leur heure ; ce que l'agent fait cette nuit-là d'après les messages de commit : veille.py qui surveille une partie, vue de référence, tests H1-H9 sur l'hôte, perf du monde) ; recherche-parcours, chronologie des 04 et 05/10, citation n° 9.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 4.18 · Le soir de la v1.0 : la vraie issue n° 1 sur une fiche de papier, la main tamponne « C'était un bug » ; puis, sur le soleil, 46 retours, 5 versions -->
+  <deck-feature id="diff" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div style="left:4.5%;top:40px">
+      <div class="lab b5 wipe" style="--rot:-1deg"><span class="st p04-wf" style="--fs:110px">v1.0, le soir même :</span></div>
+      <div class="lab ocre b11 wipe" style="--rot:.6deg;--ml:3%;--d:80ms;margin-top:6px"><span class="st k" style="--fs:110px">le skater joue tout seul.</span></div>
+    </div>
+    <!-- la vraie issue n° 1 du dépôt public, titre recopié tel quel, auteur retiré -->
+    <div class="p04-issue slam" style="left:4.5%;top:345px;--d:300ms">
+      <p class="p04-issue-h"><span class="p04-issue-pt" aria-hidden="true"></span>Issue n° 1</p>
+      <p class="p04-issue-q">3 h après la sortie</p>
+      <p class="p04-issue-t">Buttons randomly being pressed after 10 minutes of gameplay</p>
+    </div>
+    <div data-click data-anim="fade" data-anim-duration="1" style="right:3%;top:882px;z-index:6;--hd:60ms">
+      <div class="p04-tampon p04-tamp-in mul" style="position:relative;--fs:122px;--rot:-4deg;border-width:11px"><span class="p04-wf">C'était un bug.</span></div>
+      <div class="p04-main" style="left:240px;top:-330px;--hw:620px" aria-hidden="true"><img class="i" src="assets/p04/main_impact.png" alt=""><img class="r" src="assets/p04/main_raised.png" alt=""></div>
+    </div>
+    <div class="p04-noir ug-sun-bg" data-click data-anim="fade" data-anim-duration="1" style="z-index:10">
+      <div class="p04-stats">
+        <div class="p04-stat slap">
+          <div class="p04-masse" style="--rot:-2deg;padding:40px 60px 50px"><span class="p06-flip p06-ug" data-to="46" style="--fs:280px;--dur:1200ms" aria-label="46"></span></div>
+          <div class="lab b5" style="--rot:1deg;--px:40px;margin-top:-10px"><span class="st" style="--fs:76px">retours de joueurs</span></div>
+        </div>
+        <div class="p04-stat slap" style="--d:160ms">
+          <div class="p04-masse" style="--rot:1.5deg;padding:40px 60px 50px"><span class="p06-flip p06-ug" data-to="5" style="--fs:280px;--dur:900ms" aria-label="5"></span></div>
+          <div class="lab b5" style="--rot:-1deg;--px:40px;margin-top:-10px"><span class="st" style="--fs:76px">versions <span class="o">en 8 jours</span></span></div>
+        </div>
+      </div>
+    </div>
+    <deck-notes>
+• Soir de la v1.0 : le skater joue tout seul (issue n° 1, 3 h après)
+• C'était un bug : ni l'IA ni moi ne l'avions vu
+• 46 retours · 5 versions en 8 jours
+
+Le soir même de la v1.0, un joueur ouvre un ticket : au bout de dix minutes, le skater fait des figures tout seul.
+
+[CLIC] C'était un bug. Une ligne mal placée, correcte en debug, fausse dans la version publique. Ni l'IA ni moi ne l'avions vu avant les joueurs.
+
+[CLIC] Et les joueurs signalent vite. En huit jours : cinq versions, de la v1.0 à la v1.2.0, avec plein de bugs corrigés.
+
+Sources : dépôt public du port, issue n° 1 ouverte le 05/10 à 21 h 05 (v1.0 publiée à 17 h 57, corrigée en v1.0.1 à 21 h 17) ; 46 issues au total (26 ouvertes par des joueurs, 20 recopiées par Louis depuis Reddit), 30 fermées ; releases v1.0, v1.0.1, v1.0.2, v1.1.0, v1.2.0 du 05 au 13/10 (relevé le 03/12). Le bug : un #ifndef qui ne couvrait qu'une ligne d'un if sans accolades (commit e7f3232, 05/10, 21 h 12).
+    </deck-notes>
+  </deck-feature>
+
+
+<!-- ═══════ 05-thug2 ═══════ -->
+<!-- Fragment 05 · THUG2 (v3, 03.12, revue design 40-50) · CSS theme/thug2-acte.css, JS theme/thug2-acte.js (à charger après thug-v3.*) -->
+<!-- ═══════════ ACTE THUG2 · la feuille crème du trailer : encre noire, orange riso, cadre déchiré, objets riso du trailer, gameplay plein cadre ═══════════ -->
+
+  <!-- T2-0 · Un moteur, plusieurs jeux : la vraie animation de boot « Neversoft Engine Vita » (avec l'œil) du port THUG2, plein cadre,
+       jouée seule à l'arrivée. À la fin, le logo recule et les trois jeux du moteur entrent sur la carte noire du trailer (vraies captures Vita).
+       Exception validée par Louis : l'animation de son port. -->
+  <deck-feature id="t2-moteur" class="t2p flash">
+    <figure class="t2-boot">
+      <video class="t2-once" src="media/t2-engine-boot-blanc.mp4" poster="media/t2-engine-boot-blanc.jpg" muted playsinline preload="auto" aria-label="Animation de démarrage du port : un œil planté sur une pique, puis NEVERSOFT ENGINE en lettres découpées, et VITA sur une bande orange"></video>
+    </figure>
+    <div class="t2-games">
+      <div class="t2-card"></div>
+      <figure class="g" style="left:72px;--r:-1.5deg">
+        <img src="assets/gameplay/thug1_newjersey_grind-pont_vita.png" alt="THUG sur la Vita : un grind sur le pont de New Jersey">
+        <p class="t2-h p" style="--fs:66px">THUG <span class="o">2003</span></p>
+      </figure>
+      <figure class="g" style="left:615px;--r:1deg">
+        <img src="assets/gameplay/thug2_boston_air-bateau_vita.png" alt="THUG2 sur la Vita : un saut au port de Boston">
+        <p class="t2-h p" style="--fs:66px">THUG2 <span class="o">2004</span></p>
+      </figure>
+      <figure class="g" style="left:1158px;--r:-.8deg">
+        <img src="assets/t2/aw_hollywood_vita.png" alt="American Wasteland sur la Vita : une figure dans une rue d'Hollywood">
+        <p class="t2-h p" style="--fs:66px">Wasteland <span class="o">2005</span></p>
+      </figure>
+    </div>
+    <div class="t2-frame" aria-hidden="true"></div>
+    <deck-notes>
+• Le boot de mon port THUG2 : Neversoft Engine Vita
+• Un moteur, plusieurs jeux
+• THUG 2003 · THUG2 2004 · American Wasteland 2005
+
+[L'animation joue seule à l'arrivée, en plein écran, 4 secondes : la laisser finir. Le logo recule, les trois jeux arrivent.]
+
+Une fois que le moteur parle Vita, le jeu suivant coûte beaucoup moins cher. Ça, c'est l'écran de démarrage de mon port de THUG2 : le Neversoft Engine Vita.
+
+D'un Tony Hawk à l'autre, Neversoft gardait le même moteur : THUG en 2003, THUG2 en 2004, American Wasteland en 2005. Un moteur, plusieurs jeux.
+
+[Les trois images sont de vraies captures de la Vita, 960 × 544.] Sources : recherche-parcours ; animation de boot du port THUG2 (master 960 × 544, 4,4 s, copie au papier ramené au blanc pour la multiplication, validée par Louis le 09/11, ticket C34 du bilan thug2 du 08/11), exception notée dans CLAUDE.md ; capture AW du 05.10, rapport console_test_2026-10-05.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-1 · La bascule : THUG1 avec le code source, le jeu à fond perdu sur la moitié droite ;
+       clic = la transition riso du trailer (l'encre orange monte, la feuille suit), puis la main au crayon rature « avec » -->
+  <deck-feature id="t2-bascule" class="t2p flash">
+    <figure class="t2-full t2-tear-l push" style="left:50%;right:0;top:0;bottom:0;--p0:1.06">
+      <video src="media/v3-nj-combo.mp4" poster="media/v3-nj-combo.jpg" muted playsinline loop preload="auto" aria-label="THUG sur la Vita : un combo à New Jersey"></video>
+    </figure>
+    <div style="left:96px;top:120px">
+      <p class="t2-h t2-wipe" style="--fs:330px">THUG1</p>
+      <p class="t2-h o t2-wipe" style="--fs:120px;--d:120ms;margin-top:calc(34px - .26em)">Avec</p>
+      <p class="t2-h t2-wipe" style="--fs:120px;--d:180ms;margin-top:calc(6px - .26em)">le code source.</p>
+    </div>
+    <div data-click="1" data-anim="fade" data-anim-duration="1" style="inset:0;z-index:20">
+      <div class="t2-riso" style="position:absolute">
+        <div class="ink"></div>
+        <div class="sheet">
+          <figure class="t2-full t2-tear-l" style="left:50%;right:0;top:60px;bottom:0">
+            <video src="media/t2-be-tour.mp4" poster="media/t2-be-tour.jpg" muted playsinline loop preload="auto" aria-label="THUG2 sur la Vita : Berlin, au pied de la tour"></video>
+          </figure>
+          <div style="left:96px;top:180px">
+            <p class="t2-h o" style="--fs:330px">THUG2</p>
+            <p style="display:flex;align-items:center;gap:34px;margin:34px 0 0"><span class="t2-h t2-strike t2-onclick" style="--fs:120px;--d:620ms;--dur:420ms;--sw:18">Avec</span>
+              <span class="t2-bd t2-wipe" style="--d:1150ms;--rot:-3deg"><span class="t2-h" style="--fs:120px">Sans</span></span></p>
+            <p class="t2-h" style="--fs:120px;margin-top:calc(6px - .26em)">le code source.</p>
+          </div>
+          <!-- la main au crayon suit la rature (pointe en bas à gauche du dessin) -->
+          <div class="t2-pencil" style="left:86px;top:239px;--w:520px;--anim:t2-pencil-strike;--len:230px;--pdur:700ms;--ps:12;--d:540ms"></div>
+        </div>
+      </div>
+    </div>
+    <div class="t2-frame" aria-hidden="true"></div>
+    <deck-notes>
+• THUG1 : avec le code source
+• THUG2 : sans
+
+THUG1, je l'ai fait avec le code source sous les yeux.
+
+[CLIC : la feuille repasse dans la machine] THUG2, je n'ai pas le code source.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-2 · Le message de l'acte : la recette (THUG1, du vrai code, flou) contre le plat (THUG2, l'assembleur sur la carte noire) -->
+  <deck-feature id="t2-methode" class="t2p flash">
+    <div class="t2-frame" aria-hidden="true"></div>
+    <div class="stage t2o-cols" style="top:120px;height:640px">
+      <div style="position:relative">
+        <p class="t2o-h" style="--fs:150px">THUG1</p>
+        <p class="t2o-s" style="--fs:34px;margin-top:20px">avec le code source</p>
+        <div class="t2o-rule" style="margin-top:34px"></div>
+        <p class="t2o-h" style="--fs:64px;--wd:96%;margin-top:40px">On a la recette.</p>
+        <div class="t2o-step"><span class="ar">→</span><p class="t2o-h" style="--fs:64px;--wd:96%">On traduit.</p></div>
+      </div>
+      <div class="bar" style="position:relative;height:640px"></div>
+      <div style="position:relative" data-click="1" data-anim="fade" data-anim-duration="1">
+        <p class="t2o-h o t2o-wipe" style="--fs:150px">THUG2</p>
+        <p class="t2o-s" style="--fs:34px;margin-top:20px">sans le code source</p>
+        <div class="t2o-rule" style="margin-top:34px"></div>
+        <p class="t2o-h" style="--fs:64px;--wd:96%;margin-top:40px">On n'a que le plat.</p>
+        <div class="t2o-step t2o-pop" style="--d:250ms"><span class="ar">→</span><p class="t2o-h" style="--fs:64px;--wd:96%">On retrouve.</p></div>
+        <div class="t2o-step t2o-pop" style="--d:500ms;margin-top:14px"><span class="ar">→</span><p class="t2o-h" style="--fs:64px;--wd:96%">On recode.</p></div>
+        <div class="t2o-step t2o-pop" style="--d:750ms;margin-top:14px"><span class="ar">→</span><p class="t2o-h" style="--fs:64px;--wd:96%">On teste.</p></div>
+      </div>
+    </div>
+    <div data-click="2" data-anim="fade" data-anim-duration="1" style="left:50%;top:900px;translate:-50% 0;z-index:5;width:max-content">
+      <span class="t2o-bd t2o-wipe" style="--rot:-1.5deg"><span class="t2o-h" style="--fs:64px;--wd:104%">Une autre façon de travailler.</span></span>
+    </div>
+    <deck-notes>
+• THUG1 : on a la recette, on traduit
+• THUG2 : on n'a que le plat → on retrouve, on recode, on teste
+• Une autre façon de travailler
+
+Et ça change tout. Pour THUG1, j'avais la recette : il fallait la traduire pour la Vita.
+
+[CLIC] Pour THUG2, je n'ai que le plat. Il manque du code : il faut d'abord le retrouver, puis le recoder, puis tester qu'il fait exactement la même chose que l'original.
+
+[CLIC] Ce n'est pas du tout la même façon de travailler. La méthode de THUG1 toute seule n'aurait pas marché sans les outils qu'on a ajoutés pour THUG2.
+
+Sources : retours de Louis du 03.12 ; recherche-parcours (THUG2 sans source, ISO le 07.10).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-3 · Pas de code source : tout décompiler ; l'assembleur coule sur la carte noire ; 405 fonctions manquantes, une case chacune, remplies en rafale -->
+  <deck-feature id="t2-ghidra" class="t2p flash">
+    <p class="t2-h t2-wipe" style="left:96px;top:96px;--fs:140px">Pas de code source.</p>
+    <div data-click="1" data-anim="fade" data-anim-duration="1" style="left:96px;top:250px;z-index:3;width:max-content">
+      <span class="t2-bd t2-wipe" style="--rot:-1.5deg"><span class="t2-h" style="--fs:96px">Il faut tout décompiler.</span></span>
+    </div>
+    <div class="t2-card t2-slide" data-click="1" data-anim="fade" data-anim-duration="1" style="left:96px;top:420px;width:780px;height:560px;rotate:-1.2deg">
+      <p class="t2-s p" style="left:56px;top:46px;--fs:30px">Le jeu Xbox, <span class="o">en assembleur</span></p>
+      <div class="t2-asm" style="left:56px;top:104px;width:680px;height:400px;--fs:30px;--sd:16s" aria-label="Un extrait d'assembleur qui défile : les instructions du processeur, illustration">
+        <div class="roll">
+<pre><span class="ad">FUN_0018b2f0:</span>
+  <span class="op">push</span>   ebp
+  <span class="op">mov</span>    ebp, esp
+  <span class="op">sub</span>    esp, 0x24
+  <span class="op">mov</span>    eax, [ecx+0x1c4]
+  <span class="op">test</span>   eax, eax
+  <span class="op">je</span>     0x0018b33a
+  <span class="op">push</span>   0x7a3f1c20
+  <span class="op">call</span>   <span class="hl">FUN_00112e80</span>
+  <span class="op">mov</span>    ecx, [esi+0x48]
+  <span class="op">call</span>   <span class="hl">FUN_00140a10</span>
+  <span class="op">ret</span>
+<span class="ad">FUN_0018b340:</span>
+  <span class="op">push</span>   esi
+  <span class="op">mov</span>    esi, ecx
+  <span class="op">fld</span>    dword [esi+0x2c]
+  <span class="op">fcomp</span>  dword [0x0031a0f4]
+  <span class="op">jnz</span>    0x0018b3a2
+<span class="ad">FUN_0018b2f0:</span>
+  <span class="op">push</span>   ebp
+  <span class="op">mov</span>    ebp, esp
+  <span class="op">sub</span>    esp, 0x24
+  <span class="op">mov</span>    eax, [ecx+0x1c4]
+  <span class="op">test</span>   eax, eax
+  <span class="op">je</span>     0x0018b33a
+  <span class="op">push</span>   0x7a3f1c20
+  <span class="op">call</span>   <span class="hl">FUN_00112e80</span>
+  <span class="op">mov</span>    ecx, [esi+0x48]
+  <span class="op">call</span>   <span class="hl">FUN_00140a10</span>
+  <span class="op">ret</span>
+<span class="ad">FUN_0018b340:</span>
+  <span class="op">push</span>   esi
+  <span class="op">mov</span>    esi, ecx
+  <span class="op">fld</span>    dword [esi+0x2c]
+  <span class="op">fcomp</span>  dword [0x0031a0f4]
+  <span class="op">jnz</span>    0x0018b3a2</pre>
+        </div>
+      </div>
+    </div>
+    <div data-click="2" data-anim="fade" data-anim-duration="1" style="left:920px;top:420px;width:740px;height:560px">
+      <div style="position:absolute;left:0;top:0;display:flex;align-items:center;gap:30px">
+        <span class="t2-flip t2-onclick" data-to="405" style="--fs:140px;--dur:1400ms;--d:100ms;--pad:14px;--gap:8px"></span>
+        <div><p class="t2-h" style="--fs:76px">fonctions</p><p class="t2-h o" style="--fs:76px;margin-top:calc(4px - .26em)">manquantes.</p></div>
+      </div>
+      <div class="t2-grid" data-n="405" style="position:absolute;left:0;top:196px;width:640px;gap:4px;--d:200ms" role="img" aria-label="405 cases, une par fonction à retrouver"></div>
+    </div>
+    <div class="t2-frame" aria-hidden="true"></div>
+    <deck-notes>
+• Pas de code source : tout décompiler
+• 405 fonctions manquantes, à retrouver dans l'assembleur
+
+Pas de code source. Juste le jeu tel qu'il est sur le disque.
+
+[CLIC] Il faut tout décompiler. On ouvre le jeu Xbox avec Ghidra, et ce qu'on lit, c'est de l'assembleur : les instructions du processeur, une par une.
+
+[CLIC] Là-dedans, on cherche tout ce qui manque à notre moteur. On a compté : 405 fonctions. Chacune, il faut la retrouver dans l'assembleur, comprendre ce qu'elle fait, puis la réécrire.
+
+[Le listing à l'écran est une illustration, pas un extrait réel.] Sources : recherche-parcours, recensement du 07.10 (238 fonctions de script et 167 fonctions membres).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-4 · L'exemple : le canard de Boston. Le port de Boston en plein cadre à gauche ; « jamais prévenu » ; la main tamponne « 1 ligne. » en orange -->
+  <deck-feature id="t2-canard" class="t2p flash">
+    <div class="t2-frame" aria-hidden="true"></div>
+    <div style="left:5%;top:96px">
+      <p class="t2o-h t2o-wipe" style="--fs:100px">Le canard</p>
+      <p class="t2o-h o t2o-wipe" style="--fs:100px;--d:60ms;margin-top:10px">de Boston.</p>
+    </div>
+    <figure class="t2o-shot t2o-slam" style="right:6%;top:70px;width:500px;--r:3deg;--d:100ms;z-index:2">
+      <img src="assets/gameplay/thug2_boston_spine-transfer-bateau_vita.png" alt="THUG2 à Boston, sur la Vita : le skater au-dessus du port">
+      <i class="rz-tape" style="left:-40px;top:-12px;--r:-12deg"></i>
+    </figure>
+    <div class="stage" style="top:420px;height:460px">
+      <div style="left:0;top:0;width:1600px">
+        <div class="t2o-row">
+          <p class="t2o-h" style="--fs:46px;--wd:90%">Sur Xbox</p>
+          <div class="t2o-chain">
+            <div class="t2o-chip k">Skater</div><span class="t2o-arrow">→</span>
+            <div class="t2o-chip on">Canard</div><span class="t2o-arrow o">→</span>
+            <div class="t2o-chip on">Objectif</div>
+          </div>
+        </div>
+        <div class="t2o-row" data-click="1" data-anim="fade" data-anim-duration="1">
+          <p class="t2o-h o" style="--fs:46px;--wd:90%">Mon port</p>
+          <div class="t2o-chain">
+            <div class="t2o-chip k">Skater</div><span class="t2o-arrow">→</span>
+            <div class="t2o-chip off">Canard</div><span class="t2o-arrow off">→</span>
+            <div class="t2o-chip off"><span class="t2o-strike t2-onclick" style="--d:450ms;--sk:var(--rz-orange);--sw:14">Objectif</span></div>
+            <span class="t2o-ko t2o-pop" style="--d:900ms" aria-label="échec">✕</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="t2-stampset" data-click="2" data-anim="fade" data-anim-duration="1" style="left:calc(100% - 620px);top:832px;--d:0ms;--hw:600px;--hx:40%;--hy:-112%;z-index:12">
+      <span class="t2-stamp" style="--fs:130px;--rot:-7deg">1 ligne.</span><div class="hand"></div>
+    </div>
+    <deck-notes>
+• Boston : le canard, un bus amphibie
+• Mon port : le canard n'est jamais prévenu, l'objectif ne démarre pas
+• Correctif : 1 ligne
+
+Un exemple. À Boston, il y a un canard : un bus amphibie. Sur Xbox, quand on s'y accroche, le canard est prévenu et il lance l'objectif.
+
+[CLIC] Dans mon port, avec le code de THUG1, le canard n'est jamais prévenu : l'objectif ne démarre pas.
+
+[CLIC] Le correctif : une ligne. Mais pour la trouver, il faut savoir qu'elle existe, et c'est l'assembleur de THUG2 qui le dit.
+
+Sources : issue publique #15, corrigée le 13.11 dans la v1.0.2 (commit ef9062f).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-5 · Les tests : la carte ALL LEVELS du trailer, cochée ligne à ligne par la main au crayon ; la citation des 6 heures sort de la machine,
+       entourée à la craie ; puis « 6 heures » raturé, « trop. » tamponné, et la bande « un petit test, au bon endroit » -->
+  <deck-feature id="t2-vm" class="t2p flash">
+    <div class="t2-frame" aria-hidden="true"></div>
+    <p class="t2o-h t2o-wipe" style="left:5%;top:96px;--fs:90px">Cette fois, des tests.</p>
+    <div class="stage" style="top:300px;height:640px">
+      <div class="t2o-mac t2o-slam" style="left:40px;top:30px;width:700px;height:520px;--d:80ms">
+        <div class="scr"></div><div class="base"></div>
+        <p class="t2o-s" style="position:absolute;left:36px;top:28px;--fs:32px">Mon Mac</p>
+        <div class="t2o-vm" style="left:56px;top:86px;width:588px;height:350px">
+          <p class="t2o-s t2o-o" style="position:absolute;left:24px;top:20px;--fs:30px">Un PC simulé</p>
+          <div class="t2o-eng" style="left:40px;top:84px;width:508px;height:226px">
+            <div style="display:flex;align-items:center;gap:34px">
+              <div class="t2o-gear" aria-hidden="true"></div>
+              <p class="t2o-h" style="--fs:66px;--wd:100%;-webkit-mask:none;mask:none">THUG2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="t2o-arrow" style="left:780px;top:236px;--fs:90px">→</p>
+      <div class="t2o-tests" data-click="1" data-anim="fade" data-anim-duration="1" data-t2-seq=".t2-tick" style="left:900px;top:60px;width:700px">
+        <div class="t2o-test"><i class="rz-box ok t2o-tick"></i><p class="nm">Boston</p><p class="sc">24/24</p></div>
+        <div class="t2o-test"><i class="rz-box ok t2o-tick"></i><p class="nm">Barcelone</p><p class="sc">24/24</p></div>
+        <div class="t2o-test"><i class="rz-box ok t2o-tick"></i><p class="nm">Training</p><p class="sc">37/37</p></div>
+        <div class="t2o-test"><i class="rz-box ok t2o-tick"></i><p class="nm">Le canard</p><p class="sc">✓</p></div>
+        <p class="t2o-s" style="--fs:32px;margin-top:8px">des parties <span class="o">rejouées en entier</span></p>
+      </div>
+    </div>
+    <!-- clic 2 : la citation -->
+    <div data-click="2" data-anim="fade" data-anim-duration="1" style="left:50%;top:330px;translate:-50% 0;z-index:12;width:min(1380px,84%)">
+      <div class="t2o-quote t2o-slam" style="--fs:66px;--r:-1.2deg">
+        <p>« Les agents, ils tournent depuis <span class="o">6 heures</span>, t'es sûr que c'est pas de la merde ? »</p>
+      </div>
+    </div>
+    <!-- clic 3 : la leçon -->
+    <div data-click="3" data-anim="fade" data-anim-duration="1" style="inset:0;z-index:20;background:var(--rz-paper) url('assets/papier.png') center / cover">
+      <div class="t2-frame" style="position:absolute" aria-hidden="true"></div>
+      <div style="position:absolute;left:5%;top:150px">
+        <p class="t2o-h" style="--fs:130px">Bien outillé.</p>
+        <p class="t2o-h o" style="--fs:130px;margin-top:12px">Trop, même.</p>
+      </div>
+      <div style="position:absolute;left:5%;top:540px;right:5%">
+        <div class="t2o-rule"></div>
+        <p style="margin:50px 0 0"><span class="t2o-h t2o-strike t2-onclick" style="--fs:66px;--wd:100%;--d:500ms;--sw:16">Rejouer tout le jeu, 6 heures.</span></p>
+        <div class="t2o-pop" style="--d:1100ms;margin-top:56px"><span class="t2o-bd" style="--rot:-1deg"><span class="t2o-h" style="--fs:66px;--wd:100%">Un petit test, au bon endroit.</span></span></div>
+      </div>
+    </div>
+    <deck-notes>
+• Moteur sur le Mac, dans un PC simulé, 15 s par essai
+• Tests qui rejouent des parties entières
+• « ils tournent depuis 6 heures »
+• Bien outillé, trop : un petit test par point suffisait
+
+Cette fois, j'avais des tests. Le moteur tourne d'abord sur mon Mac, dans un PC simulé : 15 secondes par essai.
+
+[CLIC] Les tests rejouent des parties entières : Boston, Barcelone, le training, le canard.
+
+[CLIC] Mon message du 8 novembre : « Les agents, ils tournent depuis 6 heures, t'es sûr que c'est pas de la merde ? »
+
+[CLIC] Avec le recul : l'outillage était bon, mais trop gros pour le besoin. Pas la peine de rejouer tout le jeu pendant six heures. Des petits tests, ciblés sur les points qui posaient problème, suffisaient.
+
+Sources : recherche-parcours (harnais à ~15 s par build, citation du 08.11) ; tests T2ST2, T2ST3, T2ST4 et T2ST11 ; retour de Louis du 03.12 sur l'outillage.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-6 · Tous les niveaux : mur de vraies captures Vita en plein cadre, une case du trailer cochée sur chaque niveau ;
+       au centre, la bande noire avec le compteur 17/17. (L'affiche WORLD DESTRUCTION TOUR n'est pas reprise : titres en alphabet du jeu, vignettes rendues depuis les niveaux extraits.) -->
+  <deck-feature id="t2-niveaux" class="t2p flash">
+    <div class="t2-wall" data-t2-seq=".cb" style="left:70px;right:70px;top:76px;bottom:76px">
+      <figure class="t2-tile up"><img src="assets/gameplay/thug2_boston_air-bateau_vita.png" alt="Boston sur la Vita"><span class="t2-bd k"><span class="t2-h">Boston</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile up"><img src="assets/gameplay/thug2_barcelone_gaudi-mosaique_vita.png" alt="Barcelone sur la Vita"><span class="t2-bd k"><span class="t2-h">Barcelone</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile up"><img src="assets/gameplay/thug2_berlin_tour-tele-combo_vita.png" alt="Berlin sur la Vita"><span class="t2-bd k"><span class="t2-h">Berlin</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile up"><img src="assets/gameplay/thug2_australie_bowl-sable_vita.png" alt="L'Australie sur la Vita"><span class="t2-bd k"><span class="t2-h">Australie</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile"><img src="assets/gameplay/thug2_nouvelle-orleans_tramway_vita.png" alt="La Nouvelle-Orléans sur la Vita"><span class="t2-bd k"><span class="t2-h">N.-Orléans</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile"><img src="assets/gameplay/thug2_skatopia_combo-114k_vita.png" alt="Skatopia sur la Vita"><span class="t2-bd k"><span class="t2-h">Skatopia</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile"><img src="assets/gameplay/thug2_proskater_combo-308k_vita.png" alt="Le niveau Pro Skater sur la Vita"><span class="t2-bd k"><span class="t2-h">Pro Skater</span></span><i class="cb"></i></figure>
+      <figure class="t2-tile more"><div class="t2-card"></div><p class="t2-h o" style="--fs:200px">+10</p><p class="t2-h p" style="--fs:80px">classiques</p><i class="cb"></i></figure>
+    </div>
+    <div style="left:50%;top:420px;translate:-50% 0;z-index:12;width:max-content">
+      <span class="t2-bd k t2-slam" style="--rot:-2deg;--d:120ms"><span style="display:flex;align-items:center;gap:36px"><span class="t2-flip" data-to="17/17" style="--fs:150px;--pad:12px;--gap:8px;--d:300ms;box-shadow:none"></span><span class="t2-h p" style="--fs:170px">niveaux.</span></span></span>
+    </div>
+    <div class="t2-frame" aria-hidden="true"></div>
+    <deck-notes>
+• Tous les niveaux se chargent et se jouent
+• 17/17 à faire confirmer
+
+[Laisser les cases se cocher, 3 secondes.] Tous les niveaux se chargent et se jouent sur la Vita.
+
+[Les sept images sont de vraies captures de la Vita.] [GAP : faire confirmer le décompte 17/17 par Louis avant de le citer.] Sources : rapport thaw-re, reports/thug2/console.md § 3, nuit du 07 au 08.10.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-7 · Le moment waouh : les mains riso tiennent la Vita (écran agrandi, léger push-in), le montage du trailer dans l'écran,
+       la main du trailer tamponne « Natif. » en orange, sous l'écran, entre les mains -->
+  <deck-feature id="t2-mains" class="t2p flash">
+    <div class="t2-shake" style="inset:0;--d:880ms">
+      <div class="t2-hands">
+        <div class="scr"><video src="media/t2-trailer-best.mp4" poster="media/t2-trailer-best.jpg" muted playsinline loop preload="auto" aria-label="THUG2 sur la Vita : le montage du trailer"></video></div>
+        <div class="riso"></div>
+      </div>
+    </div>
+    <div class="t2-stampset go" style="left:50%;top:872px;translate:-50% 0;--d:700ms;--hw:500px;--hx:44%;--hy:-118%;z-index:31">
+      <span class="t2-stamp" style="--fs:104px;--rot:-3deg">Natif.</span><div class="hand"></div>
+    </div>
+    <div class="t2-frame" aria-hidden="true"></div>
+    <deck-notes>
+• THUG2 natif · sorti le 9 novembre
+
+[Silence, 5 secondes.] THUG2. Natif, sur la Vita. Sorti le 9 novembre.
+
+Sources : recherche-parcours (ISO le 07.10, sortie le 09.11).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-8 · La perf : La Nouvelle-Orléans en plein cadre (passage éclairé, gamma relevé), le numérateur 44 → 55 FPS ;
+       les cinq leviers sur la carte noire, un par clic ; puis « Tout le jeu en profite. Et les jeux suivants. » -->
+  <deck-feature id="t2-perf" class="t2p flash">
+    <div class="t2-frame" aria-hidden="true"></div>
+    <div style="left:5%;top:96px">
+      <p class="t2o-h" style="--fs:40px;--wd:100%">La Nouvelle-Orléans</p>
+      <div style="display:flex;align-items:flex-end;gap:28px;margin-top:26px">
+        <span class="t2o-flip" data-from="44" data-to="55" style="--fs:210px;--dur:1500ms;--d:500ms"></span>
+        <p class="t2o-h" style="--fs:110px;--wd:100%;margin-bottom:10px">fps</p>
+      </div>
+      <p class="t2o-h t2o-pop" style="--fs:64px;--wd:100%;margin-top:26px;--d:2000ms"><s class="t2o-was">44</s> → <span class="o">55</span></p>
+    </div>
+    <figure class="t2o-shot" style="left:5%;top:590px;width:min(600px,32%);--r:-2deg">
+      <video src="media/t2-no-rue.mp4" poster="media/t2-no-rue.jpg" muted playsinline loop preload="auto"></video>
+      <i class="rz-tape" style="right:-40px;top:-12px;--r:12deg"></i>
+    </figure>
+    <div style="left:45%;right:4%;top:100px">
+      <div class="t2o-levers" data-click-children data-anim="fade" data-anim-duration="1">
+        <div class="t2o-lever"><span class="n">1</span><p class="t">Ce qu'on ne voit pas : <span class="o">ignoré</span></p></div>
+        <div class="t2o-lever"><span class="n">2</span><p class="t">La peau : <span class="o">calculée par le GPU</span></p></div>
+        <div class="t2o-lever"><span class="n">3</span><p class="t">Les dessins : <span class="o">groupés</span></p></div>
+        <div class="t2o-lever"><span class="n">4</span><p class="t">Les réglages en double : <span class="o">retirés</span></p></div>
+        <div class="t2o-lever"><span class="n">5</span><p class="t">Les autres cœurs : <span class="o">au travail</span></p></div>
+      </div>
+      <div data-click="6" data-anim="fade" data-anim-duration="1" style="margin-top:22px">
+        <div class="t2o-rule"></div>
+        <p class="t2o-h t2o-wipe" style="--fs:44px;--wd:96%;margin-top:20px">Pas encore <span class="o">60</span> partout.</p>
+        <p class="t2o-h t2o-wipe" style="--fs:44px;--wd:96%;margin-top:6px;--d:80ms">On cherche ce qui coince.</p>
+      </div>
+      <div data-click="7" data-anim="fade" data-anim-duration="1" style="margin-top:26px">
+        <div class="t2o-rule"></div>
+        <p class="t2o-h t2o-wipe" style="--fs:44px;--wd:96%;margin-top:20px">Tout le jeu en profite.</p>
+        <span class="t2o-bd t2o-wipe" style="--rot:-1.5deg;margin-top:14px;--d:160ms"><span class="t2o-h" style="--fs:44px;--wd:96%">Et les jeux suivants.</span></span>
+      </div>
+    </div>
+    <deck-notes>
+• La Nouvelle-Orléans : 44 → 55 fps en 3 jours
+• 5 leviers : invisible ignoré · peau sur GPU · dessins groupés · réglages en double · autres cœurs
+• Pas encore 60 partout : on cherche ce qui coince
+• Tout le jeu en profite, et les jeux suivants
+
+Et la perf. La Nouvelle-Orléans, de nuit, c'est le pire endroit du jeu : environ 44 fps à la sortie, 55 trois jours plus tard. Même image, pixel pour pixel.
+
+Comment ? Cinq leviers. [CLIC à chaque ligne]
+1. Ce qu'on ne voit pas, on ne le calcule pas : les objets hors de l'écran sont écartés.
+2. La peau des personnages et leur ombre : calculées directement par le GPU.
+3. Les dessins se font par lots, plutôt qu'un par un.
+4. Les réglages graphiques répétés pour rien : supprimés.
+5. Et du travail part enfin sur les autres cœurs de la Vita.
+
+[CLIC] Certains niveaux n'atteignent pas encore les 60. Alors on cherche ce qui coince, une petite optimisation à la fois.
+
+[CLIC] Chacune profite à tout le reste du jeu, pas seulement au niveau qui ramait. Et comme c'est le même moteur, elles seront reprises dans les jeux suivants : THUG Pro, American Wasteland.
+
+Sources : notes de version v1.0.1 et CHANGELOG du 12.11 (rue ~44 → ~55, toits ~52 → ~59, Barcelone ~44 → ~52, et la liste des cinq leviers) ; branche thug2-perf3 du 11.11, chaque bascule mesurée sur la console, « image identique ». Les cœurs ne sont qu'un levier sur cinq : ne pas dire « grâce aux cœurs ». Vidéo : capture USB, La Nouvelle-Orléans de nuit.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-9 · THUG Pro : le jeu en plein cadre, 70 niveaux d'affilée ; puis l'enjeu, le réseau : la Vita riso, les PC, et entre les deux le scotch FRAGILE -->
+  <deck-feature id="t2-thugpro" class="t2p flash">
+    <div class="t2-frame" aria-hidden="true"></div>
+    <p class="t2o-h t2o-wipe" style="left:5%;top:96px;--fs:140px">THUG Pro.</p>
+    <figure class="t2o-shot t2o-slam" style="right:5%;top:300px;width:min(820px,46%);--r:1.5deg;--d:80ms">
+      <video src="media/t2-thugpro.mp4" poster="media/t2-thugpro.jpg" muted playsinline loop preload="auto"></video>
+      <i class="rz-tape" style="left:-44px;top:-14px;--r:-14deg"></i><i class="rz-tape" style="right:-40px;bottom:-12px;--r:-10deg"></i>
+    </figure>
+    <figure class="t2o-shot t2o-slam" style="left:5%;top:640px;width:min(380px,21%);--r:-3deg;--d:200ms;z-index:2">
+      <img src="assets/gameplay/thugpro_niveau-fete-foraine_vita.png" alt="Un niveau de THUG Pro sur la Vita">
+    </figure>
+    <figure class="t2o-shot t2o-slam" style="left:28%;top:680px;width:min(380px,21%);--r:2deg;--d:260ms;z-index:2">
+      <img src="assets/gameplay/thugpro_plage-parasol_vita.png" alt="Un autre niveau de THUG Pro sur la Vita">
+    </figure>
+    <div style="left:5%;top:310px;display:flex;align-items:flex-end;gap:30px">
+      <span class="t2o-flip" data-to="70" style="--fs:180px;--d:400ms"></span>
+      <div style="margin-bottom:12px"><p class="t2o-h" style="--fs:62px;--wd:100%">niveaux</p><p class="t2o-h o" style="--fs:62px;--wd:100%;margin-top:8px">d'affilée.</p></div>
+    </div>
+    <!-- clic 1 : le réseau, sur une feuille neuve -->
+    <div data-click="1" data-anim="fade" data-anim-duration="1" style="inset:0;z-index:20;background:var(--rz-paper) url('assets/papier.png') center / cover">
+      <div class="t2-frame" style="position:absolute" aria-hidden="true"></div>
+      <div style="position:absolute;left:5%;top:96px">
+        <p class="t2o-h" style="--fs:110px">Le vrai enjeu :</p>
+        <p class="t2o-h o" style="--fs:110px;margin-top:10px">le réseau.</p>
+      </div>
+      <div class="stage t2o-net" style="top:400px;height:420px">
+        <svg class="t2o-wire" style="left:0;top:0;width:1600px;height:420px" viewBox="0 0 1600 420" aria-hidden="true">
+          <path d="M1100 70 H 920 V 210 H 820"/><path d="M1100 210 H 820"/><path d="M1100 350 H 920 V 210 H 820"/>
+          <path class="or" d="M650 210 H 330"/>
+        </svg>
+        <div class="vt" style="left:70px;top:148px">Vita</div>
+        <p class="t2o-q" style="position:absolute;left:452px;top:60px">?</p>
+        <div class="srv" style="left:650px;top:100px">serveur</div>
+        <div class="pc" style="left:1100px;top:10px">PC</div>
+        <div class="pc" style="left:1100px;top:150px">PC</div>
+        <div class="pc" style="left:1100px;top:290px">PC</div>
+      </div>
+      <div data-click="2" data-anim="fade" data-anim-duration="1" style="position:absolute;left:50%;top:850px;translate:-50% 0">
+        <span class="t2o-bd t2o-wipe" style="--rot:-1.5deg"><span class="t2o-h" style="--fs:76px">Mêmes serveurs que le PC.</span></span>
+      </div>
+    </div>
+    <deck-notes>
+• THUG Pro : THUG2 PC ultime, fans depuis 2012
+• 70 niveaux enchaînés sur Vita, son validé
+• L'enjeu : le réseau, mêmes serveurs que le PC
+
+La suite, c'est THUG Pro, le mod qui fait de THUG2 sur PC le Tony Hawk ultime, maintenu par des fans depuis 2012. Il tourne déjà sur ma Vita : j'ai enchaîné 70 niveaux sans planter, et le son est validé.
+
+[CLIC] Le vrai enjeu, c'est le réseau. THUG Pro, c'est une communauté qui joue en ligne tous les soirs.
+
+[CLIC] Le rêve : sortir ta Vita dans le métro et rejoindre une partie avec des joueurs PC, sur les mêmes serveurs. Pour ça, la Vita doit parler exactement le même langage réseau que le PC, à l'octet près.
+
+[GAP : où en est le réseau ? Ne pas promettre plus que « pas fait ».] Sources : commit 166bf2e du 12.11 (70 niveaux enchaînés) ; recherche-parcours.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- T2-10 · American Wasteland : le vrai gameplay filmé sur la console, en plein cadre ; le titre sur bande noire dans le tiers bas ;
+       au clic, le ruban de chantier EN PAUSE traverse l'écran -->
+  <deck-feature id="t2-aw" class="t2p flash">
+    <figure class="t2-full push" style="inset:0;--p0:1.12;--pd:10s">
+      <video src="media/t2-aw-gameplay.mp4" poster="media/t2-aw-gameplay.png" muted playsinline loop preload="auto" aria-label="American Wasteland sur la Vita : le skater enchaîne un varial heelflip et un manual dans une rue d'Hollywood"></video>
+    </figure>
+    <div style="left:84px;top:640px;width:max-content">
+      <span class="t2-bd t2-wipe" style="--rot:-2deg;margin-left:14px"><span class="t2-h" style="--fs:80px">Puis</span></span><br>
+      <span class="t2-bd k t2-wipe" style="--rot:-2.5deg;margin-top:6px;--d:90ms"><span class="t2-h" style="--fs:170px">American Wasteland.</span></span>
+    </div>
+    <div style="right:96px;top:120px;width:max-content">
+      <span class="t2-bd k t2-wipe" style="--rot:1.5deg;--d:400ms"><span class="t2-h" style="--fs:64px">Une ville, <span class="o">sans chargement.</span></span></span>
+    </div>
+    <div class="t2-ribbon-wrap" data-click="1" data-anim="fade" data-anim-duration="1" style="left:-160px;top:700px;z-index:14">
+      <div class="t2-ribbon" style="--fs:120px;--rot:-11deg;--w:2700px"><span>En pause</span><i></i><span>En pause</span><i></i><span>En pause</span><i></i><span>En pause</span><i></i><span>En pause</span><i></i><span>En pause</span></div>
+    </div>
+    <div class="t2-frame" aria-hidden="true"></div>
+    <deck-notes>
+• American Wasteland : une ville sans chargement
+• Filmé sur la console
+• En pause, pas de date
+
+Et après, American Wasteland, avec sa ville ouverte sans temps de chargement. Il démarre déjà sur le moteur de THUG, sur la Vita : ce que vous voyez est filmé au téléphone, la console en main, à Hollywood.
+
+[CLIC] Il est en pause : THUG2 est passé devant. Ce n'est pas une promesse de date.
+
+Sources : recherche-parcours (arrêté le 06/10 à la mission « Follow my line ») ; vidéo iPhone de Louis du 09.10 (extrait aw_gp.mp4, écran redressé, coins de la session d'origine ; varial heelflip, combo 5 475), assets/t2/aw/MANIFEST.md. Ciel violet : skybox pas encore rendue à ce stade du port.
+    </deck-notes>
+  </deck-feature>
+
+
+<!-- ═══════ 06-chiffres-fin ═══════ -->
+  <!-- ═══════════ ACTE 6 · LES CHIFFRES ═══════════ -->
+
+  <!-- 51 · chiffres : un compteur à volets par écran (téléchargements, vues, note), puis le commentaire préféré, plaqué -->
+  <deck-feature id="chiffres" class="ug flash">
+    <div class="p06-bgv" aria-hidden="true"><video src="media/v3-nj-combo.mp4" poster="media/v3-nj-combo.jpg" muted playsinline loop preload="auto"></video></div>
+    <div class="ug-dots" aria-hidden="true"></div>
+
+    <div class="p06-scr" data-click-hide="1" data-anim="fade" data-anim-duration="1">
+      <div class="p06-mid" style="top:210px"><span class="p06-flip p06-ug" data-to="11 400" style="--dur:2200ms" aria-label="Plus de 11 000"></span></div>
+      <p class="st net p06-cap" style="top:700px;--fs:130px">VPK téléchargés</p>
+    </div>
+
+    <div class="p06-scr" data-click="1" data-anim="fade" data-anim-duration="1">
+      <div class="p06-scr" data-click-hide="2" data-anim="fade" data-anim-duration="1">
+        <div class="p06-mid" style="top:210px"><span class="p06-flip p06-ug" data-to="160 000" style="--dur:2000ms" aria-label="Plus de 160 000"></span></div>
+        <p class="st p06-cap" style="top:700px;--fs:130px">vues</p>
+      </div>
+    </div>
+
+    <div class="p06-scr" data-click="2" data-anim="fade" data-anim-duration="1">
+      <div class="p06-scr" data-click-hide="3" data-anim="fade" data-anim-duration="1">
+        <div class="p06-mid" style="top:210px"><span class="p06-flip p06-ug" data-to="91,3" style="--dur:1800ms" aria-label="91,3 sur 100"></span><span class="p06-ug-u" style="font-size:200px">/100</span></div>
+        <p class="st p06-cap" style="top:700px;--fs:130px">la note des joueurs</p>
+      </div>
+    </div>
+
+    <div class="p06-scr p06-q" data-click="3" data-anim="fade" data-anim-duration="1">
+      <div style="left:50%;top:190px;translate:-50% 0"><div class="p06-shake"><div class="p06-slam"><div class="p04-cit" style="--w:1640px;--fs:150px;--r:-1.5deg"><p class="st" style="text-align:center">« You made it look like an <span class="o">official release</span> on the Vita. »</p></div>
+        <div class="ug-star s2 p06-stamp" style="position:absolute;right:-90px;top:-120px;--s:150px;--r:14deg" aria-hidden="true"></div></div></div></div>
+    </div>
+
+    <deck-notes>
+• 11 415 VPK téléchargés, tous mes ports : THUG 8 010 · THUG2 2 928 · 9mm 477 (GitHub 5 669 · VitaDB 5 388 · Brewology 181 · PSX-Place 177)
+• 58 479 vues sur 18 vidéos 100 % THUG/THUG2 (mes trailers 6 581 + 51 898 chez les autres) · 167 302 avec 4 compilations (plafond d'exposition)
+• 91,3/100 sur VitaDB
+• « official release on the vita »
+
+[Laisser rouler le compteur, 3 secondes.] Plus de 11 000 VPK téléchargés, tous mes ports réunis — le VPK, c'est le paquet d'installation d'un homebrew Vita.
+
+[CLIC] Plus de 160 000 vues, YouTube et TikTok, en comptant les compilations qui en parlent.
+
+[CLIC] 91,3 sur 100 sur VitaDB, la boutique des homebrews de la Vita.
+
+[CLIC] Et mon commentaire préféré, sous une vidéo YouTube : « You made it look like an official release on the vita ».
+
+Sources : chiffres-2026-12-03.md, relevé du 03.12 vers 15 h (téléchargements 11 415 relevés dans Chrome le 03.12 : GitHub API + VitaDB + Brewology + PSX-Place ; vues dédiées 58 479, compilations 108 823, total 167 302, relevé vidéo par vidéo le 03.12 à 15 h 33 ; VitaDB 91,3 sur 3 revues). Fond : gameplay New Jersey du port, passé en gris.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 52 · cout-temps : deux barres à la même échelle (2 500 $ contre 200 $), la grande rayée au clic, puis le temps -->
+  <deck-feature id="cout-temps" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <p class="ug-small p06-k" style="left:5%;top:96px;--fs:64px">Une session d'IA, au prix <span class="o">à l'usage</span></p>
+    <div class="p06-big" style="left:5%;top:190px">
+      <div class="lab b1 slam" style="--fs:230px;--rot:-1deg;--px:.3em"><span class="st net">2 000 à 3 000 $</span></div>
+    </div>
+    <div class="p06-bar p06-bar-big p06-fill" style="left:5%;top:520px"></div>
+
+    <div class="p06-paidwrap" data-click="1" data-anim="fade" data-anim-duration="1" style="inset:0">
+      <div class="p06-strike" style="left:3%;top:360px"></div>
+      <div class="p06-bar p06-bar-small" style="position:absolute;left:5%;top:800px"></div>
+      <div class="p06-paid" style="position:absolute;left:calc(5% + 86% * 200 / 2500 + 50px);top:730px">
+        <p class="ug-small" style="--fs:96px">Payé</p>
+        <div class="p06-slam"><span class="st o p06-200">200 $</span></div>
+        <p class="ug-small" style="--fs:96px">par mois</p>
+      </div>
+    </div>
+
+    <div data-click="2" data-anim="fade" data-anim-duration="1" class="p06-over">
+      <div style="left:6%;top:250px">
+        <div class="lab b1 slam" style="--fs:190px;--rot:-1.4deg;--px:.4em"><span class="st">Des centaines</span></div>
+        <div class="lab b3 slam" style="--fs:190px;--rot:.6deg;--px:.4em;--ml:4%;--d:80ms;margin-top:10px"><span class="st">d'heures,</span></div>
+        <div class="lab ocre b6 slam" style="--fs:100px;--rot:-1deg;--px:.45em;--ml:8%;--d:200ms;margin-top:40px"><span class="st k">les soirs et les week-ends.</span></div>
+      </div>
+    </div>
+
+    <deck-notes>
+• Certaines sessions : 2 000 à 3 000 $ au tarif API
+• Payé : 200 $ par mois
+• Des centaines d'heures, soirs et week-ends
+
+Côté coût : certaines sessions représentaient 2 000 à 3 000 dollars de crédits API.
+
+[CLIC] Je n'ai rien payé de plus que mon abonnement à 200 dollars par mois, tout le temps au max du quota.
+
+[CLIC] Côté temps : des centaines d'heures, les soirs et les week-ends.
+
+[GAP : les « 290 heures sur 43 jours » ne sont pas confirmées ; ne pas citer de chiffre tant que Louis ne l'a pas validé.] Sources : script v2 § 6 ; recherche-parcours (56 sessions, quota épuisé les 04/10 et 14/10).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- ═══════════ ACTE 7 · LANCEZ-VOUS ═══════════ -->
+
+  <!-- 53 · trois-messages : un message par écran, coupe sèche, le soleil qui tourne, le numéro géant hors cadre -->
+  <deck-feature id="trois-messages" class="ug ug-sun-c flash">
+    <div class="p06-sun" aria-hidden="true"></div>
+    <div class="ug-film" aria-hidden="true"></div>
+
+    <div class="p06-scr" data-click-hide="1" data-anim="fade" data-anim-duration="1">
+      <span class="st p06-num n1" aria-hidden="true">1</span>
+      <div style="left:6%;top:360px">
+        <div class="lab b1 slam" style="--fs:260px;--px:.4em;--bs:112% 142%;--rot:-1.5deg"><span class="st">Lancez-vous<span class="o">.</span></span></div>
+      </div>
+    </div>
+
+    <div class="p06-scr" data-click="1" data-anim="fade" data-anim-duration="1">
+      <div class="p06-scr" data-click-hide="2" data-anim="fade" data-anim-duration="1">
+        <span class="st p06-num" aria-hidden="true">2</span>
+        <div style="left:6%;top:220px">
+          <div class="lab b3" style="--fs:260px;--px:.4em;--rot:-1deg"><span class="st">Pas le</span></div>
+          <div class="lab b10" style="--fs:260px;--px:.4em;--rot:.6deg;--ml:5%;margin-top:24px"><span class="st">minimum<span class="o">.</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p06-scr" data-click="2" data-anim="fade" data-anim-duration="1">
+      <div class="p06-scr" data-click-hide="3" data-anim="fade" data-anim-duration="1">
+        <span class="st p06-num" aria-hidden="true">3</span>
+        <div style="left:6%;top:220px">
+          <div class="lab b6" style="--fs:260px;--px:.4em;--rot:-1.2deg"><span class="st">Pour les</span></div>
+          <div class="lab b1" style="--fs:260px;--px:.4em;--rot:.5deg;--ml:5%;margin-top:24px"><span class="st">joueurs<span class="o">.</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p06-scr p06-vous" data-click="3" data-anim="fade" data-anim-duration="1">
+      <span class="st p06-num" aria-hidden="true">3</span>
+      <div style="left:6%;top:150px">
+        <div class="lab b9" style="--fs:110px;--px:.45em;--rot:-1deg"><span class="st">Pour les joueurs,</span></div>
+      </div>
+      <div class="p06-shake" style="left:6%;top:400px">
+        <div class="p06-slam">
+          <div class="lab b1" style="--fs:300px;--px:.4em;--rot:-1.6deg;--bs:112% 142%"><span class="st">Et pour <span class="o">vous.</span></span></div>
+          <div class="ug-star s2 p06-stamp" style="position:absolute;right:140px;top:-240px;--s:170px" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <deck-notes>
+• 1. Lancez-vous, commencez petit
+• 2. Pas le minimum : outils, finir le jeu
+• 3. Pour les joueurs et pour vous
+
+Trois messages pour finir.
+
+Un : lancez-vous. Je viens du no-code. Commencez petit : un jeu Android, un petit jeu, un truc qui vous tient à cœur.
+
+[CLIC] Deux : ne vous contentez pas du minimum. Quand l'IA fait démarrer le jeu en trois jours, c'est là que le travail commence, pas là qu'on publie. Construisez vos outils, et finissez le jeu vous-même.
+
+[CLIC] Trois : faites-le pour les joueurs…
+
+[CLIC] … et pour vous. Pas pour les autres développeurs. La scène est toxique, IA ou pas. Les joueurs, eux, sont adorables.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 54 · fin : la Vita face caméra, puis push-in dans son écran : le jeu remplit le cadre, JOUEZ. -->
+  <deck-feature id="fin" class="ug flash">
+    <div class="p06-halo" aria-hidden="true"></div>
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div class="p06-vfig">
+      <div class="p06-vin">
+        <figure class="vita-png" data-quad="460,142 1781,107 1797,839 497,920" data-w="2188">
+          <img src="assets/v2/vita/vita_outils.png" alt="Une PS Vita, face caméra : Tony Hawk's Underground tourne sur son écran, un combo sur le pont de New Jersey">
+          <div class="vscreen"><video class="p06-scrv" src="media/t2-trailer-best.mp4" poster="media/t2-trailer-best.jpg" muted playsinline loop preload="auto"></video></div>
+        </figure>
+      </div>
+    </div>
+    <div class="p06-gk">
+      <div class="lab b1 wipe" style="--fs:110px;--rot:-1deg;--px:.45em;--d:200ms"><span class="st">Pas de gatekeeping <span class="o">ici.</span></span></div>
+    </div>
+
+    <div class="p06-go" data-click="1" data-anim="fade" data-anim-duration="1" style="inset:0;z-index:5">
+      <div class="p06-full">
+        <video class="p06-fullv" src="media/t2-trailer-best.mp4" poster="media/t2-trailer-best.jpg" muted playsinline loop preload="auto"></video>
+        <div class="p06-grain" aria-hidden="true"></div>
+        <div class="p06-vign" aria-hidden="true"></div>
+      </div>
+      <div class="p06-flashw" aria-hidden="true"></div>
+      <div class="p06-shake p06-jouez">
+        <div class="p06-slam">
+          <div class="lab b1" style="--fs:330px;--px:.3em;--rot:-2deg;--bs:114% 142%"><span class="st">Essayez.</span></div>
+          <div class="lab b1" style="--fs:110px;--px:.4em;--rot:1.5deg;margin-top:18px;margin-left:auto;width:max-content"><span class="st">C'est super <span class="o">fun.</span></span></div>
+          <div class="ug-star s2 p06-stamp" style="position:absolute;right:-230px;top:-40px;--s:190px;--r:16deg" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <deck-notes>
+• Rien caché · pas de gatekeeping
+• Essayez, c'est super fun
+
+Je n'ai rien caché ce soir. Pas de gatekeeping ici.
+
+[CLIC — la caméra plonge dans l'écran de la Vita : le trailer de THUG2] Essayez. C'est super fun. Aimez-vous, et jouez au jeu de votre enfance sur votre console portable préférée.
+
+[CLIC] → la démo : la vidéo continue sans coupe.
+
+Sources : montage du trailer THUG2 Vita (même vidéo que la slide des mains).
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 55 · demo-finale : la suite du même plan (même vidéo, même instant), puis coupe sur le combo 290k ; repli si le flux USB de la Vita n'est pas branché -->
+  <deck-feature id="demo-finale" class="ug">
+    <div class="breath">
+      <video class="p06-demob" src="media/v4-nj-combo290k.mp4" poster="media/v4-nj-combo290k.jpg" muted playsinline loop preload="auto"></video>
+      <video class="p06-demoa" src="media/t2-trailer-best.mp4" poster="media/t2-trailer-best.jpg" muted playsinline preload="auto"></video>
+      <div class="p06-grain" aria-hidden="true"></div>
+      <div class="p06-vign" aria-hidden="true"></div>
+    </div>
+    <deck-notes>
+• Dernier combo en direct
+
+[DÉMO] Flux de la Vita en direct : un dernier combo, montrer le compteur du jeu. Si le flux ne vient pas, le trailer THUG2 continue, puis coupe sur le combo à 290 000 points, en boucle.
+
+[CLIC] → crédits.
+    </deck-notes>
+  </deck-feature>
+
+  <!-- 56 · credits-fin : la carte de fin du trailer THUG1 : MERCI. centré, les noms sur étiquettes, la seule ligne d'attribution du deck -->
+  <deck-feature id="credits-fin" class="ug flash">
+    <div class="ug-dots" aria-hidden="true"></div>
+    <div class="ug-film" aria-hidden="true"></div>
+
+    <div class="p06-merci">
+      <div class="p06-mt">
+        <div class="lab b1 slam" style="--fs:290px;--rot:-1.5deg;--px:.34em;--bs:112% 142%"><span class="st">Merci<span class="o">.</span></span></div>
+        <div class="ug-star s2 slam" style="position:absolute;right:-170px;top:-50px;--s:150px;--r:16deg;--d:200ms" aria-hidden="true"></div>
+      </div>
+      <div class="lab ocre b6 wipe" style="--fs:64px;--rot:.8deg;--px:.6em;--d:160ms"><span class="st k">THUG · THUG2 · natif sur PS Vita</span></div>
+    </div>
+
+    <p class="ug-small p06-epaules wipe" style="--fs:56px;--d:220ms">Grâce à</p>
+    <div class="p06-noms" role="list" aria-label="Crédits">
+      <div role="listitem" class="slam" style="--d:260ms"><div class="lab ocre b1" style="--rot:-2deg"><span class="st k">kisak</span></div></div>
+      <div role="listitem" class="slam" style="--d:310ms"><div class="lab b4" style="--rot:1.5deg"><span class="st">TONYRE</span></div></div>
+      <div role="listitem" class="slam" style="--d:360ms"><div class="lab b6" style="--rot:-1deg"><span class="st">THUG Pro</span></div></div>
+      <div role="listitem" class="slam" style="--d:410ms"><div class="lab b9" style="--rot:1.8deg"><span class="st">VitaGL</span></div></div>
+      <div role="listitem" class="slam" style="--d:460ms"><div class="lab ocre b5" style="--rot:-1.4deg"><span class="st k">vitasdk</span></div></div>
+      <div role="listitem" class="slam" style="--d:510ms"><div class="lab b2" style="--rot:1deg"><span class="st">xemu</span></div></div>
+      <div role="listitem" class="slam" style="--d:560ms"><div class="lab b10" style="--rot:-1.8deg"><span class="st">Ghidra</span></div></div>
+      <div role="listitem" class="slam" style="--d:610ms"><div class="lab b3" style="--rot:1.2deg"><span class="st">PARTYMOD</span></div></div>
+      <div role="listitem" class="slam" style="--d:660ms"><div class="lab ocre b6" style="--rot:-.8deg"><span class="st k">neversoft-multitool</span></div></div>
+    </div>
+    <div class="p06-joueurs"><div class="lab b1 wipe" style="--rot:-.6deg;--px:.55em;--d:760ms"><span class="st">Et tous les <span class="o">joueurs.</span></span></div></div>
+
+    <p class="p06-cc">Modèle 3D de la PS Vita : « PS Vita Slim Model PCH-2000 », MadeByYeshe, CC BY 4.0, modifié</p>
+    <deck-notes>
+• Merci · crédits · questions
+
+Merci. Merci à kisak, à TONYRE, à l'équipe de THUG Pro, à VitaGL et au vitasdk, à xemu, à Ghidra, à PARTYMOD et à neversoft-multitool. Et merci à tous les joueurs.
+
+[Reste affichée pendant les questions.] Sources : modèle 3D sous CC BY 4.0, attribution obligatoire, seule mention de licence du deck.
+    </deck-notes>
+  </deck-feature>
+</deck-root>
+</body>
+</html>

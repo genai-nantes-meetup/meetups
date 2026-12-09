@@ -1,0 +1,105 @@
+/* ════════════════════════════════════════════════════════════════
+   thug-v4 · deck test v4 « Le port impossible »
+   Se charge APRÈS thug-v3.css. Corrige la revue adversariale de la v3 :
+   - .st.net : pochoir sans masque d'usure, pour les titres à accents (À, Ç, Û) et la queue du Q ;
+   - mots fantômes : plus jamais sous un texte (retirés là où ils percutaient, 9 % ailleurs) ;
+   - schéma d'architecture de la boucle de test (Mac ⇄ Vita, ports réels) ;
+   - volet XBOX → VITA : le cadre 4:3 s'élargit en 16:9 ;
+   - respirations de gameplay plein cadre, crédits, fin.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── accents, cédille, queue du Q : on garde l'étiquette déchirée, on retire l'usure du texte ── */
+.st.net, .net .st, .rz-t.net { -webkit-mask: none !important; mask: none !important; }
+
+/* ── mots fantômes : discrets, toujours derrière ── */
+.ug-ghost { color: rgba(236,230,214,.09); z-index: 0; }
+.ug-sun .ug-ghost { color: rgba(110,48,0,.13); }
+
+/* ── crédit CC BY lisible (≥ 18 px) ── */
+.cc { font-size: 24px; max-width: 60%; }
+.cc4 { right: 2.2%; bottom: 20px; font: 500 22px/1.3 'Archivo', sans-serif; letter-spacing: .02em; color: rgba(242,236,224,.82);
+  text-align: right; z-index: 15; max-width: 62%; }
+
+/* ── diff : pas de ligatures sur une slide « qui voit le bug ? » ── */
+.code, .mono, .term { font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; }
+
+/* ── terminal : aucune ligne ne passe à la ligne ── */
+#trois-jours .term { font-size: 34px; }
+.lab.violet { background: #5b1fa8; padding: .14em .3em .1em; }
+
+/* ── architecture de la boucle de test ── */
+.arch .node { position: absolute; border: 3px solid rgba(236,230,214,.8); background: rgba(10,9,7,.88); padding: 22px 24px; }
+.arch .node .t { font: 900 54px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 72; text-transform: uppercase; color: var(--ug-white); }
+.arch .node .s { font: 500 32px/1.3 'UG Mono', monospace; color: var(--ug-grey); margin-top: 10px; }
+.arch .node .s b { color: var(--ug-ocre); font-weight: 700; }
+.arch .node svg { display: block; margin-top: 16px; }
+.arch .wire4 { position: absolute; overflow: visible; pointer-events: none; }
+.arch .wire4 line { stroke: var(--ug-ocre); stroke-width: 6; }
+.arch .wire4 path { fill: var(--ug-ocre); }
+.arch .lk { position: absolute; width: 760px; height: 110px; }
+.arch .lk .port { position: absolute; left: 0; top: 0; font-size: 40px; }
+.arch .lk .portd { position: absolute; left: 0; top: 70px; font-size: 32px; }
+.arch .lk .when { position: absolute; right: 0; top: 6px; font: 600 30px/1 'UG Mono', monospace; color: rgba(236,230,214,.6); }
+.arch .lk .wire4 { left: 0; top: 50px; width: 760px; height: 12px; }
+.arch .lk .pk { position: absolute; top: 47px; width: 26px; height: 18px; background: #fff; opacity: 0; }
+.is-in .pk.r, .is-in.lk .pk.r { animation: v4-pk-r 1.2s steps(16) infinite; }
+.is-in .pk.l, .is-in.lk .pk.l { animation: v4-pk-l 1.2s steps(16) infinite; }
+@keyframes v4-pk-r { from { opacity: 1; left: 20px; } to { opacity: 1; left: 714px; } }
+@keyframes v4-pk-l { from { opacity: 1; left: 714px; } to { opacity: 1; left: 20px; } }
+html.v3-still .arch .pk { animation: none !important; opacity: 1; left: 360px; }
+.toolshot { position: absolute; background: #000; border: 3px solid rgba(235,162,58,.75); box-shadow: 0 26px 60px rgba(0,0,0,.6); }
+.toolshot img { display: block; width: 100%; height: auto; }
+.toolshot .cmd { position: absolute; left: 0; bottom: calc(100% + 10px); font: 700 30px/1 'UG Mono', monospace; color: var(--ug-ocre); white-space: nowrap; }
+.toolshot .cmd span { color: var(--ug-grey); font-weight: 500; }
+
+/* ── volet XBOX → VITA ── */
+.volet { position: absolute; left: 50%; top: 0; height: 600px; width: 800px; translate: -50% 0; overflow: hidden; background: #000;
+  outline: 4px solid rgba(236,230,214,.85); transition: width .8s cubic-bezier(.7,0,.25,1); }
+.volet .x { position: absolute; left: 50%; top: 0; height: 100%; width: auto; translate: -50% 0; }
+.volet .vw { position: absolute; left: 50%; top: 0; height: 100%; width: 1059px; translate: -50% 0;
+  clip-path: inset(0 100% 0 0); transition: clip-path .8s cubic-bezier(.7,0,.25,1); }
+.volet .vw img { display: block; height: 100%; width: 100%; }
+.volet .wb { position: absolute; top: 0; bottom: 0; left: 0; width: 10px; background: var(--ug-ocre); opacity: 0; transition: left .8s cubic-bezier(.7,0,.25,1); }
+#volet:has(.vo-go.is-in) .volet { width: 1059px; outline-color: var(--ug-ocre); }
+#volet:has(.vo-go.is-in) .volet .vw { clip-path: inset(0 0 0 0); }
+#volet:has(.vo-go.is-in) .volet .wb { left: calc(100% - 10px); opacity: 1; }
+.vo-cap { position: absolute; top: -64px; font: 800 42px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 40; text-transform: uppercase;
+  letter-spacing: .04em; white-space: nowrap; transition: opacity .2s; }
+.vo-cap small { font: 500 26px/1 'UG Mono', monospace; text-transform: none; letter-spacing: 0; color: var(--ug-grey); margin-left: 12px; }
+.vo-x { left: calc(50% - 400px); }
+.vo-v { left: calc(50% - 530px); opacity: 0; color: var(--ug-ocre); }
+#volet:has(.vo-go.is-in) .vo-x { opacity: 0; }
+#volet:has(.vo-go.is-in) .vo-v { opacity: 1; transition-delay: .6s; }
+.vo-leg { position: absolute; left: 50%; translate: -50% 0; top: 628px; white-space: nowrap; }
+
+/* ── respiration plein cadre ── */
+.breath { inset: 0; background: #000; }
+.breath video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.breath .vtag { right: 24px; bottom: 24px; font-size: 22px; }
+
+/* ── THUG2 : le skitch expliqué ── */
+.skitch { background: rgba(20,18,17,.94); padding: 30px 36px 26px; border-left: 10px solid var(--rz-orange); }
+.skitch p.h { font: 850 40px/1.18 'Archivo', sans-serif; font-stretch: 82%; color: var(--rz-paper); margin: 0; }
+.skitch p.h .o { color: var(--rz-orange); }
+.skitch svg { display: block; margin-top: 22px; overflow: visible; }
+.skitch svg text { font-family: 'Archivo', sans-serif; font-stretch: 82%; font-weight: 800; }
+.skitch .hash { font: 500 22px/1.3 'UG Mono', monospace; color: rgba(243,241,236,.6); margin-top: 16px; }
+.rule.belief small { margin-top: .4em; }
+
+/* ── 60 FPS ── */
+#soixante .note30 { font: 600 22px/1.2 'UG Mono', monospace; color: rgba(35,31,32,.72); letter-spacing: 0; }
+
+/* ── crédits ── */
+.cred { display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; row-gap: 26px; }
+.cred > div { border-top: 3px solid var(--rz-ink); padding-top: 14px; }
+.cred .nm { font: 700 60px/1 'Antonio', sans-serif; text-transform: uppercase; letter-spacing: .02em; color: var(--rz-ink); }
+.cred .nm .o { color: var(--rz-orange); }
+.cred .rl { font: 600 24px/1.25 'Archivo', sans-serif; font-stretch: 86%; color: rgba(35,31,32,.8); margin-top: 6px; }
+.cred-cc { font: 600 24px/1.35 'Archivo', sans-serif; font-stretch: 86%; color: var(--rz-ink); }
+.cred-cc b { font-weight: 850; }
+
+/* Cadre 16:9 net : bandes noires autour de la scène 1920×1080 (au lieu de la
+   couleur de la slide), et rien ne déborde de la slide dans les bandes. */
+html, body { background: #000 !important; }
+deck-root { background: #000 !important; }
+deck-root > * { overflow: clip !important; }

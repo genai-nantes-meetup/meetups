@@ -1,0 +1,318 @@
+/* ════════════════════════════════════════════════════════════════
+   thug-riso · grammaire du zine (au-dessus des jetons de thug-riso.css)
+   Source : bible-details.md du trailer THUG2 (§2 textures, §3 couleur,
+   §4 typo, §5 mise en page). Canevas : 1080 de haut, 1680 à 2560 de large
+   (thug-kit.js) : tout ce qui est horizontal se place en %.
+
+   Pièces :
+     .tr            slide papier (grain #F3F1EC)
+     .tr-ink        slide noire (encre #231F20)
+     .tr-torn       bords de papier déchirés noirs, haut et bas
+     .tr-band       calque de bande ; .tr-strip = bande orange usée, inclinée, titre posé dessus
+     .tr-stencil    titre au pochoir (Antonio 700, ombre dure décalée de 1,7 %)
+     .tr-label      voix « avis officiel » (Archivo wdth 82, wght 850, capitales)
+     .tr-stamp      tampon autocollant (ellipse blanche, anneau rouge, filet sombre)
+     .tr-warn       carte WARNING centrée dans un cadre blanc
+     .tr-cells      cellules orange en bordure, jamais derrière le texte
+     .tr-shot       capture collée, liseré papier constant, étiquette datée
+   Mouvement : coupes sèches ; .tr-flash = flash blanc d'une image ;
+   la bande arrive en volet de 8 images. Pas de rebond, pas de tremblement.
+   ════════════════════════════════════════════════════════════════ */
+
+:root {
+  --tr-ink: #231f20;
+  --tr-orange: #ee7000;
+  --tr-tint: #f4b871;        /* même encre orange à ~50 % (teinte E3 mesurée) */
+  --tr-paper: #f3f1ec;
+  --tr-white: #ffffff;
+  --tr-red: #da4729;         /* signal seulement */
+  --tr-shadow: rgba(122, 52, 4, 0.55);   /* ombre dure « multipliée » : brune sur l'orange, pas du noir pur */
+  --tr-left: 12%;            /* bloc de texte aligné à gauche à 12 % */
+  --tr-frame: 1080px;
+  --tr-drop: 18px;           /* ombre dure : 1,7 % du cadre */
+  /* textures : celles de deck/assets (MANIFEST.md) ; replis générés dans theme/img (tools/textures.py) */
+  --tr-img-paper: url('../assets/papier.png');
+  --tr-img-wear: url('img/wear-band.png');
+  --tr-img-wear-type: url('img/wear-type.png');
+  --tr-img-torn-top: url('../assets/bord_dechire_haut.png');
+  --tr-img-torn-bottom: url('../assets/bord_dechire_bas.png');
+
+  --deck-root-bg: var(--tr-ink);
+  --deck-root-progress-height: 0px;
+  --deck-root-counter-color: transparent;
+  --deck-root-nav-color: var(--tr-ink);
+  --deck-root-dot-bg: transparent;
+  --deck-root-dot-active-bg: transparent;
+  --rik-slide-padding-x: 0px;
+  --rik-slide-padding-y: 0px;
+}
+
+/* ── Slides ───────────────────────────────────────────────────── */
+deck-root > .tr {
+  background:
+    var(--tr-edges, linear-gradient(transparent, transparent)),
+    url('../assets/papier.png') center / cover no-repeat,
+    var(--tr-paper);
+  color: var(--tr-ink);
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 82%;
+}
+deck-root > .tr.tr-ink { background: var(--tr-edges, linear-gradient(transparent, transparent)), var(--tr-ink); color: var(--tr-paper); }
+deck-root > .tr-torn {
+  --tr-edges:
+    var(--tr-img-torn-top) center top / 100% auto no-repeat,
+    var(--tr-img-torn-bottom) center bottom / 100% auto no-repeat;
+}
+/* tout ce qui est posé sur la slide l'est en absolu, par rapport à la slide */
+deck-root > .tr > :not(deck-notes) { position: absolute; }
+
+/* ── Voix typographiques ──────────────────────────────────────── */
+.tr-stencil {
+  font-family: 'Antonio', 'Archivo', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;          /* +0,05 cap d'approche */
+  line-height: 0.92;
+  color: var(--tr-ink);
+  text-shadow: none;               /* sur le papier : pas d'ombre (elle se lit comme un fantôme gris) */
+  border: 0;
+  display: block;
+  /* l'usure porte sur les formes (lettres), pas sur un voile posé partout */
+  padding: 0 calc(var(--tr-drop) + 6px) calc(var(--tr-drop) + 6px) 0;
+  -webkit-mask: var(--tr-img-wear-type) var(--mx, 0px) var(--my, 0px) / 4.2em auto repeat;
+          mask: var(--tr-img-wear-type) var(--mx, 0px) var(--my, 0px) / 4.2em auto repeat;
+  margin: 0;
+  white-space: nowrap;
+}
+.tr-label {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 850;
+  font-stretch: 82%;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0;
+}
+.tr-avis {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 850;
+  font-stretch: 82%;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* ── Bande orange usée, inclinée, titre posé dessus ───────────── */
+/* .tr-band est un calque plein cadre qui contient la bande (sans déborder de la slide :
+   contain: paint coupe le débord de la bande inclinée) ; .tr-strip est la bande elle-même. */
+deck-root > .tr > .tr-band { inset: 0; contain: paint; z-index: 1; pointer-events: none; }
+.tr-strip {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: var(--y, 60%);
+  height: var(--h, 230px);
+  transform: rotate(var(--rot, -3deg));
+  transform-origin: 30% 50%;
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--tr-left) + 4%);
+}
+.tr-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tr-orange);
+  -webkit-mask: var(--tr-img-wear) var(--wx, 0px) 0 / auto 100% repeat-x;
+          mask: var(--tr-img-wear) var(--wx, 0px) 0 / auto 100% repeat-x;
+}
+.tr-strip > .tr-stencil { font-size: var(--fs, 200px); margin-top: calc(var(--tr-drop) + 6px); text-shadow: var(--tr-drop) var(--tr-drop) 0 var(--tr-shadow); }
+.tr-band--right .tr-strip { justify-content: flex-end; padding-left: 0; padding-right: calc(8% + 4%); }
+
+/* volet de bande en 8 images (≈ 133 ms à 60 i/s), puis le titre tombe d'un coup */
+@keyframes tr-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tr-pop { from { opacity: 0; } to { opacity: 1; } }
+deck-root > [active] .tr-strip::before { animation: tr-wipe 134ms steps(8, end) 60ms both; }
+deck-root > [active] .tr-strip > * { animation: tr-pop 1ms linear 200ms both; }
+/* tampon plaqué : arrive en 2 images, légèrement plus grand puis à sa taille, sans rebond */
+@keyframes tr-slap { 0% { opacity: 0; scale: 1.18; } 1% { opacity: 1; scale: 1.18; } 100% { opacity: 1; scale: 1; } }
+deck-root > [active] .tr-slap { animation: tr-slap 60ms steps(2, end) var(--slap-delay, 420ms) both; }
+
+/* ── Tampon autocollant ───────────────────────────────────────── */
+.tr-stamp {
+  --w: 460px;
+  width: var(--w);
+  height: calc(var(--w) * 0.54);
+  border-radius: 50%;
+  background: url('../assets/tampon_vide_0deg.png') center / 100% 100% no-repeat;
+  transform: rotate(var(--rot, -13deg));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--tr-ink);
+  font-family: 'Antonio', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  font-size: calc(var(--w) * 0.15);
+  z-index: 3;
+}
+.tr-stamp small {
+  display: block;
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 82%;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  font-size: max(24px, calc(var(--w) * 0.05));
+  margin-top: 0.5em;
+}
+
+/* ── Cellules orange en bordure (grille E3, 10 % de la largeur) ── */
+.tr-cells {
+  display: grid;
+  --cell: min(150px, calc(var(--deck-canvas-w, 1920) * 0.085px));
+  grid-auto-rows: var(--cell);
+  grid-template-columns: repeat(var(--cols, 1), var(--cell));
+  z-index: 0;
+}
+.tr-cells > i { display: block; }
+.tr-cells > i.f { background: var(--tr-orange); }
+.tr-cells > i.t { background: var(--tr-tint); }
+.tr-cells > i.k { background: var(--tr-ink); }
+.tr-cells--right { right: 0; top: 0; }
+.tr-cells--top { top: 0; }
+
+/* ── Carte WARNING ────────────────────────────────────────────── */
+.tr-warn {
+  inset: 7% 5%;
+  border: 20px solid var(--tr-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 26px;
+  color: var(--tr-paper);
+  padding: 30px 6%;
+}
+.tr-warn > h1 {
+  margin-bottom: 40px !important;
+  font-family: 'Antonio', sans-serif;
+  font-weight: 700;
+  font-size: 172px;
+  line-height: 0.9;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tr-red);
+  -webkit-text-stroke: 14px var(--tr-white);
+  paint-order: stroke fill;
+  margin: 0 0 8px;
+}
+.tr-warn ol { list-style: none; display: grid; gap: 22px; margin: 0; padding: 0; }
+.tr-warn li b { display: block; font-size: 50px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 850; }
+.tr-warn li span { display: block; font-size: 32px; font-weight: 600; letter-spacing: 0.02em; color: rgba(243, 241, 236, 0.78); margin-top: 6px; }
+.tr-warn .tr-sanction { font-size: 38px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--tr-orange); margin-top: 14px; }
+
+/* ── Captures collées ─────────────────────────────────────────── */
+.tr-shot { margin: 0; padding: 12px; position: relative; z-index: 2; }
+.tr-shot > .tr-paste { position: relative; display: flex; flex-direction: column; align-items: flex-start; transform: rotate(var(--r, 0deg)); margin-top: var(--dy, 0px); }
+.tr-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: var(--pos, center);
+  border: 9px solid var(--tr-paper);   /* liseré constant, couleur papier, sans ombre */
+  background: var(--tr-ink);
+}
+.tr-shot figcaption {
+  position: relative;
+  display: inline-block;
+  margin: -34px 0 0 0;
+  background: var(--tr-ink);
+  color: var(--tr-paper);
+  padding: 8px 16px 7px;
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 82%;
+  font-weight: 850;
+  font-size: 25px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.tr-shot figcaption em { font-style: normal; color: var(--tr-orange); margin-right: 0.5em; }
+
+/* ── Compositions du deck (une par gabarit de slide) ─────────── */
+/* Couverture : image à droite, étiquette au-dessus de la bande, sous-titre dessous */
+.tr-mast { left: var(--tr-left); top: 128px; font-size: 28px; }
+.tr-cover-img { right: 2%; top: 150px; height: 520px; width: auto; mix-blend-mode: multiply; z-index: 0; animation: tr-drift 14s linear both; }
+.tr-cover-kicker { left: var(--tr-left); top: calc(55% - 96px); font-size: 76px; letter-spacing: 0.1em; z-index: 2; background: var(--tr-paper); padding: 4px 14px 2px; margin-left: -14px; }
+.tr-cover-sub { left: var(--tr-left); top: calc(55% + 290px); font-size: 44px; line-height: 1.12; z-index: 2; }
+
+/* Titre de slide au pochoir, en haut à gauche, sur le papier */
+.tr-title { left: var(--tr-left); top: 120px; font-size: 118px; }
+
+/* Tableau Xbox / Vita */
+.tr-table {
+  left: var(--tr-left); right: 16%; top: 420px;
+  display: grid; grid-template-columns: minmax(150px, 0.45fr) 1fr 1fr; align-items: start;
+}
+.tr-table > * { margin: 0; padding: 22px 0 20px; border-top: 6px solid var(--tr-ink); }
+.tr-table > :nth-child(-n+3) { border-top: 0; padding-top: 0; }
+.tr-th b { display: block; font-family: 'Antonio', sans-serif; font-weight: 700; font-size: 76px; line-height: 0.9; letter-spacing: 0.05em; text-transform: uppercase; }
+.tr-th small { display: block; font-family: 'Archivo', sans-serif; font-stretch: 82%; font-weight: 850; font-size: 30px; letter-spacing: 0.12em; margin-top: 8px; }
+.tr-rh { font-size: 32px; padding-top: 34px; }
+.tr-td { position: relative; }
+.tr-td b { display: block; font-size: 58px; font-weight: 850; line-height: 1; }
+.tr-td small { display: block; font-size: 32px; font-weight: 600; margin-top: 6px; }
+.tr-td--stamp .tr-stamp { position: absolute; left: 52%; top: -70px; --w: 400px; }
+
+/* Grand chiffre */
+.tr-big-kicker { left: var(--tr-left); top: 120px; font-size: 44px; }
+.tr-big { left: calc(var(--tr-left) - 10px); top: 180px; font-size: 470px; line-height: 0.86; letter-spacing: 0.02em; z-index: 0; }
+
+/* Frise de captures */
+.tr-title--frise { top: 108px; font-size: 104px; }
+.tr-band--bare { z-index: 0; }
+.tr-band--ink .tr-strip::before { background: var(--tr-ink); }
+.tr-frise {
+  left: 50%; transform: translateX(-50%); width: min(90%, 1640px); top: 290px; bottom: 96px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr;
+  gap: 40px 3.2%; align-items: center; z-index: 2;
+}
+.tr-frise .tr-shot img { max-height: 300px; }
+.tr-shot img.tr-contain { object-fit: contain; background: var(--tr-paper); padding: 10px 0 0; }
+
+/* Citation plein cadre */
+.tr-quote { left: var(--tr-left); right: 20%; top: 50%; transform: translateY(-50%); margin: 0; }
+.tr-quote-mark { display: block; font-family: 'Antonio', sans-serif; font-weight: 700; font-size: 300px; line-height: 0.62; color: var(--tr-orange); margin-left: -10px; }
+.tr-quote p { font-size: 96px; line-height: 1.02; letter-spacing: -0.005em; }
+.tr-quote u { text-decoration: underline; text-decoration-color: var(--tr-orange); text-decoration-thickness: 0.13em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+.tr-quote footer { margin-top: 48px; font-size: 32px; }
+
+/* Grand chiffre en tampon */
+.tr-stamp--hero { left: 50%; top: 110px; margin-left: calc(var(--w) * -0.5); font-size: 228px; letter-spacing: 0.03em; padding-top: 10px; }
+.tr-stamp--hero small { font-size: 46px; margin-top: 0.3em; }
+
+/* ── Mouvement ────────────────────────────────────────────────── */
+/* coupe sèche : la slide entrante est là tout de suite, la sortante disparaît */
+deck-root > .rk-enter-slide, deck-root > .rk-enter-slide-right { animation: none !important; transform: none !important; }
+deck-root > .rk-leaving { display: none !important; }
+/* flash blanc d'une image à l'arrivée */
+@keyframes tr-flash { 0%, 45% { filter: brightness(0) invert(1); } 46%, 100% { filter: none; } }
+deck-root > .tr-flash.rk-enter-slide { animation: tr-flash 40ms linear both !important; }
+/* dérive lente admise (couverture) */
+@keyframes tr-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-14px, -6px, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  deck-root > [active] .tr-strip::before, deck-root > [active] .tr-strip > *, deck-root > [active] .tr-drift { animation: none !important; }
+}
+@media print {
+  deck-root > .tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

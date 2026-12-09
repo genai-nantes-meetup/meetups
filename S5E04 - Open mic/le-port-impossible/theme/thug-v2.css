@@ -1,0 +1,236 @@
+/* ════════════════════════════════════════════════════════════════
+   thug-v2 · deck test v2 « Le port impossible »
+   Deux grammaires, comme le trailer E3 change de typo pour raconter la rupture :
+
+   .ug   grammaire THUG1 (trailer grunge-03) · actes 0 à 4
+         noir charbon, soleil ocre tramé, pochoir blanc rongé (Big Shoulders Stencil)
+         posé sur des étiquettes de papier noir déchiré, mots en ocre, étoile rouge,
+         mots fantômes géants, ancienne voix des « règles » en italique gras (Kanit).
+   .rz   grammaire THUG2 (trailer thug2-tour) · acte 5
+         papier crème, noir grunge, orange riso #EE7000, titres Antonio rongés,
+         avis officiel Archivo espacé, cellules orange en bordure, mains riso.
+
+   Règles : les captures du port gardent leurs couleurs d'origine (jamais de riso ni de trame
+   dessus). Aucun logo de marque, aucune police du jeu. Mouvement : coupes sèches, flash blanc
+   d'une image, tampons plaqués, verre qui casse à la bascule ; dérive lente admise ;
+   jamais de rebond ni de tremblement permanent.
+   Canevas : 1080 de haut, 1680 à 2560 de large (thug-kit.js) : l'horizontal se place en %.
+   ════════════════════════════════════════════════════════════════ */
+
+@font-face { font-family: 'UG Stencil'; src: url('./fonts/BigShouldersStencil.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'UG Rule'; src: url('./fonts/Kanit-BlackItalic.ttf') format('truetype'); font-weight: 900; font-style: italic; font-display: block; }
+
+:root {
+  --ug-black: #15130f;
+  --ug-white: #ece6d6;
+  --ug-ocre: #eba23a;
+  --ug-red: #cf3a26;
+  --rz-ink: #231f20;
+  --rz-orange: #ee7000;
+  --rz-paper: #f3f1ec;
+  --rz-red: #da4729;
+  /* --wear-m / --wear-f / --wear-l : masques d'usure en data URI, dans thug-v2-usure.css */
+
+  --deck-root-bg: #000;
+  --deck-root-progress-height: 0px;
+  --deck-root-counter-color: transparent;
+  --deck-root-dot-bg: transparent;
+  --deck-root-dot-active-bg: transparent;
+  --rik-slide-padding-x: 0px;
+  --rik-slide-padding-y: 0px;
+}
+
+/* ── Slides ───────────────────────────────────────────────────── */
+/* contain: paint coupe ce qui déborde (mots fantômes, Vita en bord de cadre) sans faire de la slide un conteneur à défilement */
+deck-root > .ug, deck-root > .rz { overflow: visible; contain: paint; }
+deck-root > .ug > :not(deck-notes), deck-root > .rz > :not(deck-notes) { position: absolute; }
+
+deck-root > .ug { background: var(--ug-black) url('../assets/v2/tex/bg_charcoal.jpg') center / cover; color: var(--ug-white); }
+deck-root > .ug.ug-sun { background: #d98a1c url('../assets/v2/tex/soleil_droite.jpg') center / cover; }
+deck-root > .ug.ug-sun-c { background: #d98a1c url('../assets/v2/tex/soleil_centre.jpg') center / cover; }
+deck-root > .ug.ug-paper { background: #e9e3d4 url('../assets/v2/tex/bg_paper.jpg') center / cover; color: var(--ug-black); }
+
+/* trame de points sur le charbon (cartes « NATIVE ON PS VITA », « COMBO ») */
+.ug-dots { inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(236,230,214,.11) 0 3px, transparent 3.6px) 0 0 / 24px 24px;
+  -webkit-mask: var(--wear-l) center / cover; mask: var(--wear-l) center / cover; mask-mode: luminance; }
+/* film : fines rayures verticales immobiles, grain */
+.ug-film { inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .5;
+  background:
+    linear-gradient(90deg, transparent calc(61% - 1px), rgba(255,255,255,.22) 61%, transparent calc(61% + 1px)),
+    linear-gradient(90deg, transparent calc(17% - 1px), rgba(255,255,255,.10) 17%, transparent calc(17% + 1px)); }
+.ug-sun .ug-film { mix-blend-mode: multiply; opacity: .35;
+  background: linear-gradient(90deg, transparent calc(81% - 1px), rgba(60,25,0,.8) 81%, transparent calc(81% + 1px)); }
+
+/* ── Mots fantômes géants ─────────────────────────────────────── */
+.ug-ghost { font-family: 'UG Stencil', sans-serif; font-weight: 900; font-variation-settings: 'opsz' 72;
+  text-transform: uppercase; line-height: .82; white-space: nowrap; letter-spacing: -.01em;
+  color: rgba(236,230,214,.095); font-size: var(--fs, 520px); pointer-events: none; }
+.ug-sun .ug-ghost, .ug-sun-c .ug-ghost { color: rgba(110,48,0,.16); }
+.ug-paper .ug-ghost { color: rgba(30,24,16,.07); }
+
+/* ── Pochoir rongé ────────────────────────────────────────────── */
+.st { font-family: 'UG Stencil', sans-serif; font-weight: 900; font-variation-settings: 'opsz' 72;
+  text-transform: uppercase; line-height: .86; letter-spacing: .005em; white-space: nowrap;
+  font-size: var(--fs, 160px); color: var(--ug-white); display: block; margin: 0;
+  -webkit-mask: var(--wear-m) var(--mx, 0px) var(--my, 0px) / var(--ms, 640px) auto repeat, var(--wear-f) 0 0 / 700px auto repeat;
+  -webkit-mask-composite: source-in;
+  mask: var(--wear-m) var(--mx, 0px) var(--my, 0px) / var(--ms, 640px) auto repeat luminance, var(--wear-f) 0 0 / 700px auto repeat luminance;
+  mask-composite: intersect; }
+.st.o, .st .o { color: var(--ug-ocre); }
+/* double tirage : contour ocre décalé derrière le pochoir blanc (carte REBUILT) */
+.dbl { position: relative; }
+.dbl::before { content: attr(data-t); position: absolute; left: 0; top: 0; color: transparent; -webkit-text-stroke: .018em var(--ug-ocre);
+  translate: .035em -.025em; z-index: -1; }
+.dbl-wrap { isolation: isolate; }
+.st.k { color: var(--ug-black); }
+
+/* étiquette de papier noir déchiré, à la taille de la ligne (barres cuites du trailer grunge-03).
+   La barre déborde du texte : le PNG a des marges et des traînées, on l'étire au-delà de la boîte. */
+.lab { display: block; width: max-content; position: relative; padding: var(--py, .2em) var(--px, .5em) var(--pyb, .24em);
+  background: url('../assets/v2/el/c01_t1_bar.png') center / var(--bs, 116% 142%) no-repeat;
+  transform: rotate(var(--rot, 0deg)); margin-left: var(--ml, 0px); }
+.lab > .st { font-size: var(--fs, 160px); }
+.lab.b1 { background-image: url('../assets/v2/el/c01_t1_bar.png'); } .lab.ocre.b1 { background-image: url('../assets/v2/el/ocre_c01_t1_bar.png'); }
+.lab.b2 { background-image: url('../assets/v2/el/c01_t2_bar.png'); } .lab.ocre.b2 { background-image: url('../assets/v2/el/ocre_c01_t2_bar.png'); }
+.lab.b3 { background-image: url('../assets/v2/el/c05_t1_bar.png'); } .lab.ocre.b3 { background-image: url('../assets/v2/el/ocre_c05_t1_bar.png'); }
+.lab.b4 { background-image: url('../assets/v2/el/c05_t2_bar.png'); } .lab.ocre.b4 { background-image: url('../assets/v2/el/ocre_c05_t2_bar.png'); }
+.lab.b5 { background-image: url('../assets/v2/el/c05_t3_bar.png'); } .lab.ocre.b5 { background-image: url('../assets/v2/el/ocre_c05_t3_bar.png'); }
+.lab.b6 { background-image: url('../assets/v2/el/c06_t1_bar.png'); } .lab.ocre.b6 { background-image: url('../assets/v2/el/ocre_c06_t1_bar.png'); }
+.lab.b7 { background-image: url('../assets/v2/el/c06_t2_bar.png'); } .lab.ocre.b7 { background-image: url('../assets/v2/el/ocre_c06_t2_bar.png'); }
+.lab.b8 { background-image: url('../assets/v2/el/c06_t3_bar.png'); } .lab.ocre.b8 { background-image: url('../assets/v2/el/ocre_c06_t3_bar.png'); }
+.lab.b9 { background-image: url('../assets/v2/el/c08_t1_bar.png'); } .lab.ocre.b9 { background-image: url('../assets/v2/el/ocre_c08_t1_bar.png'); }
+.lab.b10 { background-image: url('../assets/v2/el/c08_t2_bar.png'); } .lab.ocre.b10 { background-image: url('../assets/v2/el/ocre_c08_t2_bar.png'); }
+.lab.b11 { background-image: url('../assets/v2/el/c08_t3_bar.png'); } .lab.ocre.b11 { background-image: url('../assets/v2/el/ocre_c08_t3_bar.png'); }
+
+/* masse noire déchirée (carte REBUILT, ONE MORE TRY) */
+.ug-mass { background: url('../assets/v2/el/c11_mass.png') center / 100% 100% no-repeat; }
+.ug-mass.m2 { background-image: url('../assets/v2/el/c09_mass.png'); }
+
+/* voix « petite » : Big Shoulders 800, capitales, sur barre fine (« YOUR THUMBS. YOUR LINES. ») */
+.ug-small { font-family: 'UG Stencil', sans-serif; font-weight: 800; font-variation-settings: 'opsz' 28; text-transform: uppercase;
+  letter-spacing: .04em; font-size: var(--fs, 44px); line-height: 1; color: var(--ug-white); white-space: nowrap; margin: 0; }
+.ug-small .o { color: var(--ug-ocre); }
+
+/* ancienne voix : les « règles », italique gras (RULE#5 PLAY AT HOME) */
+.rule { font-family: 'UG Rule', sans-serif; font-weight: 900; font-style: italic; line-height: .98; letter-spacing: -.01em;
+  color: var(--ug-white); margin: 0; white-space: nowrap; font-size: var(--fs, 96px); }
+.rule .n { color: var(--ug-ocre); display: block; font-size: .62em; margin-bottom: .04em; }
+.rule small { display: block; font-family: 'UG Stencil', sans-serif; font-style: normal; font-weight: 700; font-variation-settings: 'opsz' 28;
+  text-transform: uppercase; letter-spacing: .05em; font-size: .44em; color: rgba(236,230,214,.62); margin-top: .22em; }
+
+/* étoile rouge */
+.ug-star { width: var(--s, 70px); aspect-ratio: 1; background: url('../assets/v2/el/c01_star.png') center / contain no-repeat; transform: rotate(var(--r, 12deg)); }
+.ug-star.s2 { background-image: url('../assets/v2/el/c07_star.png'); }
+/* trait de pinceau blanc sous un titre */
+.ug-brush { height: var(--h, 46px); background: url('../assets/v2/el/c12_lines.png') center / 100% 100% no-repeat; }
+
+/* capture collée : vraie image du port, couleurs d'origine, bord blanc, ombre douce */
+.ug-paste { background: #ece6d6; padding: var(--b, 12px); transform: rotate(var(--r, 0deg)); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+.ug-paste img { display: block; width: 100%; height: auto; }
+.ug-paste .tag { position: absolute; left: -14px; bottom: -26px; }
+
+/* Vita 3D (rendu three.js du modèle CC BY, capture du port à l'écran) */
+.ug-vita { filter: drop-shadow(0 30px 34px rgba(40,14,0,.55)); }
+.ug-vita img { display: block; width: 100%; height: auto; }
+
+/* ── Grammaire THUG2 ──────────────────────────────────────────── */
+deck-root > .rz { background: var(--rz-paper) url('../assets/papier.png') center / cover; color: var(--rz-ink); font-family: 'Archivo', sans-serif; font-stretch: 82%; }
+deck-root > .rz.rz-noir { background: var(--rz-ink) url('../assets/v2/tex/noir_grunge.jpg') center / cover; color: var(--rz-paper); }
+.rz-torn-t { top: 0; left: 0; right: 0; height: 150px; background: url('../assets/bord_dechire_haut.png') center top / 100% auto no-repeat; pointer-events: none; }
+.rz-torn-b { bottom: 0; left: 0; right: 0; height: 150px; background: url('../assets/bord_dechire_bas.png') center bottom / 100% auto no-repeat; pointer-events: none; }
+.rz-t { font-family: 'Antonio', sans-serif; font-weight: 700; text-transform: uppercase; line-height: .9; letter-spacing: .03em; white-space: nowrap;
+  font-size: var(--fs, 200px); color: var(--rz-orange); margin: 0;
+  -webkit-mask: var(--wear-m) var(--mx, 0px) var(--my, 0px) / var(--ms, 560px) auto repeat, var(--wear-f) 0 0 / 600px auto repeat; -webkit-mask-composite: source-in;
+  mask: var(--wear-m) var(--mx, 0px) var(--my, 0px) / var(--ms, 560px) auto repeat luminance, var(--wear-f) 0 0 / 420px auto repeat luminance, var(--wear-l) 40% 30% / 1100px auto repeat luminance;
+  mask-composite: intersect; }
+.rz-t.k { color: var(--rz-ink); }
+.rz-t.p { color: var(--rz-paper); }
+.rz-avis { font-family: 'Archivo', sans-serif; font-weight: 850; font-stretch: 82%; text-transform: uppercase; letter-spacing: .14em;
+  font-size: var(--fs, 40px); line-height: 1.1; margin: 0; white-space: nowrap; }
+.rz-avis .o { color: var(--rz-orange); }
+.rz-rule { height: 6px; background: var(--rz-ink); }
+.rz-cells { display: grid; gap: 0; width: var(--cell, 120px); right: 0; }
+.rz-cells i { display: block; aspect-ratio: 1; }
+.rz-cells i.f { background: var(--rz-orange); -webkit-mask: var(--wear-l) center / 600px auto; mask: var(--wear-l) center / 600px auto luminance; }
+.rz-cells i.t { background: #f4b871; }
+.rz-band { background: url('../assets/bande_orange_3.png') center / 100% 100% no-repeat; display: flex; align-items: center; }
+.rz-stamp { width: var(--w, 520px); aspect-ratio: 1106 / 600; background: url('../assets/tampon_vide_0deg.png') center / contain no-repeat;
+  display: grid; place-items: center; text-align: center; transform: rotate(var(--rot, -11deg)); }
+.rz-stamp b { font-family: 'Antonio', sans-serif; font-weight: 700; text-transform: uppercase; color: var(--rz-ink); line-height: .92;
+  font-size: var(--fs, 76px); letter-spacing: .02em; }
+.rz-stamp b small { display: block; font-family: 'Archivo', sans-serif; font-weight: 850; font-stretch: 82%; letter-spacing: .14em; font-size: .3em; margin-top: .25em; }
+.rz-shot { background: #fbfaf7; padding: 14px; transform: rotate(var(--r, 0deg)); }
+.rz-shot img { display: block; width: 100%; height: auto; }
+.rz-tape { position: absolute; width: 150px; height: 44px; background: rgba(243,236,214,.72); transform: rotate(var(--r, -8deg)); box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+
+/* ardoise noire (checklist du trailer) */
+.rz-slate { background: var(--rz-ink) url('../assets/v2/tex/noir_grunge.jpg') center / cover; padding: 70px 80px; }
+.rz-slate::after { content: ''; position: absolute; inset: 26px; border: 8px solid var(--rz-paper); pointer-events: none;
+  -webkit-mask: var(--wear-m) 0 0 / 700px auto; mask: var(--wear-m) 0 0 / 700px auto luminance; }
+.rz-check { display: grid; grid-template-columns: 74px 1fr; column-gap: 32px; align-items: center; margin: 0 0 36px; }
+.rz-check:last-child { margin-bottom: 0; }
+.rz-box { width: 64px; height: 64px; border: 7px solid var(--rz-paper); position: relative; box-sizing: border-box; }
+.rz-box.ok::after { content: ''; position: absolute; left: 6px; top: -14px; width: 46px; height: 24px; border-left: 11px solid var(--rz-orange); border-bottom: 11px solid var(--rz-orange); transform: rotate(-48deg); transform-origin: 0 100%; top: 18px; }
+.rz-check .rz-t { font-size: 84px; color: var(--rz-paper); }
+.rz-check .rz-avis { font-size: 28px; color: rgba(243,241,236,.7); margin-top: 8px; letter-spacing: .12em; }
+
+/* compteur à volets (images du trailer THUG2, 35 volets, se pose sur 60) */
+.rz-counter { width: var(--w, 560px); aspect-ratio: 504 / 468; background: url('../assets/v2/el/compteur_bande.jpg') 0 100% / 100% 3500% no-repeat; }
+deck-root > [active] .rz-counter { animation: rz-roll 1.15s steps(34, end) .25s both; }
+@keyframes rz-roll { from { background-position: 0 0; } to { background-position: 0 100%; } }
+
+/* mains riso qui tiennent la Vita ; l'écran reçoit une vraie capture en couleurs d'origine */
+.rz-hands { width: var(--w, 1100px); aspect-ratio: 1919 / 1080; }
+.rz-hands .scr { position: absolute; left: 28.71%; top: 19.91%; width: 42.47%; height: 43.70%; overflow: hidden; background: #000; }
+.rz-hands .scr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rz-hands .riso { position: absolute; inset: 0; background: url('../assets/v2/el/mains_vita_riso.png') center / 100% 100% no-repeat; }
+
+/* ── Mouvement ────────────────────────────────────────────────── */
+/* flash blanc d'une image à l'arrivée d'une slide */
+deck-root > .flash::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 50; }
+deck-root > .flash[active]::after { animation: v2-flash 70ms steps(1, end) both; }
+@keyframes v2-flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* coup de zoom arrière sec à l'arrivée (5 images, aucun rebond) */
+deck-root > [active] .slam { animation: v2-slam 90ms cubic-bezier(.1,.7,.2,1) var(--d, 0ms) both; }
+@keyframes v2-slam { from { scale: 1.35; opacity: 0; } 20% { opacity: 1; } to { scale: 1; opacity: 1; } }
+/* étiquette posée en volet de 8 images */
+deck-root > [active] .wipe { animation: v2-wipe 130ms steps(8, end) var(--d, 0ms) both; }
+@keyframes v2-wipe { from { clip-path: inset(-20% 100% -20% -10%); } to { clip-path: inset(-20% -10% -20% -10%); } }
+/* dérive lente pendant la tenue (fond ou objet entier, jamais le texte seul) */
+deck-root > [active] .drift { animation: v2-drift 14s linear both; }
+@keyframes v2-drift { from { translate: 0 0; } to { translate: var(--dx, -18px) var(--dy, -8px); } }
+deck-root > [active] .push { animation: v2-push 12s linear both; }
+@keyframes v2-push { from { scale: 1; } to { scale: 1.035; } }
+/* révélations au clic : thug-v2.js pose .is-in quand click-stages rend l'élément visible */
+.is-in .slap, .slap.is-in { animation: v2-slap 70ms steps(2, end) var(--d, 0ms) both; }
+@keyframes v2-slap { 0% { scale: 1.22; opacity: 0; } 1% { opacity: 1; } 100% { scale: 1; opacity: 1; } }
+.is-in.cut-in, .is-in .cut-in { animation: v2-cut 1ms linear var(--d, 0ms) both; }
+@keyframes v2-cut { from { opacity: 0; } to { opacity: 1; } }
+
+/* bascule : vitre fêlée, flash, puis la page THUG2 tombe en coupe */
+.crack { inset: 0; pointer-events: none; opacity: 0; z-index: 30; }
+.crack .a { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: 2000px; aspect-ratio: 1; translate: -50% -50%;
+  background: url('../assets/v2/el/crack_add.jpg') center / contain no-repeat; mix-blend-mode: screen; }
+.crack .b { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: 2600px; aspect-ratio: 1; translate: -50% -50%;
+  background: url('../assets/v2/el/crack_alpha.png') center / contain no-repeat; opacity: .9; }
+.is-in .crack, .crack.is-in { animation: v2-crack 620ms steps(1, end) both; }
+@keyframes v2-crack { 0% { opacity: 0; } 4% { opacity: 1; } 70% { opacity: 1; } 71%, 100% { opacity: 0; } }
+.is-in .whiteout { animation: v2-white 620ms steps(1, end) both; }
+.whiteout { inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 40; }
+@keyframes v2-white { 0%, 3% { opacity: 0; } 4%, 9% { opacity: 1; } 10%, 66% { opacity: 0; } 67%, 72% { opacity: 1; } 73%, 100% { opacity: 0; } }
+.after-crack { opacity: 0; visibility: hidden; }
+.is-in .after-crack { animation: v2-cut-v 1ms linear 430ms both; }
+@keyframes v2-cut-v { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+/* l'ancienne règle disparaît sous la page THUG2 (la vitre l'a cassée) */
+.is-in ~ .old-rule { animation: v2-gone 1ms linear 430ms both; }
+@keyframes v2-gone { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  deck-root > [active] * , .is-in, .is-in * { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
+
+/* scotch sur les captures collées (carte COMBO) */
+.ug-paste::before { content: ''; position: absolute; left: 50%; top: -22px; width: 34%; height: 44px; translate: -50% 0; rotate: -3deg;
+  background: rgba(214,198,150,.78); box-shadow: 0 1px 2px rgba(0,0,0,.25); z-index: 2; }
+.lab.ocre { --bs: 104% 110%; }

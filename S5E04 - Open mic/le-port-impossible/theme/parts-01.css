@@ -1,0 +1,297 @@
+/* ════════════════════════════════════════════════════════════════
+   parts-01 · fragment 01 (actes 0 à 2) du deck « Le port impossible »
+   Se charge après thug-v4.css. Grammaire THUG1 : charbon, ocre, soleil tramé, étiquettes déchirées.
+   Revue design (déc.) : la matière du trailer grunge-03 revient. Soleil ocre une slide sur trois,
+   plaques et masses déchirées géantes, tampons rouges, vitre fendue, vraie Vita et vrai gameplay.
+   Toutes les classes nouvelles sont préfixées p01-.
+   ════════════════════════════════════════════════════════════════ */
+
+:root { --p01-red: #c8321e; }
+
+/* ── outils communs ─────────────────────────────────────────────── */
+/* boucle de gameplay tramée en fond : couleurs d'origine, très atténuée, trame de points sombres par-dessus */
+.p01-bgvid { inset: 0; z-index: 0; overflow: hidden; opacity: var(--o, .2); pointer-events: none; }
+.p01-bgvid video { width: 100%; height: 128%; object-fit: cover; object-position: 50% 0; display: block; }
+.p01-bgvid::after { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(11,10,8,.9) 0 2.4px, transparent 3px) 0 0 / 8px 8px; }
+
+/* tampon rouge encré : cadre rongé + pochoir rouge ; plaqué au clic */
+.p01-stamp { position: absolute; --c: var(--p01-red); padding: .1em .32em .04em; transform: rotate(var(--rot, -8deg)); z-index: 6; font-size: var(--fs, 160px); }
+.p01-stamp::before { content: ''; position: absolute; inset: 0; border: max(10px, .07em) solid var(--c);
+  -webkit-mask: var(--wear-l) 30% 40% / 900px auto repeat; mask: var(--wear-l) 30% 40% / 900px auto repeat luminance; }
+.p01-stamp > .st { font-size: var(--fs, 160px); color: var(--c); line-height: .9; }
+.ug-sun .p01-stamp { mix-blend-mode: multiply; --c: #b52814; }
+.p01-stamp.slap { animation: none; }
+.is-in .p01-stamp.slap, .is-in.p01-stamp.slap { animation: p01-stamp 120ms cubic-bezier(.15,.8,.25,1) var(--d, 0ms) both; }
+@keyframes p01-stamp { 0% { scale: 1.9; opacity: 0; } 25% { opacity: 1; } 100% { scale: 1; opacity: 1; } }
+
+/* grain de pellicule */
+.p01-filmgrain { inset: 0; pointer-events: none; z-index: 21; }
+
+/* ── 01 · demo-live : plein cadre, rien d'autre ── */
+#demo-live.ug { background: #000; }
+.p01-livevid { z-index: 1; }
+.p01-livevid video { object-fit: contain; }
+#demo-live .p01-filmgrain { opacity: .14;
+  background: radial-gradient(ellipse 80% 78% at 50% 50%, transparent 62%, rgba(0,0,0,.6)), url('../assets/v2/tex/grain.png') center / 512px; }
+
+/* ── 02 · zero-ligne : un zéro charbon plein, rongé, qui sort du cadre ── */
+.p01-zero { right: 3%; top: -70px; z-index: 1; font-size: 1260px; line-height: .82; pointer-events: none; --ms: 1100px; color: #15130f; opacity: .96; }
+
+/* ── 03 · couverture ── */
+.p01-covmass { z-index: 3; padding: 70px 120px 96px 96px; transform: rotate(-1.6deg); }
+.p01-covvita { rotate: -4deg; z-index: 2; }
+.p01-shatter { width: 1500px; aspect-ratio: 1; translate: -50% -50%; z-index: 1; pointer-events: none;
+  background: url('../assets/v2/el/crack_alpha.png') center / contain no-repeat; filter: brightness(0); opacity: .38; }
+
+/* ── 04 · vita3d : repris du <style> de test-v4, Vita agrandie, soleil centré éteint en fond ── */
+#vita3d.ug { background: #0b0a08; }
+#vita3d .p01-sunlow { inset: 0; pointer-events: none; background: url('../assets/v2/tex/soleil_centre.jpg') center / cover;
+  opacity: .34; filter: brightness(.42) saturate(.85); }
+#vita3d .v3d-halo { inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 46% 52% at 50% 46%, rgba(200,144,26,.24), rgba(200,144,26,.07) 55%, transparent 75%); }
+#vita3d .v3d-vignette { inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.7)); }
+#vita3d .v3d-grain { inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: screen; background: url('../assets/v2/tex/grain.png') center / 512px; }
+/* le canevas déborde de la slide : la Vita, qui occupe 58 % du canevas, prend ~70 % du cadre */
+#vita3d vita-3d { left: -11%; right: -11%; top: -70px; bottom: 50px; }
+.p01-v3dtitle { left: 0; right: 0; bottom: 46px; z-index: 4; display: flex; flex-direction: column; align-items: center; }
+.p01-v3dtitle > .lab:first-child { margin-left: -38%; }
+
+/* ── 06 · quinze-millions ── */
+.p01-qmvita { z-index: 1; rotate: -6deg; }
+.p01-why { inset: 0; z-index: 3; }
+.p01-why > div { position: absolute; inset: 0; }
+.p01-why > div > * { position: absolute; margin: 0; }
+.p01-whyn { right: 2%; top: -150px; font-size: 1250px; z-index: -1; color: rgba(70,30,0,.2) !important; }
+.p01-sales { inset: 0; z-index: 20; background: #d98a1c url('../assets/v2/tex/soleil_droite.jpg') center / cover; }
+.p01-sales > * { position: absolute; }
+.p01-bar15 { left: 120px; top: 230px; width: 330px; height: 240px; }
+.p01-big15 { left: 500px; top: 215px; font-size: 250px; line-height: .9; color: #15130f; margin: 0; }
+.p01-bar80 { left: 120px; top: 660px; width: 1680px; height: 280px; display: flex; align-items: center; justify-content: flex-end; padding-right: 70px; box-sizing: border-box; }
+.p01-bar80 > .st { font-size: 250px; line-height: .9; margin: 0; color: var(--ug-paper, #efe8d8); }
+
+/* ── 08 · dedans : vue éclatée, la Vita en rayons X en haut à droite, trois pièces découpées en bas ── */
+#dedans .p01-xhalo { left: 40%; right: -6%; top: -8%; bottom: 40%; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(200,144,26,.2), transparent 70%); }
+/* étape 0 : la Vita en grand ; dès la première pièce, elle se range en haut à droite (saccadé, comme le trailer) */
+#dedans .p01-xray { left: 420px; top: 250px; width: 1340px; height: auto; z-index: 1; pointer-events: none;
+  transition: left .32s steps(6, end), top .32s steps(6, end), width .32s steps(6, end); }
+#dedans:has(.p01-part.cpu.is-in) .p01-xray { left: 960px; top: 24px; width: 880px; }
+/* la puce s'embrase quand la première pièce sort */
+#dedans .p01-xglow { left: 1250px; top: 140px; width: 240px; height: 240px; z-index: 2; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255,190,70,.75) 0 12%, rgba(235,140,30,.35) 35%, transparent 68%); }
+.p01-leads { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 2; pointer-events: none; overflow: visible; }
+.p01-leads path { fill: none; stroke: var(--ug-ocre); stroke-width: 6; stroke-dasharray: 2 16; stroke-linecap: round; }
+.p01-leads circle { fill: var(--ug-ocre); }
+.p01-part { position: absolute; top: 450px; width: 590px; height: 640px; z-index: 3; }
+.p01-part > * { position: absolute; margin: 0; }
+.p01-part .pic { left: 50%; translate: -50% 0; top: 40px; height: 400px; width: auto; filter: drop-shadow(0 20px 26px rgba(0,0,0,.7)); rotate: var(--r, 0deg); }
+.p01-part.cpu .pic { --r: -4deg; height: 380px; }
+.p01-part.gpu .pic { --r: 3deg; height: 400px; top: 34px; }
+.p01-part.mem .pic { --r: -3deg; height: auto; width: 560px; top: 120px; }
+.p01-part .name { left: 0; right: 0; top: 480px; display: flex; justify-content: center; }
+.p01-part .name .p01-tagk { left: 50%; translate: -50% 0; top: -44px; }
+.p01-part .tag { z-index: 2; }
+.p01-tagk { position: absolute; left: 14px; top: -40px; margin: 0; z-index: 2; font: 800 44px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 40;
+  letter-spacing: .12em; color: var(--ug-ocre); }
+/* ── 09 · vita-duel ── */
+.p01-x8 { position: absolute; right: 7%; top: 250px; }
+.p01-x8 > .st { font-size: 640px; line-height: .8; --ms: 1000px; }
+.p01-mhz { position: absolute; left: 50%; translate: -50% 0; top: 420px; width: 1600px; height: 600px; }
+.p01-mhz .row { position: absolute; left: 0; width: 1600px; height: 260px; }
+.p01-mhz .row.x { top: 0; }
+.p01-mhz .row.v { top: 300px; }
+.p01-mhz .who { position: absolute; left: 0; top: 0; margin: 0; font: 900 72px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 72;
+  text-transform: uppercase; color: #d9d2c1; }
+.p01-mhz .who.o { color: var(--ug-ocre); }
+.p01-mhz .gauge { position: absolute; left: 0; top: 96px; width: 1000px; height: 100px; background: rgba(236,230,214,.07); }
+.p01-mhz .gauge > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #d9d2c1;
+  -webkit-mask: var(--wear-m) 0 0 / 640px auto repeat; mask: var(--wear-m) 0 0 / 640px auto repeat luminance; }
+.p01-mhz .row.v .gauge > i { background: var(--ug-ocre); }
+.p01-mhz:has(.p01-fill.is-in) .gauge > i { width: var(--w); transition: width 1s steps(12, end) .15s; }
+.p01-mhz:has(.p01-fill.is-in) .row.v .gauge > i { transition-duration: .61s; }
+.p01-mhz .num { opacity: 0; }
+.p01-mhz:has(.p01-fill.is-in) .num { opacity: 1; transition: opacity 1ms linear 1.15s; }
+.p01-mhz:has(.p01-fill.is-in) .row.v .num { transition-delay: .8s; }
+.p01-fill { position: absolute; width: 0; height: 0; }
+.p01-mhz .crk { position: absolute; top: 50%; width: 420px; aspect-ratio: 1; translate: -50% -50%; opacity: 0;
+  background: url('../assets/v2/el/crack_alpha.png') center / contain no-repeat; }
+.p01-mhz:has(.p01-fill.is-in) .crk { opacity: .9; transition: opacity 1ms linear .8s; }
+.p01-mhz .num { position: absolute; left: 1040px; top: 60px; font-size: 200px; line-height: .86; }
+.p01-mhz .num small { font-size: .32em; letter-spacing: .04em; }
+.p01-mhz .row.v .num { left: 666px; }
+.p01-xray1 { position: absolute; right: -8%; top: 280px; width: 74%; height: auto; pointer-events: none; }
+
+/* ── 10 · binaire : découpes magazine + bandes déchirées « compiler » ── */
+.p01-cut { margin: 0; rotate: var(--r, 0deg); filter: drop-shadow(0 22px 28px rgba(0,0,0,.6)); z-index: 2; }
+.p01-cut img { display: block; width: 100%; height: auto; }
+.p01-band { height: 170px; rotate: var(--r, 0deg); transform-origin: 0 50%; z-index: 3; }
+.p01-band .wipe2 { position: absolute; inset: 0; display: grid; place-items: center;
+  background: url('../assets/v2/el/c03_band.png') center / 112% 150% no-repeat; }
+.p01-band span { font: 900 84px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 72; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--ug-ocre); translate: -20px 4px; }
+.p01-band.is-in .wipe2 { animation: v2-wipe 130ms steps(8, end) both; }
+
+/* ── 11 · interprete ── */
+.p01-lang { font-size: 190px; margin: 0; z-index: 2; }
+.p01-q { left: 50%; top: 60px; translate: -50% 0; z-index: 3; }
+deck-root > [active] .p01-q > .lab { animation: v2-drift 6s steps(18) infinite alternate; --dx: 8px; --dy: -6px; }
+.p01-itpvita { z-index: 1; rotate: -2deg; }
+.p01-feed { height: 312px; overflow: hidden; z-index: 2;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.p01-feed p { margin: 0; height: 52px; font: 600 40px/52px 'UG Mono', monospace; white-space: nowrap; }
+.p01-feed.dx p { color: #ece6d6; }
+.p01-feed.gxm p { color: var(--ug-ocre); text-align: right; }
+.p01-feed .roll { animation: p01-roll 7s steps(6, end) infinite; }
+.p01-feed.gxm .roll { animation-delay: -.6s; }
+.p01-itp:has(.p01-go.is-in) .p01-feed .roll { animation-duration: 1.1s; animation-timing-function: linear; }
+@keyframes p01-roll { from { translate: 0 0; } to { translate: 0 -312px; } }
+html.v3-still .p01-feed .roll { animation: none; translate: 0 -52px; }
+.p01-itp:has(.p01-go.is-in) .p01-q .lab { filter: drop-shadow(0 0 40px rgba(235,162,58,.55)); }
+/* flash blanc d'une image quand l'écran s'allume */
+.p01-blink { position: absolute; left: -3000px; top: -3000px; width: 9000px; height: 9000px; background: #fff; opacity: 0; pointer-events: none; z-index: 40; }
+.p01-go.is-in .p01-blink { animation: v2-flash 70ms steps(1, end) both; }
+
+/* ── 12 · verrou : cadenas sur l'écran, bulles du homebrew ── */
+.p01-lockvita { rotate: -3deg; }
+.vita-png > img.p01-lock { position: absolute; left: 45.5%; top: 45%; width: 19%; height: auto; translate: -50% -50%; z-index: 3;
+  filter: drop-shadow(0 16px 20px rgba(0,0,0,.55)); }
+/* le cadenas s'ouvre, tient 400 ms, puis disparaît : l'écran d'accueil s'allume derrière */
+.vita-png > img.p01-lock.open.is-in { animation: p01-unlock 520ms steps(1, end) both; }
+@keyframes p01-unlock { 0% { opacity: 1; scale: 1.18; } 15% { scale: 1; } 80% { opacity: 1; } 81%, 100% { opacity: 0; visibility: hidden; } }
+html.v3-still .vita-png > img.p01-lock.open.is-in { animation: none; visibility: hidden; }
+.p01-glasscrack { background: url('../assets/v2/el/crack_alpha.png') 38% 46% / 760px auto no-repeat; pointer-events: none; }
+.p01-glasscrack.is-in { animation: p01-crack 900ms steps(1, end) 380ms both; }
+@keyframes p01-crack { 0% { opacity: 0; } 1% { opacity: .95; } 60% { opacity: .95; } 61%, 100% { opacity: .3; } }
+/* l'écran d'accueil de la Vita : bulles rondes alignées en quinconce, sans logo (repère 960×544, déformé par l'homographie) */
+.p01-home { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 90% 80% at 30% 20%, #3a2c18 0%, #1a140d 55%, #0d0a07 100%); }
+.p01-home i { position: absolute; width: 136px; height: 136px; translate: -50% -50%; border-radius: 50%; box-sizing: border-box;
+  border: 7px solid #f4efe4; box-shadow: 0 10px 18px rgba(0,0,0,.55);
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.55) 0 10%, rgba(255,255,255,0) 34%), var(--c, var(--ug-ocre)); }
+.p01-home i.o { --c: #eba23a; }
+.p01-home i.w { --c: #d9d2c1; }
+.p01-home i.r { --c: #d2452b; }
+.p01-home i.g { --c: #6f675a; }
+.p01-home .pg { position: absolute; right: 26px; top: 50%; translate: 0 -50%; display: grid; gap: 16px; }
+.p01-home .pg u { display: block; width: 16px; height: 16px; border-radius: 50%; background: rgba(244,239,228,.35); }
+.p01-home .pg u.on { background: #f4efe4; }
+.p01-home.is-in i { animation: p01-bub 360ms cubic-bezier(.2,.9,.25,1.2) var(--d, 0ms) both; }
+@keyframes p01-bub { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
+html.v3-still .p01-home.is-in i { animation: none; }
+
+/* ── 13 · frise-scene : une date par plan, le rail compte ── */
+.p01-era { inset: 0; z-index: 2; }
+.p01-era > div, .p01-y4 { position: absolute; inset: 0; }
+.p01-era > div > *, .p01-y4 > * { position: absolute; margin: 0; }
+.p01-year { font-size: 560px; line-height: .82; --ms: 1100px; }
+.p01-y4 { z-index: 3; background: #d98a1c url('../assets/v2/tex/soleil_droite.jpg') center / cover; }
+.p01-y4 .p01-year { color: #15130f; }
+.p01-rail { left: 0; right: 0; bottom: 34px; height: 120px; z-index: 6; display: flex; justify-content: space-around; align-items: center;
+  padding: 0 6%; background: url('../assets/v2/el/c03_band.png') center / 108% 170% no-repeat; }
+.p01-rail span { font: 900 64px/1 'UG Display', sans-serif; font-variation-settings: 'opsz' 72; color: rgba(236,230,214,.3); letter-spacing: .02em;
+  padding: 6px 18px; }
+#frise-scene:has(.p01-y1.is-in) .r1, #frise-scene:has(.p01-y2.is-in) .r2,
+#frise-scene:has(.p01-y3.is-in) .r3 { color: rgba(236,230,214,.8); }
+#frise-scene:has(.p01-y4.is-in) .r4 { color: #15130f; background: var(--ug-ocre); }
+#frise-scene:has(.p01-y1.is-in):not(:has(.p01-y2.is-in)) .r1,
+#frise-scene:has(.p01-y2.is-in):not(:has(.p01-y3.is-in)) .r2,
+#frise-scene:has(.p01-y3.is-in):not(:has(.p01-y4.is-in)) .r3 { color: #15130f; background: var(--ug-ocre); }
+
+/* ── 14 · deux-fois-par-an : calendrier, et l'écran qui s'allume avec chaque mois ── */
+.p01-sleep { z-index: 1; rotate: -4deg; }
+.p01-wake { opacity: 0; }
+deck-root > [active] .p01-wake { animation: p01-wake 2700ms steps(1, end) both; }
+@keyframes p01-wake { 0% { opacity: 0; } 25.9% { opacity: 1; } 41% { opacity: 0; } 55.6% { opacity: 1; } 70.4% { opacity: 0; } 85.2% { opacity: 1; } 99.9%, 100% { opacity: 0; } }
+.p01-cal { left: 4%; right: 4%; bottom: 60px; z-index: 3; display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.p01-cal i { position: relative; height: 130px; display: grid; place-items: center; font: 900 72px/1 'UG Display', sans-serif; font-style: normal;
+  color: rgba(236,230,214,.4); background: rgba(11,10,8,.72); outline: 3px solid rgba(236,230,214,.2); }
+.p01-cal i.on { color: #15130f; background: var(--ug-ocre) url('../assets/v2/el/ocre_c06_t1_bar.png') center / 160% 140%; outline-color: var(--ug-ocre); }
+deck-root > [active] .p01-cal i.on { animation: p01-light 1ms steps(1) var(--d, 0ms) both; }
+@keyframes p01-light { from { background: rgba(11,10,8,.72); color: rgba(236,230,214,.4); outline-color: rgba(236,230,214,.2); } }
+
+/* ── 15 · meme-histoire : le procès écrase tout ── */
+.p01-proces .p01-stamp { left: 72%; top: 40%; translate: -50% -50%; }
+.p01-proces .p01-stamp.big { padding: .12em .4em .06em; }
+#meme-histoire:has(.p01-proces.is-in) .p01-shake { animation: p01-shake 140ms steps(5) 40ms both; filter: brightness(.86); }
+@keyframes p01-shake { 0% { translate: 0 0; } 20% { translate: -16px 10px; } 40% { translate: 14px -8px; } 60% { translate: -10px -6px; } 80% { translate: 6px 6px; } 100% { translate: 0 0; } }
+
+/* ── 16 · les-mots : 2×2, un mot en plaque + l'image ── */
+.p01-word { position: absolute; width: 780px; height: 410px; }
+.p01-word > * { position: absolute; margin: 0; }
+.p01-word .pic { left: 0; top: -10px; width: 780px; height: 300px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.p01-word .pic > img { height: 280px; width: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+.p01-word .pic .ar { font: 900 120px/1 'UG Display', sans-serif; color: var(--ug-ocre); margin-top: -12px; }
+.p01-word > .slap:last-child { left: 0; right: 0; top: 282px; display: flex; justify-content: center; }
+.p01-word .lab.w { --px: .42em; }
+.p01-emu { position: relative; width: 520px; flex: none; margin: 0; }
+/* émulation : dans l'écran de la Vita, une Xbox fantôme fait tourner le jeu en tout petit, et ça saccade (repère 960×544) */
+.p01-word .pic > figure.p01-emu { width: 580px; margin-top: 50px; }
+.p01-emuscr { overflow: hidden; background: radial-gradient(ellipse 70% 80% at 40% 60%, #1d170e 0%, #0a0907 70%); }
+.p01-emuscr .ghost { position: absolute; left: 10px; top: 160px; width: 620px; height: auto; opacity: .55;
+  filter: grayscale(1) sepia(1) saturate(2.4) hue-rotate(-8deg) brightness(1.35) drop-shadow(0 0 14px rgba(235,162,58,.85)); }
+.p01-emuscr .tv { position: absolute; left: 560px; top: 46px; width: 340px; height: 255px; overflow: hidden; background: #000;
+  outline: 8px solid #ece6d6; box-shadow: 0 0 40px rgba(235,162,58,.45); rotate: 3deg; }
+.p01-emuscr .tv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* image déchirée : le bas a une image de retard (la machine n'arrive pas à suivre) */
+.p01-emuscr .tv img.tear { clip-path: inset(58% 0 0 0); translate: 26px 0; filter: brightness(.9); }
+.p01-emuscr .tv::after { content: ''; position: absolute; left: 0; right: 0; top: 58%; height: 3px; background: rgba(255,255,255,.55); }
+/* les saccades : l'image tient, saute, tient, se déchire ; jamais fluide */
+deck-root > [active] .p01-word.is-in .p01-emuscr .tv img:not(.tear) { animation: p01-lag 2.6s steps(1, end) infinite; }
+@keyframes p01-lag {
+  0% { translate: 0 0; scale: 1; } 34% { translate: -14px 4px; scale: 1.04; } 38% { translate: -14px 4px; scale: 1.04; clip-path: inset(0 0 46% 0); }
+  39% { translate: -30px 8px; scale: 1.08; clip-path: none; } 70% { translate: -30px 8px; scale: 1.08; } 72% { translate: -42px 12px; scale: 1.11; }
+  100% { translate: -42px 12px; scale: 1.11; } }
+html.v3-still .p01-emuscr .tv img { animation: none !important; }
+.p01-xbtag { position: absolute; left: 150px; top: 78px; z-index: 3; }
+.p01-word .pic > img.in { position: absolute; left: 50%; top: 50%; height: 170px; translate: -60% -60%; rotate: -6deg; }
+/* au clic 4, les trois autres reculent ; au clic 5 le tampon tombe sur « Portage » */
+.p01-words:has(.p01-word.me.is-in) .p01-word:not(.me) { opacity: .22 !important; }
+.p01-moncas { z-index: 6; }
+/* au clic 5, « Recompilation » s'efface : le tampon se pose sur la place libérée, à gauche de « Portage », sans rien recouvrir */
+.p01-words:has(.p01-moncas.is-in):has(.p01-word.me.is-in) .p01-word.rec:not(.me) { opacity: 0 !important; transition: opacity .12s steps(3, end); }
+
+@media print {
+  .p01-feed .roll { animation: none !important; }
+}
+
+/* ── plaques déchirées : la partie pleine de chaque PNG ne couvre pas toute l'image (traînées, marges).
+   On cale la plaque sur sa partie pleine pour que le texte ne déborde jamais du papier noir (mesuré sur l'alpha). ── */
+.p01 .lab:not(.ocre).b1  { background-position: 0 50%; background-size: 124% var(--bh, 142%); }
+.p01 .lab:not(.ocre).b2  { background-position: 0 50%; background-size: 137% var(--bh, 142%); }
+.p01 .lab:not(.ocre).b6  { background-position: 0 50%; background-size: 163% var(--bh, 150%); }
+.p01 .lab:not(.ocre).b7  { background-position: 0 50%; background-size: 121% var(--bh, 145%); }
+.p01 .lab:not(.ocre).b9  { background-position: 0 50%; background-size: 142% var(--bh, 136%); }
+.p01 .lab:not(.ocre).b3  { background-position: 100% 50%; background-size: 114% var(--bh, 150%); }
+.p01 .lab:not(.ocre).b4  { background-position: 100% 50%; background-size: 117% var(--bh, 150%); }
+.p01 .lab:not(.ocre).b5  { background-position: 100% 50%; background-size: 110% var(--bh, 150%); }
+.p01 .lab:not(.ocre).b8  { background-position: 100% 50%; background-size: 127% var(--bh, 145%); }
+.p01 .lab:not(.ocre).b10 { background-position: 100% 50%; background-size: 116% var(--bh, 140%); }
+.p01 .lab:not(.ocre).b11 { background-position: 100% 50%; background-size: 113% var(--bh, 142%); }
+/* plaque ocre + texte noir : l'accent des capitales (É, È) dépassait du papier et disparaissait sur le charbon */
+.p01 .lab.ocre { --py: calc(var(--fs, 100px) * .2); --pyb: calc(var(--fs, 100px) * .1); --bs: 104% 112%; }
+
+/* vidéo sur l'écran d'une Vita, révélée au clic : le conteneur porte l'homographie, la vidéo garde son fondu */
+.vita-png .vscreen > .p01-scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.p01-crackwrap > .p01-glasscrack { position: absolute; inset: 0; }
+
+/* frise : à l'étape 0 le rail est au centre, en grand ; dès la première date il tombe en bas (coupe sèche) */
+#frise-scene:not(:has(.p01-y1.is-in)) .p01-rail { bottom: 440px; height: 200px; padding: 0 3%; }
+#frise-scene:not(:has(.p01-y1.is-in)) .p01-rail span { font-size: 150px; color: rgba(236,230,214,.85); }
+#frise-scene:not(:has(.p01-y1.is-in)) .p01-rail span.r4 { color: var(--ug-ocre); }
+
+/* tampon posé sur du noir (Vita, plaques) : encre normale, sinon le rouge disparaît en multiplication */
+.ug-sun .p01-stamp.p01-ink { mix-blend-mode: normal; --c: #c8321e; }
+/* plaques un peu plus hautes : l'accent des capitales reste sur le papier */
+.p01 .lab { --py: calc(var(--fs, 100px) * .14); --pyb: calc(var(--fs, 100px) * .08); }
+.p01 .lab.ocre { --py: calc(var(--fs, 100px) * .2); --pyb: calc(var(--fs, 100px) * .1); }
+
+/* Slide 1 : gameplay des deux jeux côte à côte + titre */
+.p01-duo { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #0b0a08; z-index: 1; }
+.p01-duo figure { position: relative; margin: 0; overflow: hidden; }
+.p01-duo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p01-duo .tag { position: absolute; top: 90px; z-index: 3; }
+.p01-duo .g1 .tag { left: 50px; }
+.p01-duo .g2 .tag { right: 50px; }
+.p01-duo::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, transparent 38%, transparent 75%, rgba(0,0,0,.45) 100%); }
+.p01-duo-title { position: absolute; top: 250px; left: 50%; translate: -50% 0; width: max-content; z-index: 22; }

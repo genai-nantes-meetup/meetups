@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le port impossible · la Vita en 3D (démo)</title>
+<link rel="stylesheet" href="../theme/thug-v2.css">
+<link rel="stylesheet" href="../theme/thug-v2-usure.css">
+<style>
+  @font-face { font-family: 'Antonio'; src: url('../theme/fonts/Antonio.ttf') format('truetype'); font-weight: 100 700; font-display: block; }
+  @font-face { font-family: 'Archivo'; src: url('../theme/fonts/Archivo.ttf') format('truetype'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+  /* la slide Vita : charbon, halo chaud derrière la console (lumière de studio), grain THUG autour */
+  #vita3d.ug { background: #0b0a08; }
+  #vita3d .v3d-halo { inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 46% 52% at 50% 52%, rgba(200,144,26,.20), rgba(200,144,26,.06) 55%, transparent 75%); }
+  #vita3d .v3d-vignette { inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.7)); }
+  #vita3d .v3d-grain { inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: screen; background: url('../assets/v2/tex/grain.png') center / 512px; }
+  #vita3d vita-3d { inset: 0; }
+  /* une étape cachée par click-stages ne peint rien (coupe sèche, et pas de chevauchement fantôme) */
+  #vita3d [style*="opacity: 0"] { visibility: hidden; }
+  /* impression / PDF : une seule page, l'image fixe de l'étape 1 (étiquettes) et le premier titre */
+  @media print {
+    #vita3d [data-v3d-print="hide"] { display: none !important; }
+    #vita3d [data-v3d-print="show"] { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<script type="module" src="../rikiki/dist/index.js"></script>
+<script type="module">
+  import { installClickStages } from '../rikiki/dist/click-stages.js';
+  installClickStages();
+</script>
+<script type="module" src="../theme/thug-kit.js"></script>
+<script type="module" src="../theme/thug-v2.js"></script>
+<script type="module" src="./vita-3d.js"></script>
+</head>
+<body>
+<deck-root transition="none" no-hint no-counter no-arrows>
+
+  <!-- La Vita, objet de désir puis machine. 5 clics. -->
+  <deck-feature id="vita3d" class="ug">
+    <div class="v3d-halo" aria-hidden="true"></div>
+    <div class="ug-dots" aria-hidden="true"></div>
+
+    <vita-3d></vita-3d>
+
+    <!-- vignette et grain : jamais sur la capture du port (étape 5) -->
+    <div data-click-hide="5" data-anim="fade" data-anim-duration="600" data-v3d-print="show" style="inset:0;pointer-events:none" aria-hidden="true">
+      <div class="v3d-vignette" style="position:absolute"></div>
+      <div class="v3d-grain" style="position:absolute"></div>
+    </div>
+
+    <!-- titre des étapes 0 à 3 -->
+    <div data-click-hide="4" data-anim="fade" data-anim-duration="250" data-v3d-print="show" style="left:4.5%;top:64px">
+      <div class="lab b3" style="--fs:104px;--rot:-1.2deg"><span class="st">La machine.</span></div>
+    </div>
+    <!-- étape 4 : la chute -->
+    <div data-click="4" data-anim="fade" data-anim-duration="1" data-anim-delay="1100" data-v3d-print="hide" style="left:4.5%;bottom:84px;z-index:3">
+      <div data-click-hide="5" data-anim="fade" data-anim-duration="200">
+        <div class="slap" style="width:max-content;padding:16px 24px 16px 8px">
+          <div class="lab b4" style="--fs:92px;--rot:-1.4deg"><span class="st">Le moteur de 2003</span></div>
+          <div class="lab ocre b6" style="--fs:116px;--rot:.8deg;--ml:46px;margin-top:22px"><span class="st k">tourne sur 1 cœur.</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- étape 5 : sortie plein écran -->
+    <div data-click="5" data-anim="fade" data-anim-duration="300" data-anim-delay="1700" data-v3d-print="hide" style="right:4%;top:56px;z-index:4">
+      <div class="lab b3" style="--fs:120px;--rot:-1.5deg"><span class="st">Natif.</span></div>
+    </div>
+
+    <deck-notes>
+[0] La Vita arrive. On la regarde comme un objet. 2011, une console qu'on voulait avoir.
+[1] Ce qu'il y a dedans : un ARM Cortex-A9 à 4 cœurs, 444 MHz au maximum ; un GPU PowerVR SGX543MP4+ ; 512 Mo de RAM et 128 Mo de VRAM ; un écran 960×544 de 5 pouces (LCD sur ce modèle slim, l'OLED c'était la PCH-1000) ; deux sticks.
+[2] Et un pavé tactile au dos, que personne n'utilisait.
+[3] Aux rayons X : quatre cœurs.
+[4] La chute : le moteur de 2003 est monothread. Il n'en utilise qu'un. La Xbox avait un seul cœur à 733 MHz ; ici on a 444 MHz par cœur.
+[5] Retour au jeu.
+(Modèle 3D : « PS Vita Slim Model PCH-2000 » par MadeByYeshe, Sketchfab, CC BY 4.0, modifié.)
+    </deck-notes>
+  </deck-feature>
+
+</deck-root>
+</body>
+</html>
