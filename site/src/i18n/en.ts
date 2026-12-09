@@ -10,7 +10,6 @@ export const en: Dictionary = {
   'nav.skip': 'Skip to content',
   'nav.community': 'Community',
   'lang.switch': 'Change language',
-  'lang.switchTo': 'Switch the site to {language}',
   'home.nextEvents': 'Next events',
   'home.empty': 'No event yet.',
   'link.meetup': 'Meetup',

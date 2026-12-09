@@ -43,6 +43,9 @@
 
   --radius-card: 0.75rem;
   --radius-pill: 999px;
+  --radius-flag: 0.25rem;
+  /* Keeps the white band of the French flag visible on the white header (3.3:1, a graphic, not text). */
+  --color-flag-border: #8a949f;
   --radius-logo: 0.5rem; /* softens the square logo corners without hiding its dark frame */
   --shadow-card: 0 1px 3px rgb(16 24 40 / 10%);
   --shadow-card-hover: 0 6px 16px rgb(16 24 40 / 14%);

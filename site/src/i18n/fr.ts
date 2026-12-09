@@ -14,7 +14,6 @@ export const fr = {
   'nav.skip': 'Aller au contenu',
   'nav.community': 'Communauté',
   'lang.switch': 'Changer de langue',
-  'lang.switchTo': 'Passer le site en {language}',
   'home.nextEvents': 'Prochains événements',
   'home.empty': 'Aucun événement pour le moment.',
   'link.meetup': 'Meetup',
