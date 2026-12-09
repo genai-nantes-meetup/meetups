@@ -62,6 +62,9 @@ export const fr = {
   'community.team': 'L’équipe',
   'community.partners': 'Partenaires',
   'community.thanks': 'Merci à nos partenaires !',
+  'notFound.title': 'Page introuvable',
+  'notFound.body': 'Cette page n’existe pas ou a été déplacée.',
+  'notFound.home': 'Retour à l’accueil',
 } as const;
 
 export type Key = keyof typeof fr;

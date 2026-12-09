@@ -16,8 +16,10 @@ type Props = {
   description: string;
   /** Path of the same page in each language, for the language switch and hreflang alternates. */
   pathByLang: Record<Lang, string>;
+  /** Error pages: asks crawlers to skip the page and emits no canonical or hreflang (they would point at a real URL). */
+  noindex?: boolean;
 };
-const { lang, title, description, pathByLang } = Astro.props;
+const { lang, title, description, pathByLang, noindex = false } = Astro.props;
 
 /** Browser chrome colours: a meta tag cannot read CSS variables, so these mirror `--color-bg` in tokens.css. */
 const THEME_COLOR_LIGHT = '#f6f5fb';
@@ -56,9 +58,10 @@ const revealObserver = `try{if(document.documentElement.classList.contains('reve
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href={FAVICON_PATH} />
     <link rel="apple-touch-icon" href={LOGO_LARGE_PATH} />
-    <link rel="canonical" href={absoluteUrl(pathByLang[lang])} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absoluteUrl(pathByLang[l])} />)}
-    <link rel="alternate" hreflang="x-default" href={absoluteUrl(pathByLang[DEFAULT_LANG])} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={absoluteUrl(pathByLang[lang])} />}
+    {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={absoluteUrl(pathByLang[l])} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={absoluteUrl(pathByLang[DEFAULT_LANG])} />}
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFaces} />
     <script is:inline set:html={revealProbe} />

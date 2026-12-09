@@ -58,4 +58,7 @@ export const en: Dictionary = {
   'community.team': 'The team',
   'community.partners': 'Partners',
   'community.thanks': 'Thanks to our partners!',
+  'notFound.title': 'Page not found',
+  'notFound.body': 'This page does not exist or has moved.',
+  'notFound.home': 'Back to the home page',
 };

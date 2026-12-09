@@ -70,6 +70,8 @@ Settings:
 - Environment variable `NODE_VERSION`: `22.23.4` or later.
 - Custom domain: attach `meetups.naomakers.com` in the Pages project. The origin is defined once as `siteUrl` in `src/data/site.json`.
 
+Routing: `src/pages/404.astro` builds `dist/404.html` (bilingual, `noindex`), which Pages serves with status 404 for unknown paths. `public/_redirects` sends `/` to `/fr/` (302); the meta-refresh page at `dist/index.html` stays as a fallback.
+
 Ghostscript:
 
 - The build runs `gs` on PDF copies over 25 MiB and fails when `gs` is missing.
