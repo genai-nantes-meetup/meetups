@@ -1,0 +1,109 @@
+---
+import { imageSources } from '../../lib/site/image-sources';
+import { LANGS, type Lang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/atoms/Button.astro';
+import { LINKEDIN_URL } from '../../lib/site/links';
+import PageHead from '../../components/molecules/PageHead.astro';
+import { PARTNERS } from '../../data';
+import figures from '../../data/community-figures.json';
+import SeasonPartners from '../../components/organisms/SeasonPartners.astro';
+import { localizedPaths, parisDate } from '../../lib/site/catalog';
+import { pageTitle } from '../../lib/site/page-title';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const fr = lang === 'fr';
+const year = parisDate().slice(0, 4);
+const formerPartners = PARTNERS
+  .filter(partner => !partner.years[year] && Object.keys(partner.years).some(season => season < year))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+const reportYear = figures.asOf.slice(0, 4);
+const dates = figures.events.filter(event => event.date.startsWith(reportYear));
+const counts = dates.flatMap(event => event.rsvps === undefined ? [] : [event.rsvps]);
+const average = Math.round(counts.reduce((sum, count) => sum + count, 0) / counts.length);
+const title = fr ? 'Partenaires' : 'Partners';
+const intro = fr
+  ? 'Grâce à leur soutien, la communauté GenAI Nantes se retrouve gratuitement pour partager ses découvertes.'
+  : 'Their support brings the GenAI Nantes community together for free to share what we’re learning.';
+---
+
+<Base {lang} title={pageTitle(lang, title)} description={intro} pathByLang={localizedPaths('sponsors/')}>
+  <PageHead {title} {intro}>
+    {counts.length > 0 && <p>{fr
+      ? `En ${reportYear}, nous avons proposé ${dates.length} rencontres. Les ${counts.length} qui disposaient d’un compteur Meetup ont enregistré en moyenne ${average} inscriptions sur la plateforme.`
+      : `In ${reportYear}, we held ${dates.length} meetups. The ${counts.length} with public Meetup figures averaged ${average} RSVPs on the platform.`}</p>}
+  </PageHead>
+  <div class="wrap sponsor-page">
+    <SeasonPartners {lang} {year}>
+      <h2 id="season-title">{fr ? 'Cette saison' : 'This season'}</h2>
+    </SeasonPartners>
+
+    {formerPartners.length > 0 && (
+      <section id="registre" aria-labelledby="history-title">
+        <h2 id="history-title">{fr ? 'Saisons précédentes' : 'Past seasons'}</h2>
+        <ul class="logo-cloud" role="list">
+          {formerPartners.map(async partner => (
+            <li>
+              <a href={partner.url}>
+                <img src={partner.logo} srcset={await imageSources(partner.logo, [128, 160, 320])} sizes="152px" width={partner.width} height={partner.height} alt={partner.name} loading="lazy" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section class="partner-contact" aria-labelledby="partner-contact-title">
+      <div>
+        <h2 id="partner-contact-title">{fr ? 'Devenir partenaire' : 'Become a partner'}</h2>
+        <p>{fr
+          ? 'Vous aimeriez accueillir une rencontre ou soutenir les prochains meetups à Nantes ? Échangeons sur ce que nous pourrions organiser ensemble.'
+          : 'Would you like to host a meetup or support our next events in Nantes? Let’s talk about what we could organise together.'}</p>
+      </div>
+      <Button href={LINKEDIN_URL} icon="arrow-up-right" {lang} external wrap>
+        {fr ? 'Nous contacter sur LinkedIn' : 'Contact us on LinkedIn'}
+      </Button>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sponsor-page { padding-block: clamp(2rem, 5vw, 4.5rem) 4rem; }
+  .sponsor-page h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); margin: 0 0 1.5rem; }
+  #registre { margin-top: clamp(3rem, 6vw, 5.5rem); }
+  .partner-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-block: clamp(2rem, 4vw, 3rem) 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .partner-contact h2 { margin-bottom: .75rem; }
+  .partner-contact p { max-width: 55ch; margin: 0; line-height: 1.5; }
+  .logo-cloud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    align-items: center;
+    gap: clamp(.5rem, 2vw, 2rem);
+    list-style: none;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2.5rem);
+  }
+  .logo-cloud a {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    padding: .75rem;
+    border-radius: .5rem;
+  }
+  .logo-cloud img { width: 100%; max-width: 9.5rem; height: 3.5rem; object-fit: contain; filter: url(#partner-ink) invert(var(--logo-invert, 0)); }
+  @media (prefers-color-scheme: dark) {
+    .logo-cloud { --logo-invert: 1; }
+  }
+  @media (max-width: 42rem) {
+    .logo-cloud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

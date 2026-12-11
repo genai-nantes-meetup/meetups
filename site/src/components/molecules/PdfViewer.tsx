@@ -6,7 +6,6 @@ import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { arrowKeyAction, INITIAL_VIEWER_STATE, viewerReducer } from '../../lib/viewer-state';
 import {
-  formatMegabytes,
   formatPageLabel,
   type ViewerLabels,
   type ViewerSlide,
@@ -29,7 +28,7 @@ const RENDER_CANCELLED_ERROR = 'RenderingCancelledException';
  */
 const PDF_LOAD_OPTIONS = { disableAutoFetch: true, disableStream: false } as const;
 
-type Props = { slide: ViewerSlide; labels: ViewerLabels; lang: string };
+type Props = { slide: ViewerSlide; labels: ViewerLabels };
 
 type PdfJs = typeof import('pdfjs-dist');
 
@@ -38,8 +37,8 @@ function isRenderCancelled(error: unknown): boolean {
 }
 
 /** PDF slide viewer. Nothing is fetched until the visitor clicks Open; pdf.js itself loads lazily too. */
-export default function PdfViewer({ slide, labels, lang }: Props) {
-  const [state, dispatch] = useReducer(viewerReducer, INITIAL_VIEWER_STATE);
+export default function PdfViewer({ slide, labels }: Props) {
+  const [state, dispatch] = useReducer(viewerReducer, { ...INITIAL_VIEWER_STATE, status: 'loading' });
   // Incremented on each click on Open (including retries) to (re)start the load effect.
   const [attempt, setAttempt] = useState(0);
   const [stageWidth, setStageWidth] = useState(0);
@@ -57,7 +56,6 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
 
   // Load the document, only once the visitor asked for it.
   useEffect(() => {
-    if (attempt === 0) return;
     let cancelled = false;
     let destroy: (() => Promise<void>) | null = null;
 
@@ -164,12 +162,11 @@ export default function PdfViewer({ slide, labels, lang }: Props) {
     <div className="sv-panel" onKeyDown={onKeyDown}>
       {!isReady && (
         <div className="sv-stage sv-poster">
-          {(state.status === 'idle' || state.status === 'error') && (
+          {state.status === 'error' && (
             <button ref={retryRef} type="button" className="sv-btn sv-btn--primary" onClick={open}>
               {labels.open}
             </button>
           )}
-          {state.status === 'idle' && <span className="sv-hint">{formatMegabytes(slide.bytes, lang)}</span>}
           <p className={state.status === 'error' ? 'sv-status sv-error' : 'sv-status'} aria-live="polite">
             {state.status === 'loading' && labels.loading}
             {state.status === 'error' && labels.error}

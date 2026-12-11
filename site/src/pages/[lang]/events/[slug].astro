@@ -1,37 +1,63 @@
 ---
-import EventHeader from '../../../components/organisms/EventHeader.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Icon from '../../../components/atoms/Icon.astro';
+import SpeakerPortrait from '../../../components/atoms/SpeakerPortrait.astro';
+import ReplayPlayer from '../../../components/organisms/ReplayPlayer.astro';
+import {
+  eventThumbnail,
+  eventPeople,
+  folderUrl,
+  parisDate,
+  person,
+  recordings,
+  speakerPath,
+  speakerPhoto,
+  youtubeId,
+} from '../../../lib/site/catalog';
+import { externalResources } from '../../../lib/site/external-resources';
 import SlideViewer from '../../../components/organisms/SlideViewer';
-import { LANGS, isLang, t } from '../../../i18n';
+import { LANGS, formatDate, isLang, t } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { loadEvents } from '../../../lib/content/load-events';
+import { localTarget } from '../../../lib/content/href';
 import { REPO_ROOT } from '../../../lib/site/links';
 import { pageTitle } from '../../../lib/site/page-title';
-import { eventPath } from '../../../lib/site/paths';
+import { absoluteUrl, eventPath } from '../../../lib/site/paths';
 import { slideUrl } from '../../../lib/slide-url';
 import type { ViewerLabels } from '../../../lib/viewer-labels';
 
 export async function getStaticPaths() {
   const events = await loadEvents(REPO_ROOT);
-  return events.flatMap((event) =>
-    LANGS.map((lang) => ({ params: { lang, slug: event.slug }, props: { event } })),
+  return events.flatMap((event, index) =>
+    LANGS.map((lang) => ({ params: { lang, slug: event.slug }, props: { event, newer: events[index - 1], older: events[index + 1] } })),
   );
 }
 
 const { lang } = Astro.params;
 if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
-const { event } = Astro.props;
+const { event, newer, older } = Astro.props;
 
 const pathByLang = { fr: eventPath('fr', event.slug), en: eventPath('en', event.slug) };
-const viewerSlides = event.slides.map((slide) => ({
+const resourceOrder = event.resources.map(link => localTarget(link.url));
+function slideOrder(file: string) {
+  const index = resourceOrder.findIndex(target => target === file || target + '/index.html' === file);
+  return index < 0 ? Infinity : index;
+}
+const viewerSlides = [...event.slides].sort((a, b) => slideOrder(a.file) - slideOrder(b.file)).map((slide) => ({
   title: slide.title,
   kind: slide.kind,
   url: slideUrl(event, slide),
+  preview: existsSync(join(process.cwd(), 'public/slide-previews', event.slug, slide.file + '.webp'))
+    ? `/slide-previews/${event.slug}/${encodeURIComponent(slide.file)}.webp`
+    : undefined,
   bytes: slide.bytes,
 }));
 const viewerLabels: ViewerLabels = {
   region: t(lang, 'viewer.region'),
   choose: t(lang, 'viewer.choose'),
   open: t(lang, 'viewer.open'),
+  close: t(lang, 'viewer.close'),
   loading: t(lang, 'viewer.loading'),
   prev: t(lang, 'viewer.prev'),
   next: t(lang, 'viewer.next'),
@@ -46,57 +72,303 @@ const viewerLabels: ViewerLabels = {
   },
 };
 const title = pageTitle(lang, event.title);
-const description = `${event.code} - ${event.title}. ${t(lang, 'site.description')}`;
+const fr = lang === 'fr';
+const people = eventPeople(event);
+const videos = recordings(event);
+const upcoming = event.date >= parisDate();
+const monthYear = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(event.date + 'T12:00:00Z'));
+const links = externalResources([
+  ...event.resources,
+  ...event.speakers.filter((link) => !person(link)),
+]).filter((link) => !youtubeId(link.url));
+const cover = eventThumbnail(event);
+const description = [
+  event.title,
+  formatDate(event.date, lang),
+  people.map((p) => p.name).join(', '),
+  'GenAI Nantes',
+]
+  .filter(Boolean)
+  .join(' · ');
+const schema = {
+  '@type': 'Event',
+  name: event.title,
+  startDate: event.date,
+  url: absoluteUrl(pathByLang[lang]),
+  image: absoluteUrl(cover || '/banner-optimized.webp'),
+  description,
+  location: {
+    '@type': 'Place',
+    name: event.venue || 'Nantes',
+    address: { '@type': 'PostalAddress', addressLocality: 'Nantes', addressCountry: 'FR' },
+  },
+  organizer: { '@type': 'Organization', name: 'GenAI Nantes', url: absoluteUrl(`/${lang}/`) },
+  performer: people.map((p) => ({
+    '@type': 'Person',
+    name: p.name,
+    url: absoluteUrl(speakerPath(lang, p.slug)),
+  })),
+  ...(videos.length > 0 && {
+    workFeatured: videos.map((v) => ({
+      '@type': 'VideoObject',
+      name: v.label,
+      url: v.url,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+      thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    })),
+  }),
+};
 ---
 
-<Base lang={lang} title={title} description={description} pathByLang={pathByLang}>
-  <div class="top">
-    <div class="inner">
-      <EventHeader event={event} lang={lang} />
+<Base {lang} {title} {description} {pathByLang} image={cover} structuredData={schema}>
+  <header class="page-head hero" data-enter>
+    <div class="wrap event-front"><div>
+      <a class="text-link back" href={`/${lang}/events/`}><Icon name="arrow-left" />{t(lang, 'event.back')}</a>
+      <p class="eyebrow"><span class="status-dot"></span>GenAI Nantes <span>/</span> {event.code}</p>
+      <h1>{event.title}</h1>
+      {
+        people.length > 0 && (
+          <ul class="speakers" aria-label={t(lang, 'event.speakers')}>
+            {people.map((p) => (
+              <li>
+                <a href={speakerPath(lang, p.slug)}>
+                  <SpeakerPortrait name={p.name} photo={speakerPhoto(p.slug)} size={32} loading="eager" />
+                  {p.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="inline-links event-jumps">
+        {videos.length > 0 && <a class="btn primary" href="#replays"><Icon name="play"/>{fr ? 'Voir le replay' : 'Watch the recording'}</a>}
+        {upcoming && event.eventLinks[0] && <a class="btn primary" data-registration={event.date} href={event.eventLinks[0].url}>{fr ? 'S’inscrire' : 'Register'}<Icon name="arrow-up-right"/></a>}
+        <a class={videos.length || upcoming ? 'text-link' : 'btn primary'} href="#slides">{t(lang, 'event.slides')}<Icon name="arrow-down"/></a>
+      </div>
     </div>
-  </div>
+    <div class="date-ticket">
+      <div class="date-code"><Icon name="calendar-blank"/>{event.code}</div>
+      <time datetime={event.date} aria-label={formatDate(event.date,lang)}><strong>{event.date.slice(-2)}</strong>{monthYear}</time>
+      <span class="date-venue"><Icon name="map-pin"/>{event.venue || 'Nantes'}</span>
+    </div>
+    </div>
+  </header>
+  <div class="wrap event-body">
 
-  <section class="slides reveal" aria-labelledby="slides">
-    <h2 id="slides">{t(lang, 'event.slides')}</h2>
     {
-      event.slides.length > 0 ? (
-        <SlideViewer client:visible slides={viewerSlides} labels={viewerLabels} lang={lang} />
-      ) : (
-        <p class="empty">{t(lang, 'event.noSlides')}</p>
+      event.eventLinks.length > 0 && (
+        <section data-registration={event.date} hidden={!upcoming}>
+          <>
+            <h2>{fr ? 'Participer au meetup' : 'Attend the meetup'}</h2>
+            <div class="inline-links">
+              {event.eventLinks.map((l) => (
+                <a class="btn outline" href={l.url}>
+                  {l.label}
+                  <Icon name="arrow-up-right" />
+                </a>
+              ))}
+            </div>
+          </>
+        </section>
       )
     }
-  </section>
+    {videos.length > 0 && <ReplayPlayer {event} {lang} />}
+    <section id="slides">
+      <div class="section-head">
+        <h2 data-moment="word-highlight">{t(lang, 'event.slides')}</h2><a class="text-link" href={folderUrl(event)}
+          ><Icon name="github-logo" />{fr ? 'Les fichiers sur GitHub' : 'Files on GitHub'}<Icon
+            name="arrow-up-right"
+          /></a>
+      </div>
+      {
+        viewerSlides.length > 0 && (
+          <SlideViewer client:visible slides={viewerSlides} labels={viewerLabels} lang={lang} />
+        )
+      }
+      {
+        links.length > 0 && (
+          <div class="resource-links">
+            {links.map((link) => (
+              <a href={link.url}>
+                {link.label}
+                <Icon name="arrow-up-right" />
+              </a>
+            ))}
+          </div>
+        )
+      }
+      {!viewerSlides.length && !links.length && <p>{t(lang, 'event.noSlides')}</p>}
+    </section>
+    {
+      event.eventLinks.length > 0 && (
+        <nav data-past-links={event.date} hidden={upcoming} class="archive-links" aria-label={t(lang, 'event.links')}>
+          <strong>{t(lang, 'event.links')}</strong>
+          {event.eventLinks.map((l) => (
+            <a href={l.url}>
+              {l.label}
+              <Icon name="arrow-up-right" />
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    {(older || newer) && <nav class="adjacent" aria-label={fr ? 'Autres rencontres' : 'More meetups'}>
+      {[older, newer].map((meetup, index) => {
+        if (!meetup) return null;
+        const thumbnail = eventThumbnail(meetup);
+        const label = index === 0
+          ? (fr ? 'Rencontre précédente' : 'Previous meetup')
+          : (fr ? 'Rencontre suivante' : 'Next meetup');
+        return (
+          <a href={eventPath(lang, meetup.slug)} rel={index === 0 ? 'prev' : 'next'}>
+            {thumbnail && <span class="adjacent-cover"><img src={thumbnail} alt="" width="320" height="180" loading="lazy" /></span>}
+            <span class="adjacent-copy">
+              <small>{label} · {meetup.code}</small>
+              <strong>{meetup.title}</strong>
+            </span>
+            <span class="adjacent-arrow"><Icon name={index === 0 ? 'arrow-left' : 'arrow-right'} /></span>
+          </a>
+        );
+      })}
+    </nav>}
+  </div>
 </Base>
-
+<script>
+  import { parisDate } from '../../../lib/site/paris-date';
+  function refreshDate() {
+    const today = parisDate();
+    document.querySelectorAll<HTMLElement>('[data-registration]').forEach(node => { node.hidden = node.dataset.registration! < today; });
+    document.querySelectorAll<HTMLElement>('[data-past-links]').forEach(node => { node.hidden = node.dataset.pastLinks! >= today; });
+  }
+  refreshDate();
+  window.addEventListener('pageshow', refreshDate);
+</script>
 <style>
-  /* Same gradient as the home hero, calmer: it only frames the header. */
-  .top {
-    background: var(--gradient-hero);
+  .page-head {
+    padding-block: 1.7rem 2.4rem;
   }
-  .inner {
-    max-width: var(--page-max-width);
-    margin: 0 auto;
-    padding: var(--space-8) var(--page-gutter) var(--space-12);
+  .event-front { display:grid; grid-template-columns:minmax(0,1fr) minmax(12rem,.3fr); gap:clamp(2rem,6vw,6rem); align-items:center; }
+  .date-ticket { background:var(--color-accent-soft); color:var(--color-accent-strong); padding:1.15rem 1.4rem; display:grid; }
+  .date-code,.date-venue { display:flex; align-items:center; gap:.55rem; font:500 .8rem/1.5 var(--font-mono); }
+  .date-code { border-bottom:1px solid var(--color-border); padding-bottom:.65rem; }
+  .date-ticket time { display:grid; padding:.7rem 0 1.1rem; text-transform:capitalize; }
+  .date-ticket strong { font:500 clamp(4.5rem,7vw,7.5rem)/1 var(--font-mono); letter-spacing:-.08em; }
+  .date-venue { border-top:1px dashed var(--color-border); padding-top:.7rem; }
+  .adjacent {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1rem;
   }
-  .slides {
-    max-width: var(--page-max-width);
-    margin: var(--space-12) auto 0;
-    padding: 0 var(--page-gutter);
-  }
-  h2 {
-    margin: 0 0 var(--space-6);
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    letter-spacing: var(--tracking-tight);
-    line-height: 1.1;
-  }
-  .empty {
-    margin: 0;
-    padding: var(--space-8) var(--space-6);
-    border: 1px dashed var(--color-border);
-    border-radius: var(--radius-card);
+  .adjacent a {
+    display: flex;
+    align-items: center;
+    gap: clamp(.75rem, 1.4vw, 1.25rem);
+    overflow: hidden;
+    border-radius: .6rem;
     background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .adjacent-cover { flex: 0 0 min(38%, 21rem); align-self: stretch; position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+  .adjacent-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .adjacent-copy { flex: 1; min-width: 0; display: grid; gap: .55rem; padding-block: 1rem; overflow-wrap: anywhere; }
+  .adjacent small { font: 500 .75rem/1.5 var(--font-mono); color: var(--color-text-muted); }
+  .adjacent strong { max-width: 33ch; font-size: clamp(1.15rem, 2vw, 1.8rem); line-height: 1.15; letter-spacing: -.035em; }
+  .adjacent-arrow { flex: none; display: grid; place-items: center; margin-inline-end: 1rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent-strong); }
+  .adjacent a:is(:hover, :focus-visible) { border-color: var(--color-accent); }
+  .adjacent [rel="prev"] .adjacent-arrow { order: -1; margin-inline: 1rem 0; }
+  .adjacent [rel="prev"] .adjacent-cover { order: 1; }
+  .adjacent a:not(:has(.adjacent-cover)) .adjacent-copy { padding-inline: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .adjacent a, .adjacent-cover img { transition: transform .2s ease; }
+    .adjacent a:hover { transform: translateY(-2px); }
+    .adjacent a:hover img { transform: scale(1.025); }
+  }
+  @media (max-width: 32rem) {
+    .adjacent a { display: grid; grid-template-columns: 1fr auto; row-gap: 0; }
+    .adjacent a[rel="prev"] { grid-template-columns: auto 1fr; }
+    .adjacent .adjacent-cover, .adjacent [rel="prev"] .adjacent-cover { order: -2; grid-column: 1 / -1; width: 100%; }
+    .adjacent [rel="prev"] .adjacent-copy { padding-inline-end: 1rem; }
+    .adjacent [rel="next"] .adjacent-copy { padding-inline-start: 1rem; }
+  }
+  @media(max-width:45rem) {
+    .event-front { grid-template-columns:minmax(0,1fr); gap:1.3rem; }
+    .date-ticket { grid-template-columns:auto 1fr; gap:.5rem 1rem; align-items:center; padding:.85rem 1rem; }
+    .date-code { display:none; } .date-ticket time { display:flex; gap:.4rem; align-items:baseline; padding:0; }
+    .date-ticket strong { font-size:1.6rem; } .date-venue { border:0; padding:0; justify-self:end; }
+  }
+  .back {
+    margin-bottom: 1rem;
+  }
+  .page-head h1 {
+    font-size: clamp(2.6rem, 4.7vw, 4.8rem);
+    max-width: 31ch;
+    margin-top: 0.6rem;
+  }
+  .speakers,
+  .archive-links,
+  .resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+  }
+  .speakers {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  .speakers a,
+  .archive-links a,
+  .resource-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+  .speakers a {
+    border: 1px solid var(--color-border);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    padding: 0.25rem 0.8rem 0.25rem 0.3rem;
+    text-decoration: none;
+  }
+  .speakers :global(.speaker-portrait) {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+  }
+  .speakers a:hover {
+    border-color: var(--color-accent);
+  }
+  .event-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+    padding-block: 2rem 3.5rem;
+  }
+  .event-body h2 {
+    margin: 0;
+    font-size:clamp(1.7rem,3vw,2.8rem);
+    letter-spacing: -0.04em;
+  }
+  .archive-links {
+    align-items: center;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+  }
+  .archive-links strong {
+    font-size: 0.85rem;
     color: var(--color-text-muted);
-    font-size: var(--text-lg);
+  }
+  .resource-links {
+    margin-top: 1rem;
+  }
+  .event-cover {
+    width: min(100%, 52rem);
+    border-radius: var(--radius-card);
   }
 </style>

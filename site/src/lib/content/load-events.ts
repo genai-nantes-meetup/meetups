@@ -39,7 +39,11 @@ async function readEventReadme(dir: string, folder: string) {
   if (parsed.speakers.length + parsed.eventLinks.length + parsed.resources.length === 0) {
     console.warn(`${folder}/${README} has no speakers, event links or resources`);
   }
-  return parsed;
+  const cover = md.match(/<img\b[^>]*\bsrc=["'](https:\/\/[^"']+)["']/i)?.[1]
+    ?? md.match(/!\[[^\]]*\]\((https:\/\/[^)]+)\)/)?.[1];
+  const venue = md.match(/^(?:Venue|Lieu):\s*(.+)$/im)?.[1]
+    ?? md.match(/Merci à (.+?) pour l[’']accueil/i)?.[1];
+  return { ...parsed, cover, venue };
 }
 
 export async function loadEvents(repoRoot: string): Promise<EventEntry[]> {

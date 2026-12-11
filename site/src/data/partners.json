@@ -3,56 +3,132 @@
     "name": "SII",
     "url": "https://sii-group.com/fr-FR/sii-atlantique-devoile-ses-nouveaux-locaux",
     "logo": "/community/partners/SII-optimized.webp",
-    "width": 320,
-    "height": 211
+    "width": 560,
+    "height": 365,
+    "years": {
+      "2025": "major",
+      "2026": "major"
+    }
   },
   {
     "name": "Lonestone",
     "url": "https://www.lonestone.io/",
     "logo": "/community/partners/lonestone-optimized.webp",
     "width": 320,
-    "height": 48
+    "height": 48,
+    "years": {
+      "2024": "turbo-platinum",
+      "2025": "minor",
+      "2026": "minor"
+    }
   },
   {
     "name": "Externatic",
     "url": "https://www.externatic.fr/",
     "logo": "/community/partners/externatic_horizontal-optimized.webp",
     "width": 320,
-    "height": 55
+    "height": 55,
+    "years": {
+      "2025": "minor",
+      "2026": "minor"
+    }
   },
   {
     "name": "Techtown",
     "url": "https://techtown.fr/",
     "logo": "/community/partners/techtown-optimized.webp",
-    "width": 320,
-    "height": 77
+    "width": 360,
+    "height": 61,
+    "years": {
+      "2025": "minor",
+      "2026": "minor"
+    }
   },
   {
     "name": "RCA",
     "url": "https://rca.fr",
     "logo": "/community/partners/RCA-optimized.webp",
-    "width": 320,
-    "height": 198
+    "width": 360,
+    "height": 213,
+    "years": {
+      "2024": "turbo-platinum",
+      "2025": "minor",
+      "2026": "minor"
+    }
   },
   {
     "name": "Zenika",
     "url": "https://zenika.com/",
     "logo": "/community/partners/zenika-optimized.webp",
     "width": 320,
-    "height": 99
+    "height": 99,
+    "years": {
+      "2025": "minor",
+      "2026": "minor"
+    }
   },
   {
     "name": "_icilundi",
     "url": "https://icilundi.fr/",
     "logo": "/community/partners/icilundi-optimized.webp",
     "width": 320,
-    "height": 71
+    "height": 71,
+    "years": {
+      "2026": "minor"
+    }
   },
   {
     "name": "Sfeir",
     "url": "https://sfeir.com/",
     "logo": "/community/partners/sfeir-optimized.webp",
     "width": 320,
-    "height": 108
+    "height": 108,
+    "years": {
+      "2024": "turbo-platinum",
+      "2025": "unrecorded",
+      "2026": "minor"
+    }
+  },
+  {
+    "name": "Screeb",
+    "url": "https://screeb.app/",
+    "logo": "/community/partners/screeb.svg",
+    "width": 300,
+    "height": 142,
+    "years": {
+      "2024": "unrecorded",
+      "2023": "hyper-platinum"
+    }
+  },
+  {
+    "name": "Seyos",
+    "url": "https://www.seyos.fr/",
+    "logo": "/community/partners/seyos.webp",
+    "width": 320,
+    "height": 67,
+    "years": {
+      "2023": "turbo-platinum",
+      "2024": "unrecorded"
+    }
+  },
+  {
+    "name": "Le Wagon",
+    "url": "https://www.lewagon.com/fr/nantes",
+    "logo": "/community/partners/le-wagon.webp",
+    "width": 320,
+    "height": 76,
+    "years": {
+      "2023": "turbo-platinum"
+    }
+  },
+  {
+    "name": "Snipr",
+    "url": "https://github.com/genai-nantes-meetup/meetups/blob/main/S2E01%20-%20Crisp/genai-news.pdf",
+    "logo": "/community/partners/snipr.webp",
+    "width": 320,
+    "height": 127,
+    "years": {
+      "2023": "hyper-platinum"
+    }
   }
 ]

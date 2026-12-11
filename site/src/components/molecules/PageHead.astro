@@ -1,0 +1,10 @@
+---
+type Props = { title: string; intro?: string; eyebrow?: string };
+const { title, intro, eyebrow } = Astro.props;
+---
+<header class="index-heading hero" data-enter>
+  <div class="wrap">
+    <div>{eyebrow && <p class="eyebrow"><span class="status-dot"></span>{eyebrow}</p>}<h1 data-enter-whole>{title}</h1></div>
+    <div>{intro && <p class="intro-text" data-moment="word-highlight">{intro}</p>}<slot /></div>
+  </div>
+</header>

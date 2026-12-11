@@ -12,6 +12,7 @@ const goodSite = {
 const goodMember = { name: 'Ada', linkedin: 'https://l.example/ada', photo: '/community/team/ada.webp' };
 const goodPartner = {
   name: 'Acme',
+  years: { '2026': 'major' },
   url: 'https://acme.example',
   logo: '/community/partners/acme.webp',
   width: 320,

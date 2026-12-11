@@ -1,145 +1,37 @@
 ---
+import { imageSources } from '../../lib/site/image-sources';
 import { formatDate, slideCount, type Lang } from '../../i18n';
 import type { EventEntry } from '../../lib/content/types';
 import { eventPath } from '../../lib/site/paths';
-import Badge from '../atoms/Badge.astro';
+import { eventPeople, eventThumbnail, recordings } from '../../lib/site/catalog';
 import Icon from '../atoms/Icon.astro';
-
 type Props = { event: EventEntry; lang: Lang };
 const { event, lang } = Astro.props;
-const speakers = event.speakers.map((s) => s.label).join(', ');
+const people = eventPeople(event).map(person => person.name).join(' · ');
+const cover = eventThumbnail(event);
+const video = recordings(event).length > 0;
 ---
-
-<a class="row" href={eventPath(lang, event.slug)}>
-  <span class="code">{event.code}</span>
-  <time class="date" datetime={event.date}>{formatDate(event.date, lang)}</time>
-  <span class="main">
-    <span class="title">{event.title}</span>
-    {speakers && <span class="speakers">{speakers}</span>}
-  </span>
-  <span class="badge"><Badge>{slideCount(lang, event.slides.length)}</Badge></span>
-  <span class="arrow"><Icon name="arrow-right" /></span>
+<a class="programme-row" href={eventPath(lang,event.slug)}>
+  <div class="row-cover">{cover ? <img src={cover} srcset={await imageSources(cover,[160,256])} sizes="105px" alt="" width="160" height="90" loading="lazy" /> : <span>{event.code}</span>}</div>
+  <div class="row-info">
+    <p class="meta-line"><b>{event.code}</b><span>/</span><time datetime={event.date}>{formatDate(event.date,lang)}</time></p>
+    <h4>{event.title}</h4>{people && <p class="row-people">{people}</p>}
+  </div>
+  <span class="resource-kind"><Icon name={video ? 'play-circle' : 'stack'}/>{video ? 'Replay' : event.slides.length ? slideCount(lang,event.slides.length) : 'GitHub'}</span>
+  <Icon name="arrow-up-right"/>
 </a>
-
 <style>
-  .row {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'code date'
-      'main main'
-      'badge arrow';
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    padding: var(--space-6) var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-  /* Hover tint lives on a pseudo-element so only opacity animates, never a background. */
-  .row::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: var(--z-base);
-    border-radius: var(--radius-card);
-    background: var(--color-accent-soft);
-    opacity: 0;
-  }
-  .row > * {
-    position: relative;
-    z-index: var(--z-raised);
-  }
-  .row:hover::before,
-  .row:focus-visible::before {
-    opacity: 1;
-  }
-  .row:focus-visible {
-    border-radius: var(--radius-card);
-  }
-  .code {
-    grid-area: code;
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-small);
-    font-weight: 600;
-  }
-  .date {
-    grid-area: date;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-small);
-    white-space: nowrap;
-  }
-  .main {
-    grid-area: main;
-    display: grid;
-    gap: var(--space-1);
-  }
-  .title {
-    font-size: var(--text-xl);
-    font-weight: 650;
-    letter-spacing: var(--tracking-snug);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .speakers {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
-    overflow-wrap: anywhere;
-  }
-  .badge {
-    grid-area: badge;
-    justify-self: start;
-  }
-  .arrow {
-    grid-area: arrow;
-    display: inline-flex;
-    font-size: 1.5rem;
-    color: var(--color-accent);
-  }
-  /*
-   * Desktop: one line per row. Columns: code, title block, date, slide count, arrow.
-   * Media queries cannot read custom properties: 40rem is the tablet breakpoint.
-   */
-  @media (min-width: 40rem) {
-    .row {
-      /* The title takes all free width; code, date, count and arrow size to their content. */
-      grid-template-columns: 4.5rem minmax(0, 1fr) auto auto 1.5rem;
-      grid-template-areas: 'code main date badge arrow';
-      gap: var(--space-4);
-      padding-inline: var(--space-4);
-    }
-    .date {
-      text-align: end;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .row::before {
-      transition: opacity var(--duration-base) var(--ease-out);
-    }
-    .title {
-      transition: transform var(--duration-base) var(--ease-out);
-    }
-    .arrow {
-      transform: translateX(-0.5rem);
-      opacity: 0.5;
-      transition:
-        transform var(--duration-base) var(--ease-out),
-        opacity var(--duration-base) var(--ease-out);
-    }
-    .row:hover .title,
-    .row:focus-visible .title {
-      transform: translateX(0.5rem);
-    }
-    .row:hover .arrow,
-    .row:focus-visible .arrow {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    .row:active {
-      transform: translateY(1px);
-    }
+  .programme-row { display:grid; grid-template-columns:6.5rem minmax(0,1fr) auto auto; align-items:center; gap:1.15rem; padding:1.1rem .25rem; border-top:1px solid var(--color-border); text-decoration:none; }
+  .programme-row:hover { background:var(--color-surface-alt); }
+  .row-cover { background:var(--color-surface-alt); display:grid; place-items:center; aspect-ratio:16/9; overflow:hidden; font:500 .9rem var(--font-mono); }
+  .row-cover img { width:100%; height:100%; object-fit:contain; }
+  .row-info .meta-line { margin-bottom:.3rem; }
+  h4 { margin:0; font-size:clamp(1.05rem,1.8vw,1.45rem); font-weight:580; line-height:1.16; }
+  .row-people { margin:.3rem 0 0; font-size:.88rem; color:var(--color-text-muted); }
+  .resource-kind { display:inline-flex; align-items:center; gap:.3rem; color:var(--color-text-muted); font:500 .74rem var(--font-mono); white-space:nowrap; }
+  @media(max-width:45rem) {
+    .programme-row { grid-template-columns:minmax(0,1fr) auto; gap:.4rem .8rem; }
+    .row-cover { display:none; } .row-info { grid-column:1; }
+    .resource-kind { grid-row:2; justify-self:start; } .programme-row > :global(.icon) { grid-row:1; grid-column:2; }
   }
 </style>

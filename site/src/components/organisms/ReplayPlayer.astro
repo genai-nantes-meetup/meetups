@@ -1,0 +1,94 @@
+---
+import type { Lang } from '../../i18n';
+import type { EventEntry } from '../../lib/content/types';
+import { eventThumbnail, recordings } from '../../lib/site/catalog';
+import Icon from '../atoms/Icon.astro';
+type Props = { event: EventEntry; lang: Lang };
+const { event, lang } = Astro.props;
+const fr = lang === 'fr';
+const videos = recordings(event).map(video => ({
+  ...video,
+  title: /^(?:replay|youtube)$/i.test(video.label) ? event.title : video.label.replace(/^Replay\s+/i, ''),
+}));
+const first = videos[0]!;
+---
+<section id="replays" class="replay-shell" aria-label={fr ? 'Replays des présentations' : 'Talk recordings'}>
+  <div class="screen">
+    <a class="replay-poster" href={first.url} aria-label={fr ? 'Lire la vidéo' : 'Play recording'} data-video={first.id} data-title={first.title}>
+      <img src={eventThumbnail(event) || '/meetup-art.webp'} alt="" width="960" height="540" />
+      <svg class="play-icon" viewBox="0 0 68 48" aria-hidden="true">
+        <path fill="currentColor" d="M66.52 7.74a8.52 8.52 0 0 0-6-6.02C55.18.35 34 .35 34 .35S12.82.35 7.48 1.72a8.52 8.52 0 0 0-6 6.02C.1 13.1.1 24.26.1 24.26s0 11.16 1.38 16.52a8.52 8.52 0 0 0 6 6.02C12.82 48.17 34 48.17 34 48.17s21.18 0 26.52-1.37a8.52 8.52 0 0 0 6-6.02c1.38-5.36 1.38-16.52 1.38-16.52s0-11.16-1.38-16.52Z" />
+        <path fill="#fff" d="m27 34.5 18-10.25L27 14Z" />
+      </svg>
+    </a>
+    <template>
+      <iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </template>
+  </div>
+  <div class="playlist">
+    <div class="replay-heading">
+      <h2>{fr ? 'Les replays' : 'Recordings'}</h2>
+      <a class="on-youtube" href={first.url}>YouTube <Icon name="arrow-up-right" /></a>
+    </div>
+    {videos.length > 1 && (
+      <ol aria-label={fr ? 'Choisir un talk' : 'Choose a talk'}>
+        {videos.map((video, index) => (
+          <li>
+            <a href={video.url} data-video={video.id} data-title={video.title} aria-current={index === 0 ? 'true' : undefined}>
+              <Icon name="play-circle" /><span>{video.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.replay-shell').forEach(player => {
+    const screen = player.querySelector<HTMLElement>('.screen')!;
+    const template = screen.querySelector('template')!;
+    const external = player.querySelector<HTMLAnchorElement>('.on-youtube')!;
+    player.addEventListener('click', event => {
+      if (!(event.target instanceof Element) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[data-video]');
+      if (!link) return;
+      event.preventDefault();
+      const frame = screen.querySelector('iframe') ?? template.content.querySelector('iframe')!.cloneNode() as HTMLIFrameElement;
+      frame.title = `YouTube — ${link.dataset.title}`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+      if (!frame.isConnected) screen.replaceChildren(frame);
+      external.href = link.href;
+      player.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      const active = Array.from(player.querySelectorAll<HTMLAnchorElement>('.playlist a[data-video]')).find(item => item.dataset.video === link.dataset.video);
+      active?.setAttribute('aria-current', 'true');
+      frame.focus();
+    });
+  });
+</script>
+<style>
+  .replay-shell {
+    background: var(--brand-night-surface);
+    color: #fff;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .screen { aspect-ratio: 16 / 9; background: var(--brand-night); }
+  .replay-poster { position: relative; display: grid; width: 100%; height: 100%; place-items: center; color: white; }
+  .replay-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .play-icon { position: relative; width: clamp(68px, 21%, 136px); height: auto; color: rgb(60 60 60 / 85%); }
+  .replay-poster:is(:hover, :focus-visible) .play-icon { color: #f00; }
+  .replay-poster:focus-visible { outline-offset: -5px; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .playlist { padding: .8rem clamp(1rem, 2.4vw, 1.65rem); }
+  .replay-heading, .playlist a { display: flex; align-items: center; gap: .55rem; }
+  .replay-heading { justify-content: space-between; flex-wrap: wrap; }
+  h2 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+  .playlist a { min-height: 44px; color: var(--brand-night-text); font-size: .9rem; }
+  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem; list-style: none; padding: 0; margin: .4rem 0 .45rem; }
+  li a {
+    padding: .6rem .8rem; height: 100%; text-decoration: none; border: 1px solid var(--brand-night-border);
+    border-radius: .5rem; line-height: 1.35;
+  }
+  li a:hover, li a[aria-current] { background: var(--brand-night-border); border-color: var(--brand-indigo-light); color: #fff; }
+</style>

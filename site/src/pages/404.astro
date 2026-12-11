@@ -1,5 +1,6 @@
 ---
 import { DEFAULT_LANG, LANGS, t, type Lang } from '../i18n';
+import Icon from '../components/atoms/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { pageTitle } from '../lib/site/page-title';
 import { homePath } from '../lib/site/paths';
@@ -19,52 +20,28 @@ const pathByLang = { fr: homePath('fr'), en: homePath('en') };
   pathByLang={pathByLang}
   noindex
 >
-  <div class="wrap">
-    {
-      sections.map((lang) => (
-        <section lang={lang} class="msg">
-          <h1>{t(lang, 'notFound.title')}</h1>
-          <p>{t(lang, 'notFound.body')}</p>
-          <p>
-            <a class="home" href={homePath(lang)}>
-              {t(lang, 'notFound.home')}
-            </a>
-          </p>
-        </section>
-      ))
-    }
+  <div class="wrap error-layout hero" data-enter>
+    <span class="error-code" aria-hidden="true">404</span>
+    <div>
+      {sections.map((lang, index) => {
+        const Heading = index === 0 ? 'h1' : 'h2';
+        return (
+          <section lang={lang} class="msg">
+            <Heading>{t(lang, 'notFound.title')}</Heading>
+            <p data-moment={index === 0 ? 'word-highlight' : undefined}>{t(lang, 'notFound.body')}</p>
+            <a class="text-link" href={homePath(lang)}>{t(lang, 'notFound.home')}<Icon name="arrow-right" /></a>
+          </section>
+        );
+      })}
+    </div>
   </div>
 </Base>
 
 <style>
-  .wrap {
-    display: grid;
-    gap: var(--space-12);
-    max-width: var(--page-max-width);
-    margin: 0 auto;
-    padding: var(--space-12) var(--page-gutter);
-  }
-  .msg {
-    display: grid;
-    gap: var(--space-3);
-    max-width: 38rem;
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--text-display);
-    font-weight: 700;
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--line-height-tight);
-  }
-  p {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-lg);
-  }
-  .home {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    font-weight: 600;
-  }
+  .error-layout { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
+  .error-code { background:var(--color-accent-soft); padding:clamp(2rem,6vw,5rem) 1rem; text-align:center; font: 500 clamp(5rem, 15vw, 13rem)/.95 var(--font-mono); letter-spacing: -.09em; color: var(--color-accent-strong); }
+  .msg + .msg { border-top: 1px solid var(--color-border); margin-top: 1.25rem; padding-top: 1.25rem; }
+  h1, h2 { margin: 0; letter-spacing: -.04em; }
+  p { margin: .5rem 0; color: var(--color-text-muted); }
+  @media (min-width: 46rem) { .error-layout { grid-template-columns: 1fr 1.3fr; } }
 </style>

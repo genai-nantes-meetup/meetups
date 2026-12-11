@@ -37,6 +37,11 @@ export function parseEventReadme(md: string): {
   const result: Record<SectionKey, Link[]> = { speakers: [], eventLinks: [], resources: [] };
   let current: SectionKey | null = null;
   for (const line of md.split(/\r?\n/)) {
+    if (/^Replay\s*:/i.test(line.trim())) {
+      result.resources.push(...linksOfBullet(line.trim()));
+      current = null;
+      continue;
+    }
     const header = SECTION_HEADER.exec(line.trim());
     if (header) {
       current = SECTION_BY_NAME[header[1]!.toLowerCase()]!;

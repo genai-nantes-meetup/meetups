@@ -19,6 +19,14 @@ export function computeStats(events: EventEntry[]): SiteStats {
   return { eventCount: events.length, slideCount, firstYear };
 }
 
+/** Average gap between consecutive event dates, rounded to the nearest day. */
+export function meanIntervalDays(events: ReadonlyArray<{ date: string }>): number | null {
+  if (events.length < 2) return null;
+  const dates = events.map(event => Date.parse(event.date));
+  const millisecondsPerDay = 86_400_000;
+  return Math.round((Math.max(...dates) - Math.min(...dates)) / millisecondsPerDay / (dates.length - 1));
+}
+
 /** The most recent event by date, independent of the input order; null for an empty list. */
 export function latestEvent(events: EventEntry[]): EventEntry | null {
   let latest: EventEntry | null = null;

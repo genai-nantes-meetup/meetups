@@ -1,18 +1,9 @@
 ---
 import { LOGO_PATH } from '../../lib/site/assets';
-
-type Props = { size?: number };
-
-const DEFAULT_SIZE = 40;
-const { size = DEFAULT_SIZE } = Astro.props;
+type Props = { size?: number; loading?: 'lazy' | 'eager' };
+const { size = 40, loading = 'eager' } = Astro.props;
 ---
-
-<!-- Decorative: the visible site name sits right next to it. -->
-<img src={LOGO_PATH} alt="" width={size} height={size} class="logo" />
-
+<img class="logo" src={LOGO_PATH} width={size} height={size} alt="" {loading} decoding="async" />
 <style>
-  .logo {
-    border-radius: var(--radius-logo);
-    flex: none;
-  }
+  .logo { flex: none; border-radius: var(--radius-logo); }
 </style>

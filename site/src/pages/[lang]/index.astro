@@ -1,41 +1,116 @@
 ---
-import CommunityTeaser from '../../components/organisms/CommunityTeaser.astro';
-import EventList from '../../components/organisms/EventList.astro';
-import Hero from '../../components/organisms/Hero.astro';
-import LatestSpotlight from '../../components/organisms/LatestSpotlight.astro';
-import NumbersStrip from '../../components/organisms/NumbersStrip.astro';
-import { LANGS, isLang, t } from '../../i18n';
+import { Image } from 'astro:assets';
+import palace from '../../../assets-src/palace-nantes.webp';
+import { LANGS, type Lang } from '../../i18n';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/atoms/Icon.astro';
+import SpeakerPortrait from '../../components/atoms/SpeakerPortrait.astro';
+import SeasonPartners from '../../components/organisms/SeasonPartners.astro';
+import UpcomingMeetup from '../../components/organisms/UpcomingMeetup.astro';
+import EventCard from '../../components/molecules/EventCard.astro';
 import { loadEvents } from '../../lib/content/load-events';
-import { REPO_ROOT } from '../../lib/site/links';
-import { homePath } from '../../lib/site/paths';
-import { computeStats, latestEvent } from '../../lib/site/stats';
+import { directory, eventPeople, localizedPaths, schedule, speakerPath, speakerPhoto } from '../../lib/site/catalog';
+import figures from '../../data/community-figures.json';
+import { computeStats, meanIntervalDays } from '../../lib/site/stats';
+import { MEETUP_URL, EVENTBRITE_URL, REPO_ROOT, SITE_URL, TALK_PROPOSAL_URL } from '../../lib/site/links';
 
-export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
-}
-
-/** Id of the events index: the hero's primary button anchors to it. */
-const EVENTS_ANCHOR = 'events';
-
-const { lang } = Astro.params;
-if (!isLang(lang)) throw new Error(`Unsupported language "${lang}"`);
-
-const events = await loadEvents(REPO_ROOT);
-const stats = computeStats(events);
-const latest = latestEvent(events);
-const pathByLang = { fr: homePath('fr'), en: homePath('en') };
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const fr = lang === 'fr';
+const all = await loadEvents(REPO_ROOT);
+const { upcoming, past } = schedule(all);
+const speakers = directory(past);
+const stats = computeStats(past);
+const reportYear = figures.asOf.slice(0, 4);
+const yearEvents = figures.events.filter(event => event.date.startsWith(reportYear));
+const interval = meanIntervalDays(yearEvents);
+const recent = [...upcoming].reverse().concat(past.slice(0, 3));
+const portraits = [...new Map(past.flatMap(eventPeople).map(person => [person.slug, person])).values()]
+  .flatMap(person => { const photo = speakerPhoto(person.slug); return photo ? [{ ...person, photo }] : []; }).slice(0, 3);
+const archive = `/${lang}/events/`;
+const description = fr
+  ? 'Le meetup gratuit de l’IA générative à Nantes. Venez pour une démo, posez vos questions aux intervenants et poursuivez la discussion à l’apéro.'
+  : 'The free generative AI meetup in Nantes. Come for a demo, ask the speakers a question and continue the conversation over drinks.';
 ---
-
-<Base
-  lang={lang}
-  title={t(lang, 'site.title')}
-  description={t(lang, 'site.description')}
-  pathByLang={pathByLang}
->
-  <Hero lang={lang} eventsAnchor={EVENTS_ANCHOR} />
-  <NumbersStrip stats={stats} lang={lang} />
-  {latest && <LatestSpotlight event={latest} lang={lang} />}
-  <EventList events={events} lang={lang} id={EVENTS_ANCHOR} />
-  <CommunityTeaser lang={lang} />
+<Base {lang} title={fr ? 'GenAI Nantes — Le meetup de l’IA générative à Nantes' : 'GenAI Nantes — The generative AI meetup in Nantes'}
+  {description} pathByLang={localizedPaths()} structuredData={{ '@type': 'Organization', name: 'GenAI Nantes', url: SITE_URL,
+    sameAs: [MEETUP_URL, EVENTBRITE_URL], parentOrganization: { '@type': 'Organization', name: 'Naomakers', url: 'https://naomakers.com/' } }}>
+  <section class="home-hero hero" data-enter aria-labelledby="home-title">
+    <div class="wrap home-cover">
+      <div class="cover-spread hero-text">
+      <div class="hero-message">
+        <p class="eyebrow"><span class="status-dot"></span>{fr ? 'Meetup gratuit' : 'Free meetup'}<i class="meta-slash" aria-hidden="true"></i>{fr ? 'En présentiel' : 'In person'}</p>
+        <h1 id="home-title" data-enter-whole>
+          {fr ? <>Le meetup <br/>d’IA générative</> : <>The generative <br/>AI meetup</>}
+          {' '}<em>{fr ? 'à Nantes.' : 'in Nantes.'}</em>
+        </h1>
+        <p class="hero-lead">{fr ? 'Un talk, des démos et un apéro avec celles et ceux qui font de l’IA à Nantes.' : 'Live demos, lessons from real projects and a drink with the people building with AI in Nantes.'}</p>
+        <div class="hero-actions">
+          <a class="btn primary" href={MEETUP_URL}>{fr ? 'Rejoindre le meetup' : 'Join the meetup'}<Icon name="arrow-up-right" /></a>
+          <a class="text-link" href={archive}>{fr ? 'Les archives' : 'The archive'}<Icon name="arrow-right" /></a>
+        </div>
+      </div>
+      <UpcomingMeetup events={[...upcoming].reverse().concat(past.slice(0, 1))} {lang}/>
+      </div>
+      <div class="cover-facts">
+        <a href={archive}><b>{stats.eventCount}</b><span>{fr ? 'éditions archivées' : 'archived events'}{stats.firstYear && <small> {fr ? 'depuis' : 'since'} {stats.firstYear}</small>}</span></a>
+        <a href={`${MEETUP_URL}/events/?type=past`}><b>{yearEvents.length}</b><span>{fr ? 'événements en' : 'events in'} {reportYear}
+          {interval !== null && <small>{fr ? `environ un tous les ${interval} jours` : `about one every ${interval} days`}</small>}</span></a>
+        <a href={MEETUP_URL}><b>{figures.meetup.rating.toLocaleString(lang)}/5</b><span>{fr ? `sur ${figures.meetup.ratings} avis Meetup` : `from ${figures.meetup.ratings} Meetup ratings`}</span></a>
+        <a href={`/${lang}/speakers/`}><b>{speakers.length}</b><span>{fr ? 'intervenants' : 'speakers'}</span></a>
+        <a href={MEETUP_URL}><b>{figures.meetup.members.toLocaleString(lang)}</b><span>{fr ? 'membres Meetup' : 'Meetup members'}</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="home-library" id="events">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">{fr ? 'Les archives' : 'The archive'}</p><h2>{fr ? 'Dernières rencontres' : 'Recent meetups'}</h2></div>
+        <a class="text-link" href={archive}>{fr ? 'Toutes les rencontres' : 'All meetups'}<Icon name="arrow-right" /></a></div>
+      <div class="card-grid">
+        {recent.map(event => <div data-recent-date={event.date} hidden={upcoming.includes(event)}><EventCard {event} {lang} gallery editorial /></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="first-visit">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">{fr ? 'Infos pratiques' : 'Practical information'}</p>
+        <h2>{fr ? 'Votre premier meetup.' : 'Your first meetup.'}</h2>
+        <details open><summary>{fr ? 'Comment se passe un meetup ?' : 'What happens at a meetup?'}</summary>
+          <p>{fr ? 'On commence par l’actualité de l’IA, puis un invité présente un projet et répond aux questions. La discussion continue autour d’un verre.' : 'We start with AI news, then a guest presents a project and takes questions. We carry on talking over drinks.'}</p></details>
+        <details><summary>{fr ? 'Faut-il déjà connaître l’IA ?' : 'Do I need AI experience?'}</summary>
+          <p>{fr ? 'Les soirées sont ouvertes à toutes et tous. Le sujet et le format sont annoncés à l’avance pour vous aider à choisir.' : 'Everyone is welcome. We announce the topic and format in advance so you can choose a session that interests you.'}</p></details>
+        <details><summary>{fr ? 'Où et comment s’inscrire ?' : 'Where do we meet and how do I register?'}</summary>
+          <p>{fr ? 'Le lieu change selon la soirée. Le Palace fait partie des lieux qui nous accueillent à Nantes. Retrouvez l’adresse et l’inscription gratuite sur ' : 'The venue changes with each event. Le Palace is one of our hosts in Nantes. Find the address and register for free on '}
+            <a href={MEETUP_URL}>Meetup</a> {fr ? 'ou' : 'or'} <a href={EVENTBRITE_URL}>Eventbrite</a>.</p></details>
+      </div>
+      <figure class="visit-photo" data-moment="picture-develops"><Image src={palace} widths={[360,540,720,960]} sizes="(max-width: 720px) 90vw, 42vw" width={720} height={770} fit="cover" data-source="client" data-subject="Le Palace" alt={fr ? 'La verrière du Palace à Nantes pendant le hackathon SHIFT.' : 'The glass-roofed hall at Le Palace in Nantes during the SHIFT hackathon.'} loading="lazy" /></figure>
+    </div>
+  </section>
+  <section class="home-community">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">{fr ? 'La communauté' : 'The community'}</p><h2>{fr ? 'Au micro à Nantes' : 'On the mic in Nantes'}</h2></div>
+        <a class="text-link" href={`/${lang}/speakers/`}>{fr ? 'Tous les intervenants' : 'All speakers'}<Icon name="arrow-right" /></a></div>
+      <div class="community-lineup">
+        {portraits.map(person => <a class="lineup-person card card--open" href={speakerPath(lang, person.slug)}><div class="lineup-photo"><SpeakerPortrait name={person.name} photo={person.photo} size={256} sizes="(max-width: 42rem) 42vw, 260px" zoom /></div><span>{person.name}<Icon name="arrow-right"/></span></a>)}
+        <a class="open-mic card card--open" href={TALK_PROPOSAL_URL}><Icon name="microphone-stage"/><div><h3>{fr ? 'À vous le micro.' : 'Take the mic.'}</h3>
+          <p data-moment="word-highlight">{fr ? 'Un projet à montrer, une expérience à raconter ? Proposez votre sujet à l’équipe.' : 'Have a project to show or a lesson to share? Send your talk idea to the team.'}</p>
+          <span class="talk-action">{fr ? 'Proposer un talk' : 'Propose a talk'}<Icon name="arrow-up-right"/></span></div></a>
+      </div>
+      <SeasonPartners {lang} onHome />
+    </div>
+  </section>
 </Base>
+<script>
+  import { parisDate } from '../../lib/site/paris-date';
+  function showRecent() {
+    const today = parisDate();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-recent-date]').forEach(card => {
+      card.hidden = card.dataset.recentDate! >= today || shown >= 3;
+      if (!card.hidden) shown++;
+    });
+  }
+  showRecent();
+  window.addEventListener('pageshow', showRecent);
+</script>

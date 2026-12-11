@@ -13,5 +13,6 @@ Event:
 Resources:
 - [Slides GenAI News](./genai-news.pdf)
 - [Slides Conf' Raconte](./assistant-vocal.pdf)
+- [Replay Intègre un assistant vocal dans ta webapp](https://www.youtube.com/watch?v=fcqVOvESQ8o)
 
 ![image](https://github.com/user-attachments/assets/8982136f-7a5d-4136-810a-65fcc44e8d18)

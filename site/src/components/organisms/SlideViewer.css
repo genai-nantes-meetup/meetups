@@ -3,72 +3,57 @@
  * tokens.css. The buttons mirror atoms/Button.astro (an island cannot render Astro components).
  */
 
-.sv {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  min-width: 0;
-}
-
-/* One chooser: real links before hydration, toggle buttons after. */
-.sv-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
+.sv-list {
   list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: .85rem;
 }
-
-.sv-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  max-width: 100%;
-  min-height: 2.75rem; /* 44px touch target */
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--font-size-small);
-  font-weight: 600;
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.sv-tab:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent-strong);
-}
-
-.sv-tab[aria-pressed='true'] {
-  border-color: transparent;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.sv-tab-title {
+.sv-list > li {
   min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: .65rem;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.sv-list > li:has([aria-expanded="true"]) { border-color: var(--color-accent); }
+.sv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  height: 100%;
+}
+.sv-preview, .sv-format {
+  width: 100%;
+  height: 100%;
+  min-height: 7rem;
+  background: var(--color-surface-alt);
+}
+.sv-preview { object-fit: contain; }
+.sv-format { display: grid; place-items: center; color: var(--color-accent); font: 600 1.65rem var(--font-mono); }
+.sv-details { display: flex; flex-direction: column; align-items: flex-start; padding: .8rem 1rem .4rem; }
+.sv-title {
+  color: var(--color-text);
+  font-weight: 650;
   overflow-wrap: anywhere;
+  text-decoration: none;
 }
-
-.sv-kind {
-  flex: none;
-  padding: 0 var(--space-2);
-  border: 1px solid currentcolor;
-  border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+.sv-title:hover { text-decoration: underline; }
+.sv-details small { color: var(--color-text-muted); margin: .25rem 0; font-family: var(--font-mono); }
+.sv-details .sv-btn {
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  text-align: start;
 }
-
-.sv-size {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
+.sv-details .sv-btn::after { content: '↓'; margin-inline-start: .45rem; }
+.sv-details .sv-btn[aria-expanded="true"]::after { content: '↑'; }
+.sv-panel { margin-top: .85rem; }
+.sv-panel > a { align-self: flex-start; }
 
 .sv-btn,
 .sv-link {
@@ -114,16 +99,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .sv-btn,
-  .sv-link,
-  .sv-tab {
+  .sv-link {
     transition:
       transform var(--duration-fast) var(--ease-press),
       background-color var(--duration-fast) var(--ease-press);
   }
 
   .sv-btn:active:not(:disabled),
-  .sv-link:active,
-  .sv-tab:active {
+  .sv-link:active {
     transform: translateY(1px) scale(0.98);
   }
 }
@@ -160,6 +143,7 @@
 
 /* Placeholder shown until the slide is opened: same 16:9 footprint as the viewer, no layout jump. */
 .sv-poster {
+  width: 100%;
   display: grid;
   place-content: center;
   justify-items: center;
