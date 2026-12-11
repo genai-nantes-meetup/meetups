@@ -1,0 +1,166 @@
+---
+import { LANGS, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import EventRow from '../../../components/molecules/EventRow.astro';
+import PageHead from '../../../components/molecules/PageHead.astro';
+import EventCard from '../../../components/molecules/EventCard.astro';
+import { loadEvents } from '../../../lib/content/load-events';
+import { localizedPaths, recordings, schedule } from '../../../lib/site/catalog';
+import { groupByYear } from '../../../lib/site/group-by-year';
+import Icon from '../../../components/atoms/Icon.astro';
+import { MEETUP_URL, REPO_ROOT } from '../../../lib/site/links';
+import { pageTitle } from '../../../lib/site/page-title';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const fr = lang === 'fr';
+const events = await loadEvents(REPO_ROOT);
+const { upcoming } = schedule(events);
+const groups = groupByYear(events);
+const announced = new Set(upcoming.map(event => event.slug));
+const title = fr ? 'Les rencontres.' : 'The meetups.';
+const intro = fr
+  ? 'Retrouvez une conférence par année ou par sujet, puis ouvrez son replay, ses slides ou ses fichiers sur GitHub.'
+  : 'Find a talk by year or topic, then watch the recording, browse the slides or explore the files on GitHub.';
+---
+
+<Base
+  lang={lang}
+  title={pageTitle(lang, title)}
+  description={intro}
+  pathByLang={localizedPaths('events/')}
+>
+  <PageHead {title} {intro} eyebrow={fr ? 'Programme et archives' : 'Programme and archive'}>
+    <a class="text-link" href={MEETUP_URL}>{fr ? 'Suivre les prochaines dates' : 'Follow upcoming dates'}<Icon name="arrow-up-right"/></a>
+  </PageHead>
+  {
+    upcoming.length > 0 && (
+      <section class="wrap page-section" id="upcoming-programme">
+        <h2>{fr ? 'À venir' : 'Coming up'}</h2>
+        <div class="archive-grid">
+          {upcoming.map((event) => (
+            <div data-upcoming={event.date}><EventCard {event} {lang} gallery /></div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <section class="wrap page-section gallery-index" aria-labelledby="archive-title">
+    <h2 id="archive-title" class:list={[{ 'sr-only': !upcoming.length }]}>{fr ? 'Historique' : 'Archive'}</h2>
+    <details id="archive-tools" hidden>
+      <summary>{fr ? 'Filtrer les meetups' : 'Filter meetups'}</summary>
+      <form class="filters" id="archive-filter">
+        <label>
+          {fr ? 'Rechercher' : 'Search'}
+          <input type="search" name="query" placeholder={fr ? 'Sujet, speaker, épisode…' : 'Topic, speaker, episode…'} />
+        </label>
+        <label>
+          {fr ? 'Année' : 'Year'}
+          <span class="year-select">
+            <select name="year">
+              <option value="">{fr ? 'Toutes les années' : 'All years'}</option>
+              {groups.map((g) => <option>{g.year}</option>)}
+            </select>
+          </span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="replay" />{fr ? 'Avec replay' : 'With recording'}
+        </label>
+      </form>
+    </details>
+    <p
+      id="result-count"
+      class="result-count"
+      aria-live="polite"
+      data-label={fr ? 'Rencontres trouvées' : 'Meetups found'}
+    >
+    </p>
+    <p class="empty-state" id="empty-archive" hidden>{fr ? 'Aucun meetup ne correspond à ces filtres.' : 'No meetups match these filters.'} <button type="reset" form="archive-filter">{fr ? 'Effacer les filtres' : 'Clear filters'}</button></p>
+    {
+      groups.map((g) => (
+        <section data-year={g.year} class="archive-group" hidden={g.events.every(e => announced.has(e.slug))}>
+          <>
+            <h3 data-moment={g === groups[0] ? "word-highlight" : undefined}>{g.year}</h3>
+            <ul class="programme-list">
+              {g.events.map((event) => (
+                <li
+                  data-date={event.date} hidden={announced.has(event.slug)}
+                  data-search={[event.folder, ...event.speakers.map((s) => s.label)].join(' ')}
+                  data-recorded={recordings(event).length > 0 ? 'yes' : 'no'}
+                >
+                  <EventRow {event} {lang} />
+                </li>
+              ))}
+            </ul>
+          </>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+<script>
+  import { parisDate } from '../../../lib/site/paris-date';
+  const form = document.querySelector<HTMLFormElement>('#archive-filter')!;
+  const count = document.querySelector<HTMLElement>('#result-count')!;
+  const normalize = (value: string) =>
+    value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const groups = document.querySelectorAll<HTMLElement>('[data-year]');
+  function filterArchive() {
+    const today = parisDate();
+    const programme = document.querySelector<HTMLElement>('#upcoming-programme');
+    if (programme) {
+      const entries = Array.from(programme.querySelectorAll<HTMLElement>('[data-upcoming]'));
+      entries.forEach(entry => { entry.hidden = entry.dataset.upcoming! < today; });
+      programme.hidden = entries.every(entry => entry.hidden);
+    }
+    const data = new FormData(form);
+    const query = normalize(String(data.get('query') || ''));
+    let total = 0;
+    groups.forEach((group) => {
+      let visible = 0;
+      group.querySelectorAll<HTMLElement>('[data-recorded]').forEach((row) => {
+        row.hidden = row.dataset.date! >= today ||
+          Boolean(data.get('year') && group.dataset.year !== data.get('year')) ||
+          Boolean(data.has('replay') && row.dataset.recorded !== 'yes') ||
+          !normalize(`${row.textContent} ${row.dataset.search}`).includes(query);
+        if (!row.hidden) visible++;
+      });
+      group.hidden = visible === 0;
+      total += visible;
+    });
+    document.getElementById('empty-archive')!.hidden = total > 0;
+    count.textContent = `${count.dataset.label} · ${total}`;
+  }
+  window.addEventListener('pageshow', filterArchive);
+  const controls = document.querySelector<HTMLDetailsElement>('#archive-tools')!;
+  const compact = window.matchMedia('(max-width: 44rem)');
+  const sizeControls = () => { controls.open = !compact.matches; };
+  sizeControls();
+  compact.addEventListener('change', sizeControls);
+  controls.hidden = false;
+  form.addEventListener('input', filterArchive);
+  form.addEventListener('reset', () => requestAnimationFrame(filterArchive));
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    filterArchive();
+  });
+  filterArchive();
+</script>
+
+<style>
+  .gallery-index { margin-top:clamp(1.5rem,4vw,3rem); }
+  .gallery-index > h2:not(.sr-only) { margin-bottom:1.25rem; }
+  #archive-tools > summary { cursor:pointer; padding:.7rem 1rem; border:1px solid var(--color-border); font-weight:600; }
+  .filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(10rem,15rem) auto; align-items:end; gap:1rem 1.5rem; border-block:1px solid var(--color-border); padding:1.2rem 0; }
+  .filters label { display:grid; gap:.35rem; font-size:.88rem; font-weight:560; }
+  input[type='search'], select { min-width:0; width:100%; min-height:46px; border:1px solid var(--color-border); border-radius:.18rem; padding:.6rem .8rem; font:inherit; background:var(--color-surface); color:var(--color-text); }
+  .filters .check { display:flex; align-items:center; min-height:46px; gap:.4rem; }
+  .check input { accent-color:var(--color-text); width:1rem; height:1rem; }
+  .result-count { color:var(--color-text-muted); }
+  .empty-state { padding:1rem; background:var(--color-surface-alt); }
+  .empty-state button { min-height:44px; padding:0 .4rem; background:transparent; color:inherit; border:0; cursor:pointer; text-decoration:underline; }
+  .archive-group { display:grid; grid-template-columns:minmax(6rem,.23fr) minmax(0,1fr); gap:1rem 3%; margin-top:clamp(2rem,4vw,4rem); }
+  .archive-group h3 { margin:0; font:500 clamp(2.4rem,4.2vw,4.3rem)/1 var(--font-mono); letter-spacing:-.08em; }
+  .programme-list { list-style:none; margin:0; padding:0; }
+  @media(min-width:44.01rem) { #archive-tools > summary { display:none; } }
+  @media(max-width:44rem) { .filters,.archive-group { grid-template-columns:minmax(0,1fr); } .filters { padding:1rem; background:var(--color-surface-alt); } }
+</style>

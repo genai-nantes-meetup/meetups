@@ -49,9 +49,9 @@ Site data lives in JSON files under `src/data/`. `src/data/schema.ts` validates 
 
 - `site.json`: `siteUrl` (production origin), `repositoryUrl`, and `links.meetup`, `links.eventbrite`, `links.linkedin`.
 - `team.json`: organizers in display order. Fields: `name`, `linkedin`, `photo`.
-- `partners.json`: partners in display order. Fields: `name`, `url`, `logo`, `width`, `height` (intrinsic size of the optimized logo, integers).
+- `partners.json`: partners in display order. Fields: `name`, `url`, `years`, `logo`, `width`, `height` (intrinsic size of the optimized logo, integers).
 - Rules: every URL starts with `https://`, names are unique and non-empty, image paths start with `/community/` and exist under `public/`.
-- These lists mirror the root README sections `Organisateurs` and `Partenaires`. Edit both by hand.
+- The team mirrors the root README. Keep current sponsors in sync and preserve previous years in the site register.
 
 Add a partner logo:
 
@@ -91,3 +91,38 @@ npx wrangler pages deploy dist --project-name <name>
 - Sources are never modified: only the copy in `dist/` is compressed.
 - Accented file names in macOS decomposed form (NFD) are not normalized. Behavior on Cloudflare is unverified.
 - `assets-src/` holds original images. It is not shipped.
+
+## Programme, replays and directories
+
+The homepage reads the public iCalendar feed at the Meetup group’s `/events/ical/` URL.
+It renders the next event at build time. The Cloudflare Pages Function at
+`/api/meetup-calendar` refreshes the agenda between builds, without credentials.
+The browser checks again when the tab becomes visible and every five minutes.
+Times are compared in Europe/Paris. Once a meetup ends, the next announcement
+takes its place. With no upcoming announcement the homepage features the most
+recent archived meetup, linking to its last recording when available.
+
+An announcement can appear before its episode folder exists. Add the event to
+the root index and its own README to publish the archive page, speakers, slides
+and replays. Include the Meetup event URL so the homepage can match the live
+announcement to that page even if the date changes.
+
+The season poster uses the elephant illustration from the community slide in the S3E04 news deck.
+The photograph of Le Palace comes from the Naomakers SHIFT archive. For a home-page edition preview,
+add a WebP still from the talk to `public/editions/<episode-slug>.webp`. Episodes without a selected
+still use their archive cover. The three previews for S5E04, S5E03 and S5E02 come from the PS Vita,
+marketing second brain and Rodz presentations respectively.
+
+YouTube links in the resources and the older standalone Replay format appear in the video player.
+The speaker directory groups LinkedIn person profiles by profile identifier so spelling variants do
+not split a speaker. Organisation and project links stay on the event as resources.
+
+Each entry in `src/data/partners.json` has a `years` map. Use `major`, `minor`, or `unrecorded`
+when the level is unknown. A year describes a documented appearance during the calendar year.
+The initial register uses the repository partner lists (commits a1b42a3, 5f36625, cb84167,
+49cbffd, f8d65b0 and 70b1211). The separate highlighted SII row is interpreted as major,
+the second row as minor. The Gold/Silver partner slide in S5E01 confirms this hierarchy. For 2023 and early
+2024, the sponsor slides in S1E02, S2E01, S2E02 and S2E04 also document Seyos, Le Wagon,
+Snipr and Screeb. The register retains their historical platinum labels when documented.
+The [opening slide from the April 2024 Nuit des meetups](../S2E08%20-%20Nuit%20des%20meetups/nuit-des-meetups.pdf#page=1)
+also credits Seyos without specifying a sponsorship level.

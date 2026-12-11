@@ -20,6 +20,8 @@ export type EventEntry = {
   title: string;
   /** Real folder name at the repo root. */
   folder: string;
+  cover?: string;
+  venue?: string;
   speakers: Link[];
   eventLinks: Link[];
   resources: Link[];

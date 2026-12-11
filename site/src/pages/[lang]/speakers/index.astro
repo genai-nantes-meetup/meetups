@@ -1,0 +1,97 @@
+---
+import { LANGS, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import SpeakerPortrait from '../../../components/atoms/SpeakerPortrait.astro';
+import PageHead from '../../../components/molecules/PageHead.astro';
+import Icon from '../../../components/atoms/Icon.astro';
+import { loadEvents } from '../../../lib/content/load-events';
+import { directory, localizedPaths, speakerPath, speakerPhoto } from '../../../lib/site/catalog';
+import { REPO_ROOT, TALK_PROPOSAL_URL } from '../../../lib/site/links';
+import { pageTitle } from '../../../lib/site/page-title';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const fr = lang === 'fr';
+const speakers = directory(await loadEvents(REPO_ROOT));
+const title = fr ? 'Les intervenants.' : 'The speakers.';
+const intro = fr
+  ? 'Retrouvez les intervenantes et intervenants du meetup, leurs conférences et les ressources qu’ils ont partagées.'
+  : 'Meet the people behind the talks and explore the recordings and resources they have shared.';
+---
+
+<Base
+  lang={lang}
+  title={pageTitle(lang, title)}
+  description={intro}
+  pathByLang={localizedPaths('speakers/')}
+>
+  <PageHead {title} {intro} eyebrow={fr ? 'À la tribune' : 'On stage'}>
+    <a href={TALK_PROPOSAL_URL} class="text-link">{fr ? 'Proposer un talk' : 'Propose a talk'}<Icon name="arrow-up-right" /></a>
+  </PageHead>
+  <div class="wrap directory-page">
+    <div class="directory-tools">
+      <p class="directory-count" aria-live="polite" aria-atomic="true">{speakers.length} {fr ? 'intervenants' : 'speakers'}</p>
+      <label id="speaker-search" hidden>
+        <span class="sr-only">{fr ? 'Rechercher par nom ou sujet' : 'Search by name or topic'}</span>
+        <Icon name="magnifying-glass" />
+        <input type="search" aria-controls="speaker-results" placeholder={fr ? 'Rechercher par nom ou sujet' : 'Search by name or topic'} />
+      </label>
+    </div>
+    <ul class="people-list" id="speaker-results">
+      {speakers.map((speaker, index) => (
+        <li data-search={[speaker.name, ...speaker.events.map(event => event.title)].join(' ')}>
+          <a class="card" href={speakerPath(lang, speaker.slug)} aria-labelledby={`name-${speaker.slug}`}>
+            <SpeakerPortrait name={speaker.name} photo={speakerPhoto(speaker.slug)} size={112} sizes="112px" loading={index < 5 ? 'eager' : 'lazy'} />
+            <div class="speaker-caption">
+              <h2 id={`name-${speaker.slug}`}>{speaker.name}</h2>
+              <p>{speaker.events[0]!.title}</p>
+              <small>{speaker.events.length} meetup{speaker.events.length > 1 ? 's' : ''} <Icon name="arrow-right" /></small>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p id="no-speakers" hidden>{fr ? 'Aucun résultat. Essayez un autre nom ou sujet.' : 'No results. Try another name or topic.'}</p>
+  </div>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLElement>('#speaker-search')!;
+  const input = search.querySelector('input')!;
+  const count = document.querySelector<HTMLElement>('.directory-count')!;
+  const empty = document.querySelector<HTMLElement>('#no-speakers')!;
+  const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('#speaker-results > li'), el => ({
+    el, terms: normalize(el.dataset.search ?? ''),
+  }));
+  function filter() {
+    const words = normalize(input.value).trim().split(/\s+/);
+    let matches = 0;
+    for (const { el, terms } of entries) {
+      el.hidden = !words.every(word => terms.includes(word));
+      if (!el.hidden) matches++;
+    }
+    const noun = document.documentElement.lang === 'fr' ? 'intervenant' : 'speaker';
+    count.textContent = `${matches} ${noun}${matches === 1 ? '' : 's'}`;
+    empty.hidden = matches > 0;
+  }
+  search.hidden = false;
+  input.addEventListener('input', filter);
+  window.addEventListener('pageshow', filter);
+  filter();
+</script>
+
+<style>
+  .directory-page { padding-block:clamp(1.5rem,3vw,2.5rem) var(--section-space); }
+  .directory-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; margin-bottom:1.5rem; }
+  .directory-count { margin:0; }
+  #speaker-search { position:relative; display:flex; align-items:center; width:min(100%,24rem); }
+  #speaker-search :global(.icon) { position:absolute; left:.85rem; pointer-events:none; }
+  input { width:100%; min-height:46px; padding:.6rem .8rem .6rem 2.45rem; border:1px solid var(--color-border); border-radius:.2rem; color:var(--color-text); background:var(--color-surface); }
+  .people-list { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; padding:0; margin:0; }
+  .people-list a { height:100%; display:grid; grid-template-columns:clamp(4rem,8vw,7rem) minmax(0,1fr); align-items:center; gap:clamp(1rem,2vw,1.6rem); padding-block:1.15rem; border-top:1px solid var(--color-border); color:inherit; text-decoration:none; }
+  .people-list a:is(:hover,:focus-visible) h2 { text-decoration:underline; text-underline-offset:.18em; }
+  .speaker-caption h2 { font-size:clamp(1.3rem,2vw,1.85rem); font-weight:580; margin:0 0 .4rem; }
+  .speaker-caption p { font-size:.92rem; color:var(--color-text-muted); line-height:1.35; margin:0; }
+  .speaker-caption small { display:flex; align-items:center; gap:.5rem; font:500 .75rem var(--font-mono); margin-top:.65rem; }
+  @media(max-width:46rem) { .people-list { grid-template-columns:minmax(0,1fr); } }
+</style>

@@ -1,50 +1,4 @@
-/*
- * "Dusk" design tokens and base reset.
- *
- * Direction: the grainy indigo-to-peach world of the meetup banner, extended to the whole site.
- * One accent (indigo). Peach is a secondary tint used only inside gradients and soft glows,
- * never as a text colour or a button fill. Light and dark follow `prefers-color-scheme`
- * (no toggle): the same token names are defined in both modes, components only read tokens.
- *
- * Breakpoints (media queries cannot read custom properties): 40rem (tablet), 64rem (desktop).
- *
- * Shape system (one, on purpose):
- *   - cards, panels, banner and photos: --radius-card (20px)
- *   - buttons, chips, pills, count badges, avatars: --radius-pill
- *   - flags and the header logo mark keep small radii (--radius-flag, --radius-logo): at 20px
- *     a 40px logo would turn into a circle and a 30x20 flag into a lozenge.
- *
- * z-index scale (always use these, never a bare number):
- *   --z-base 0       normal flow
- *   --z-raised 1     content that must sit above decorative layers (panel text over glows)
- *   --z-header 50    sticky header
- *   --z-grain 90     full-viewport grain overlay (pointer-events: none)
- *   --z-skip 100     skip link, above everything
- *
- * Contrast ratios (WCAG 2.2, AA needs 4.5:1 for text, 3:1 for large text and focus ring).
- * Computed from the hex values below with the WCAG relative-luminance formula.
- *
- * LIGHT
- *   ink #14152B     on page #F6F5FB 16.5:1, on surface #FFFFFF 17.9:1, on alt #ECEBF6 15.2:1
- *   muted #51536F   on page 6.9:1, on surface 7.5:1, on alt 6.3:1, on accent-soft 6.1:1
- *   accent #4349B8  on page 6.7:1, on surface 7.3:1, on alt 6.2:1, on accent-soft 6.0:1;
- *                   white on accent 7.3:1 (primary button), focus ring on page 6.7:1
- *   strong #363C9E  on page 8.4:1, on surface 9.1:1, on accent-soft 7.5:1; white on it 9.1:1
- * DARK
- *   ink #ECEBF7     on page #0E0F1F 16.1:1, on surface #171935 14.5:1, on alt #1D2042 13.3:1
- *   muted #A4A6C6   on page 8.0:1, on surface 7.2:1, on alt 6.6:1, on accent-soft 5.6:1
- *   accent #9AA0FF  on page 8.0:1, on surface 7.2:1, on alt 6.6:1, on accent-soft 5.6:1;
- *                   #0E0F1F on accent 8.0:1 (primary button), focus ring on page 8.0:1
- *   strong #BDC1FF  on page 11.1:1, on surface 10.0:1; #0E0F1F on it 11.1:1
- *
- * Text over gradients (worst stop):
- *   light panel #E5E6F5: ink 14.5:1, muted 6.0:1, strong 7.4:1; hero glow #D9D9F0: ink 12.9:1, muted 5.4:1
- *   dark panel (22% stop, 18% shipped is darker, so higher) #343761: ink 9.5:1, muted 4.7:1, strong 6.6:1;
- *   dark hero glow #2E2B37: ink 11.7:1, muted 5.8:1
- * Flag border on the header page colour: 3.6:1 light, 4.2:1 dark (a graphic, needs 3:1).
- *
- * Hairlines (--color-border) and the grain are decoration, not information: no ratio required.
- */
+/* GenAI Nantes identity, from the original meetup banner. */
 :root {
   color-scheme: light dark;
 
@@ -84,69 +38,46 @@
   --shadow-card: 0 1px 2px rgb(67 73 184 / 10%), 0 8px 24px -12px rgb(67 73 184 / 22%);
   --shadow-media: 0 30px 60px -24px rgb(67 73 184 / 45%), 0 8px 20px -10px rgb(67 73 184 / 25%);
 
-  /* Grain: one fixed overlay, tiny SVG noise. Black specks multiplied onto the light page. */
-  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-opacity: 0.05;
-  --grain-blend: multiply;
-
-  /* ---- Typography --------------------------------------------------------------------- */
-  /* Geist Fallback (see Base.astro) is a metric-adjusted Arial: limits layout shift on font swap. */
   --font-sans: 'Geist Variable', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --font-size-base: 1rem;
-  --font-size-small: 0.875rem;
-  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
-  --text-xl: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
-  --text-2xl: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
-  --text-display: clamp(2.5rem, 1.5rem + 4.6vw, 5rem); /* h1 */
-  --text-numeral: clamp(2.75rem, 1.6rem + 5.4vw, 6rem); /* stat figures, year headings */
-  --text-ghost: clamp(5rem, 2rem + 14vw, 13rem); /* episode code behind the spotlight */
-  --line-height: 1.55;
-  --line-height-tight: 1.05;
-  --tracking-tight: -0.035em; /* display sizes */
-  --tracking-snug: -0.015em; /* section titles */
-
-  /* ---- Spacing ------------------------------------------------------------------------ */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-section: clamp(3.5rem, 2rem + 6vw, 7rem); /* vertical rhythm between home sections */
-
-  /* Side padding is never below 16px on any screen. */
-  --page-gutter: max(var(--space-4), env(safe-area-inset-left));
-  --page-max-width: 72rem;
-  --header-height: 4rem; /* one-line header, under the 72px ceiling */
-  --tap-target: 2.75rem; /* 44px minimum touch target */
-
-  /* ---- Shape -------------------------------------------------------------------------- */
-  --radius-card: 1.25rem; /* 20px */
-  --radius-pill: 999px;
-  --radius-flag: 0.25rem;
-  --radius-logo: 0.5rem;
-
-  /* ---- Motion ------------------------------------------------------------------------- */
-  --duration-fast: 150ms; /* press feedback, colour changes */
-  --duration-base: 280ms; /* hover physics */
-  --duration-slow: 700ms; /* entrances and scroll reveal */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* decelerating: things settle into place */
-  --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
-  --stagger: 90ms; /* delay step between hero entrance elements */
-  --reveal-distance: 1.5rem;
-
-  --z-base: 0;
-  --z-raised: 1;
-  --z-header: 50;
-  --z-grain: 90;
-  --z-skip: 100;
-
+  --font-display: var(--font-sans);
+  --brand-ink: #14152b;
+  --brand-indigo-light: #9aa0ff;
+  --brand-night: #0e0f1f;
+  --brand-night-surface: #171935;
+  --brand-night-border: #34376a;
+  --brand-night-text: #ecebf7;
+  --brand-night-muted: #a4a6c6;
+  --print-ground: linear-gradient(110deg, var(--color-peach), #e6e7fb 47%, var(--brand-indigo-light));
+  --print-rule: rgb(20 21 43 / 38%);
+  --ink: var(--color-text);
+  --page-max-width: 77rem;
+  --page-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --header-height: 4.75rem;
+  --title-size: clamp(3.35rem, 6.4vw, 6.1rem);
+  --section-space: clamp(3.25rem, 7vw, 6.5rem);
+  --space-section: var(--section-space);
+  --radius-card: .25rem;
+  --radius-pill: 100rem;
+  --radius-logo: .5rem;
+  --radius-flag: .125rem;
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem;
+  --text-lg: 1.2rem; --text-xl: 1.55rem; --text-2xl: clamp(2rem,4vw,3rem);
+  --text-display: var(--title-size); --text-numeral: var(--title-size);
+  --text-ghost: clamp(5rem,15vw,12rem);
+  --font-size-base: 1rem; --font-size-small: .875rem;
+  --line-height: 1.5; --line-height-tight: 1.04;
+  --tracking-tight: -.035em; --tracking-snug: -.015em;
+  --tap-target: 2.75rem;
+  --z-base: 0; --z-raised: 1; --z-header: 50; --z-skip: 100;
   --focus-ring: 3px solid var(--color-accent);
+  --ease-out: cubic-bezier(.16,1,.3,1); --ease: var(--ease-out);
+  --ease-press: ease; --duration-fast: 150ms; --duration-base: 280ms;
+  --duration-slow: 700ms; --stagger: 90ms; --reveal-distance: 1.5rem;
+  --accent: var(--color-accent); --bg: var(--color-bg);
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
     --color-bg: #0e0f1f;
@@ -180,74 +111,17 @@
     --shadow-card: 0 1px 2px rgb(5 6 20 / 50%), 0 8px 24px -12px rgb(5 6 20 / 70%);
     --shadow-media: 0 30px 60px -24px rgb(5 6 20 / 85%), 0 8px 20px -10px rgb(5 6 20 / 60%);
 
-    /* White specks screened onto the dark page (black specks would be invisible on it). */
-    --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    --grain-opacity: 0.07;
-    --grain-blend: screen;
   }
 }
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-height) + var(--space-4)); /* anchors land below the sticky header */
-}
-
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height);
-  -webkit-font-smoothing: antialiased;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-a {
-  color: var(--color-accent);
-}
-
-a:hover {
-  color: var(--color-accent-strong);
-}
-
-:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 2px;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height) + 1rem); }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 1rem/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+h1,h2,h3,h4 { line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+::selection { color: var(--color-on-accent); background: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: .01ms !important; } }

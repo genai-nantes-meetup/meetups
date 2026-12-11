@@ -5,6 +5,7 @@ export type ViewerSlide = {
   /** Public, percent-encoded URL under `/slides/<slug>/`. */
   url: string;
   bytes: number;
+  preview?: string;
 };
 
 /** Translated UI strings, resolved on the server so the island never bundles the dictionaries. */
@@ -12,6 +13,7 @@ export type ViewerLabels = {
   region: string;
   choose: string;
   open: string;
+  close: string;
   loading: string;
   prev: string;
   next: string;

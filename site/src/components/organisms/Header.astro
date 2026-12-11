@@ -1,102 +1,96 @@
 ---
 import { t, type Lang } from '../../i18n';
-import { communityPath, homePath } from '../../lib/site/paths';
+import { TALK_PROPOSAL_URL } from '../../lib/site/links';
+import Icon from '../atoms/Icon.astro';
 import Logo from '../atoms/Logo.astro';
-import LangSwitch from '../molecules/LangSwitch.astro';
 
 type Props = { lang: Lang; pathByLang: Record<Lang, string> };
 const { lang, pathByLang } = Astro.props;
+const fr = lang === 'fr';
+const other = fr ? 'en' : 'fr';
+const links = [
+  ['events/', fr ? 'Rencontres' : 'Meetups'],
+  ['speakers/', fr ? 'Intervenants' : 'Speakers'],
+  ['sponsors/', fr ? 'Partenaires' : 'Partners'],
+  ['community/', fr ? 'Le collectif' : 'Community'],
+];
 ---
 
-<header class="header">
-  <div class="inner">
-    <a href={homePath(lang)} class="brand">
-      <Logo />
-      <span class="name">{t(lang, 'site.title')}</span>
-    </a>
-    <div class="actions">
-      <nav aria-label={t(lang, 'nav.main')}>
-        <a href={communityPath(lang)} class="nav-link">{t(lang, 'nav.community')}</a>
-      </nav>
-      <LangSwitch lang={lang} pathByLang={pathByLang} />
-    </div>
-  </div>
-</header>
+<header class="site-header nav">
+  <div class="wrap header-inner">
+    <a class="skip" href="#content">{t(lang, 'nav.skip')}</a>
+    <a class="wordmark" href={`/${lang}/`}><Logo /><span>GenAI <b>Nantes</b></span></a>
+    <nav class="site-nav" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
+      {
+        links.map(([route, name]) => {
+          const path = `/${lang}/${route}`;
+          const current = Astro.url.pathname === path;
+          const parent = Boolean(route && Astro.url.pathname.startsWith(path));
+          return (
+            <a
+              href={path}
+              aria-current={current ? 'page' : parent ? 'location' : undefined}
+              class:list={[{ active: current || parent }]}
+            >
+              {name}
+            </a>
+          );
+        })
+      }
+    </nav>
+    <div class="header-tools">
 
-<style>
-  .header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-header);
-    border-bottom: 1px solid var(--color-border);
-    /* Page colour at 82% over a blur keeps the header readable on top of the hero glow. */
-    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-    backdrop-filter: blur(12px);
-  }
-  .inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    max-width: var(--page-max-width);
-    height: var(--header-height);
-    margin: 0 auto;
-    padding: 0 var(--page-gutter);
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: var(--tap-target);
-    color: var(--color-text);
-    font-weight: 650;
-    letter-spacing: var(--tracking-snug);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .brand:hover {
-    color: var(--color-accent-strong);
-  }
-  .actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-  }
-  /*
-   * Below 25rem (400 px) logo + name + community link + two 44 px flags leave under 10 px of
-   * slack at 390 px, so the visible name is dropped (kept for screen readers; the logo stays).
-   * Media queries cannot read custom properties.
-   */
-  @media (max-width: 25rem) {
-    .name {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+      <a
+        class="locale"
+        lang={other}
+        hreflang={other}
+        href={pathByLang[other]}
+        aria-label={fr ? 'Read in English' : 'Lire en français'}
+        ><Icon name="globe" />{other.toUpperCase()}</a
+      >
+      <a class="proposal" href={TALK_PROPOSAL_URL}>{fr ? 'Proposer un talk' : 'Propose a talk'}<Icon name="arrow-up-right" /></a>
+    </div>
+    <button class="menu-trigger" type="button" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" hidden>
+      <Icon name="list" />Menu
+    </button>
+  </div>
+  <dialog id="site-menu" aria-labelledby="menu-title">
+    <div class="menu-heading">
+      <strong id="menu-title">Menu</strong>
+      <button class="menu-close" type="button"><Icon name="x" />{fr ? 'Fermer' : 'Close'}</button>
+    </div>
+  </dialog>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const trigger = header.querySelector<HTMLButtonElement>('.menu-trigger')!;
+  const dialog = header.querySelector<HTMLDialogElement>('dialog')!;
+  const nav = header.querySelector('nav')!;
+  const tools = header.querySelector<HTMLElement>('.header-tools')!;
+  const proposal = tools.querySelector<HTMLAnchorElement>('.proposal')!;
+  const close = header.querySelector<HTMLButtonElement>('.menu-close')!;
+  const compact = matchMedia('(max-width: 57rem)');
+
+  function updateMenu() {
+    if (compact.matches) {
+      dialog.append(nav, proposal);
+    } else {
+      const wasOpen = dialog.open;
+      if (wasOpen) dialog.close();
+      tools.before(nav);
+      tools.append(proposal);
+      if (wasOpen) (nav.querySelector<HTMLAnchorElement>('[aria-current]') ?? nav.querySelector('a'))?.focus();
     }
+    trigger.hidden = !compact.matches;
   }
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    padding: 0 var(--space-3);
-    border-radius: var(--radius-pill);
-    color: var(--color-text);
-    font-size: var(--font-size-small);
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .nav-link:hover {
-    background: var(--color-accent-soft);
-    color: var(--color-accent-strong);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .nav-link {
-      transition: background-color var(--duration-fast) var(--ease-press);
-    }
-  }
-</style>
+  trigger.addEventListener('click', () => {
+    dialog.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+    close.focus();
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); });
+  compact.addEventListener('change', updateMenu);
+  updateMenu();
+</script>

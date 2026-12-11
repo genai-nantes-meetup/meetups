@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../../i18n';
+import type { EventEntry } from '../../lib/content/types';
+import { eventThumbnail, recordings } from '../../lib/site/catalog';
+import { getMeetupCalendar, parisTime } from '../../lib/site/meetup-calendar';
+import { eventPath } from '../../lib/site/paths';
+import FeaturedTalk from './FeaturedTalk';
+
+type Props = { events: EventEntry[]; lang: Lang };
+const { events, lang } = Astro.props;
+const fr = lang === 'fr';
+const initialCalendar = await getMeetupCalendar().catch(() => null);
+const initialTime = parisTime(new Date());
+const local = events.map(event => {
+  const meetupUrl = event.eventLinks.find(link => /^https:\/\/(?:www\.)?meetup\.com\/(?:[^/]+\/)?generative-ai-nantes\/events\/\d+/i.test(link.url))?.url;
+  return {
+    date: event.date, title: event.title, url: eventPath(lang, event.slug), meetupUrl,
+    cover: eventThumbnail(event), venue: event.venue, hasRecording: recordings(event).length > 0,
+  };
+});
+---
+<aside class="season-ticket hero__art" data-enter-media aria-label={fr ? 'Affiche du meetup' : 'Meetup poster'}>
+  <FeaturedTalk client:load {local} {initialCalendar} {initialTime} {lang} />
+</aside>

@@ -13,3 +13,6 @@ export {
 
 /** `loadEvents` reads the repo root, one level above `site/`, where `npm run build` runs. */
 export const REPO_ROOT = '..';
+
+/** Public call for talks maintained by the organising team. */
+export const TALK_PROPOSAL_URL = 'https://tally.so/r/obQBrV';

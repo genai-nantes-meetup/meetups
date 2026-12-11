@@ -1,0 +1,23 @@
+---
+import { imageSources } from '../../lib/site/image-sources';
+type Props = {
+  name: string;
+  photo?: string;
+  size: number;
+  sizes?: string;
+  zoom?: boolean;
+  loading?: 'eager' | 'lazy';
+};
+const { name, photo, size, sizes = `${size}px`, loading = 'lazy', zoom = false } = Astro.props;
+const words = name.trim().split(/\s+/);
+const initials = [words[0], ...(words.length > 1 ? [words.at(-1)] : [])]
+  .map((word) => word?.[0])
+  .join('');
+---
+{
+  photo ? (
+    <img class:list={['speaker-portrait', { 'frame__img': zoom }]} src={photo} srcset={await imageSources(photo, [128, 256, 400])} {sizes} alt="" width={size} height={size} {loading} decoding="async" />
+  ) : (
+    <span class="speaker-portrait" aria-hidden="true">{initials}</span>
+  )
+}

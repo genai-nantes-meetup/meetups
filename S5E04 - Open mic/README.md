@@ -17,12 +17,13 @@ Event:
 - [Linkedin](https://www.linkedin.com/events/7535659981069680640)
 
 Resources:
-- [Slides Hosting open-weight models](https://jlandure.dev/slides/2026-12-08-gemma-4-and-serverless-gpu-ou-comment-deployer-facilement-son-llm-at-gen-ai-nantes/)
-- [Slides Reverse engineering](./le-port-impossible/)
-- [Slides Lego]()
-- [Replay Hosting open-weight models]()
-- [Replay Reverse engineering]()
-- [Replay Lego]()
+- [Déployer des LLMs sur GPU serverless — Julien Landuré](./gpu-serverless.pdf)
+- [Porter deux jeux Xbox sur PS Vita — Louis Ammonique](./le-port-impossible/)
+- [Des IAs et des briques — Rémi Wetteren](./des-ias-et-des-briques/)
+- [Version en ligne sur le site de Julien Landuré](https://jlandure.dev/slides/2026-12-08-gemma-4-and-serverless-gpu-ou-comment-deployer-facilement-son-llm-at-gen-ai-nantes/)
+- [Replay Déployer des LLMs sur GPU serverless — Julien Landuré](https://www.youtube.com/watch?v=CpA4qlz0wi8)
+- [Replay Porter deux jeux Xbox sur PS Vita — Louis Ammonique](https://www.youtube.com/watch?v=GvQESe_rM7A)
+- [Replay Des IAs et des briques — Rémi Wetteren](https://www.youtube.com/watch?v=4obmaJWgorg)
 
 Merci à Lucca pour l'accueil !
 

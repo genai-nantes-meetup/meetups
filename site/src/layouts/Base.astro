@@ -1,10 +1,11 @@
 ---
 import '../styles/tokens.css';
+import '../styles/editorial.css';
 // Latin subset only: the content is French and English. The packages ship every subset in one
 // stylesheet, so the @font-face rules are written here against the latin files alone.
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
-import { LANGS, DEFAULT_LANG, t, type Lang } from '../i18n';
+import { LANGS, DEFAULT_LANG, type Lang } from '../i18n';
 import { FAVICON_PATH, LOGO_LARGE_PATH } from '../lib/site/assets';
 import { absoluteUrl } from '../lib/site/paths';
 import Footer from '../components/organisms/Footer.astro';
@@ -18,8 +19,10 @@ type Props = {
   pathByLang: Record<Lang, string>;
   /** Error pages: asks crawlers to skip the page and emits no canonical or hreflang (they would point at a real URL). */
   noindex?: boolean;
+  image?: string;
+  structuredData?: Record<string, unknown>;
 };
-const { lang, title, description, pathByLang, noindex = false } = Astro.props;
+const { lang, title, description, pathByLang, noindex = false, image = `/share-${Astro.props.lang}.jpg`, structuredData } = Astro.props;
 
 /** Browser chrome colours: a meta tag cannot read CSS variables, so these mirror `--color-bg` in tokens.css. */
 const THEME_COLOR_LIGHT = '#f6f5fb';
@@ -29,35 +32,31 @@ const THEME_COLOR_DARK = '#0e0f1f';
 const LATIN_RANGE =
   'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 
-/**
- * `Geist Fallback` is Arial with metrics nudged towards Geist so the swap from the fallback to
- * the real font moves text as little as possible (these overrides are an approximation, not
- * measured from the font files).
- */
 const fontFaces = `
 @font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${geistLatin}) format('woff2-variations');unicode-range:${LATIN_RANGE}}
 @font-face{font-family:'Geist Mono Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${geistMonoLatin}) format('woff2-variations');unicode-range:${LATIN_RANGE}}
 @font-face{font-family:'Geist Fallback';src:local('Arial');size-adjust:103%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
 `;
 
-/**
- * Runs before first paint: opts into the IntersectionObserver reveal only where CSS scroll timelines
- * are missing AND IntersectionObserver exists. Otherwise `.reveal` content would stay at opacity 0.
- * Without JS the class is never added, so content is visible.
- */
-const revealProbe = `try{if(!CSS.supports('animation-timeline','view()')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal-io')}catch(e){}`;
-
-/** Marks `.reveal` elements visible once they enter the viewport; never listens to scroll events. */
-const revealObserver = `try{if(document.documentElement.classList.contains('reveal-io')){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal').forEach(function(n){io.observe(n)})}}catch(e){}`;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-type="place" data-radius="sharp" data-buttons="arrow" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content={THEME_COLOR_LIGHT} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={THEME_COLOR_DARK} media="(prefers-color-scheme: dark)" />
+    <meta name="page-type" content="place" />
+    <meta name="site-kind" content="other" />
+    <meta name="page-kind" content="place" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/moments/moments.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href={FAVICON_PATH} />
@@ -68,24 +67,29 @@ const revealObserver = `try{if(document.documentElement.classList.contains('reve
     {!noindex && <link rel="alternate" hreflang="x-default" href={absoluteUrl(pathByLang[DEFAULT_LANG])} />}
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFaces} />
-    <script is:inline set:html={revealProbe} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GenAI Nantes" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absoluteUrl(image)} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    {!noindex && <meta property="og:url" content={absoluteUrl(pathByLang[lang])} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...structuredData }).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <a class="skip" href="#content">{t(lang, 'nav.skip')}</a>
     <Header lang={lang} pathByLang={pathByLang} />
-    <main id="content">
+    <main id="content" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
-    <div class="grain" aria-hidden="true"></div>
-    <script is:inline set:html={revealObserver} />
   </body>
 </html>
 
 <style is:global>
   .skip {
     position: absolute;
-    left: var(--space-2);
+    left: max(var(--page-gutter),calc((100vw - var(--page-max-width)) / 2));
     top: -4rem; /* off-screen until focused */
     padding: var(--space-3) var(--space-6);
     background: var(--color-accent);
@@ -93,6 +97,7 @@ const revealObserver = `try{if(document.documentElement.classList.contains('reve
     border-radius: var(--radius-pill);
     z-index: var(--z-skip);
   }
+  .skip:not(:focus) { clip-path: inset(50%); width:1px; height:1px; padding:0; overflow:hidden; }
   .skip:focus {
     top: var(--space-2);
   }
@@ -100,48 +105,4 @@ const revealObserver = `try{if(document.documentElement.classList.contains('reve
     color: var(--color-on-accent);
   }
 
-  /* One fixed full-viewport overlay. It never sits on a scrolling container and never takes clicks. */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-grain);
-    pointer-events: none;
-    background-image: var(--grain-image);
-    background-size: 160px 160px;
-    opacity: var(--grain-opacity);
-    mix-blend-mode: var(--grain-blend);
-  }
-
-  /*
-   * Scroll reveal, progressive enhancement. Content is fully visible by default (no JS, no
-   * scroll-timeline support, reduced motion). Only opacity and transform are animated.
-   */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .reveal {
-        animation: reveal-in linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 40%;
-      }
-    }
-    .reveal-io .reveal:not(.is-visible) {
-      opacity: 0;
-      transform: translateY(var(--reveal-distance));
-    }
-    .reveal-io .reveal {
-      transition:
-        opacity var(--duration-slow) var(--ease-out),
-        transform var(--duration-slow) var(--ease-out);
-    }
-    @keyframes reveal-in {
-      from {
-        opacity: 0;
-        transform: translateY(var(--reveal-distance));
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  }
 </style>

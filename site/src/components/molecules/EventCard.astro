@@ -1,0 +1,60 @@
+---
+import { imageSources } from '../../lib/site/image-sources';
+import { formatDate, slideCount, type Lang } from '../../i18n';
+import type { EventEntry } from '../../lib/content/types';
+import { eventCover, eventPeople, eventThumbnail, recordings } from '../../lib/site/catalog';
+import { eventPath } from '../../lib/site/paths';
+import Icon from '../atoms/Icon.astro';
+type Props = {
+  event: EventEntry;
+  lang: Lang;
+  gallery?: boolean;
+  heading?: 'h3' | 'h4';
+  eager?: boolean;
+  featured?: boolean;
+  editorial?: boolean;
+};
+const { event, lang, gallery = false, heading: Heading = 'h3', eager = false, featured = false, editorial = false } = Astro.props;
+const cover = gallery ? eventThumbnail(event) : eventCover(event);
+const video = recordings(event).length > 0;
+---
+
+<a class:list={['event-card', 'card', { 'card--open': editorial, 'gallery-card': gallery, 'featured-talk': featured }]} href={eventPath(lang, event.slug)}>
+  <div class="card-image">
+    {gallery && !cover ? (
+      <div class="episode-art" aria-hidden="true"><span>{event.code}</span></div>
+    ) : (
+      <img class:list={{ 'frame__img': editorial }} srcset={await imageSources(cover, [360, 480, 720, 960])}
+        sizes={featured ? '(min-width: 46rem) min(56vw, 43rem), 92vw' : '(min-width: 60rem) min(31vw, 24rem), (min-width: 44rem) 45vw, 92vw'}
+        src={cover || '/banner-optimized.webp'} alt="" width="900" height="506" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    )}
+    {!gallery && <span class="media-tag"><Icon name={video ? 'play-circle' : 'stack'} />{video ? 'Replay' : lang === 'fr' ? 'Ressources' : 'Resources'}</span>}
+  </div>
+  <div class="card-copy">
+    <p class="meta-line">
+      <b>{event.code}</b><span>·</span><time datetime={event.date}>{formatDate(event.date, lang)}</time>
+      {gallery && (video || event.slides.length > 0) && (
+        <span class="card-format">
+          <Icon name={video ? 'play-circle' : 'stack'} />
+          {video ? 'Replay' : slideCount(lang, event.slides.length)}
+        </span>
+      )}
+    </p>
+    <Heading class="card-title">{event.title}</Heading>
+    <p class="byline">{eventPeople(event).map(p => p.name).join(' · ')}</p>
+    {featured && <span class="talk-action">{lang === 'fr' ? 'Voir le meetup' : 'View the meetup'}<Icon name="arrow-right" /></span>}
+  </div>
+</a>
+<style>
+  .featured-talk .card-copy { align-self: center; padding: clamp(1.05rem, 3vw, 2.4rem); }
+  .featured-talk .card-title { font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.12; }
+  .featured-talk .card-format { margin-inline-start: 0; }
+  .talk-action {
+    display: inline-flex; align-items: center; gap: .45rem; color: var(--color-accent);
+    margin-top: 1rem; font-size: .88rem; font-weight: 650;
+  }
+  @media (min-width: 46rem) {
+    .featured-talk { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+    .featured-talk .card-image { display: grid; align-items: center; border-bottom: 0; border-inline-end: 1px solid var(--color-border); }
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+import { imageSources } from '../../lib/site/image-sources';
+import type { Lang } from '../../i18n';
+import { PARTNERS, type Partner } from '../../data';
+import { parisDate } from '../../lib/site/paris-date';
+import Icon from '../atoms/Icon.astro';
+
+type Props = { lang: Lang; year?: string; onHome?: boolean };
+const { lang, year = parisDate().slice(0, 4), onHome = false } = Astro.props;
+const Container = onHome ? 'div' : 'section';
+const fr = lang === 'fr';
+const active = PARTNERS.filter(partner => partner.years[year]).sort((a, b) => a.name.localeCompare(b.name, lang));
+const featured = active.filter(partner => partner.years[year] === 'major');
+const supporters = active.filter(partner => partner.years[year] !== 'major');
+const title = fr ? `Les partenaires de ${year}` : `Our ${year} partners`;
+
+function seasonCredit(partner: Partner) {
+  let first = Number(year);
+  while (partner.years[String(first - 1)]) first--;
+  if (String(first) === year) return fr ? `Partenaire en ${year}` : `Partner in ${year}`;
+  return fr ? `À nos côtés depuis ${first}` : `Partner, ${first}–${year}`;
+}
+---
+{(!onHome || active.length > 0) && (
+  <Container id="partenaires" class:list={[{ 'home-partners': onHome }]} aria-label={onHome ? title : undefined} aria-labelledby={onHome ? undefined : "season-title"}>
+    <svg class="logo-filter" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="partner-ink" color-interpolation-filters="sRGB">
+          <!-- Turn light lettering into cutouts before tinting the remaining ink. -->
+          <feColorMatrix type="matrix" values="0 0 0 0 0
+                                                0 0 0 0 0
+                                                0 0 0 0 0
+                                                -1.5 -3 -0.5 0 5" />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+    {onHome && (
+      <div class="section-head">
+        <h3>{title}</h3>
+        <a class="text-link" href={`/${lang}/sponsors/`}>
+          {fr ? 'Tous les partenaires' : 'All partners'}<Icon name="arrow-right" />
+        </a>
+      </div>
+    )}
+    <slot />
+    <div class="season-wall">
+      {featured.map(async partner => (
+        <a class="spotlight" href={partner.url} aria-label={partner.name}>
+          <div class="spotlight-art">
+            <img src={partner.logo} srcset={await imageSources(partner.logo, [128, 192, 384])} sizes="192px" loading={onHome ? 'lazy' : 'eager'} width={partner.width} height={partner.height} alt="" />
+          </div>
+          <div class="spotlight-caption">
+            <div><strong>{partner.name}</strong>{onHome && <span>{seasonCredit(partner)}</span>}</div>
+            <Icon name="arrow-up-right" />
+          </div>
+        </a>
+      ))}
+      {supporters.length > 0 && (
+        <ul class="logo-wall">
+          {supporters.map(async partner => (
+            <li>
+              <a href={partner.url} class:list={['logo-tile', { 'compact-mark': partner.width / partner.height < 2 }]}>
+                <img src={partner.logo} srcset={await imageSources(partner.logo, [128, 160, 320])} sizes="152px" loading={onHome ? 'lazy' : 'eager'} width={partner.width} height={partner.height} alt={partner.name} />
+                <Icon name="arrow-up-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!active.length && <p>{fr ? 'Les partenaires de cette saison seront annoncés ici.' : 'This season’s partners will be announced here.'}</p>}
+    </div>
+  </Container>
+)}
+<style>
+  .season-wall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+  }
+  .spotlight, .logo-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: transparent;
+    text-decoration: none;
+  }
+  .spotlight {
+    flex: 1 1 17rem;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    color: var(--color-text);
+  }
+  .spotlight-art, .logo-tile { display: grid; place-items: center; }
+  .spotlight-art { min-height: 12rem; padding: 1.8rem; }
+  .spotlight-art img { width: min(100%, 12rem); height: 8rem; object-fit: contain; }
+  .spotlight-caption {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; padding: .8rem 1.25rem 1.15rem;
+  }
+  .spotlight-caption strong, .spotlight-caption span { display: block; }
+  .spotlight-caption strong { font-size: 1.28rem; line-height: 1.3; }
+  .spotlight-caption span { font-size: .85rem; }
+  .spotlight-caption :global(.icon) { font-size: 1.2rem; }
+  .logo-wall {
+    flex: 3 1 34rem;
+    display: flex; flex-wrap: wrap;
+    list-style: none; margin: 0; padding: 0; gap: .65rem;
+  }
+  .logo-wall li { flex: 1 0 22%; min-width: 0; }
+  .logo-tile {
+    height: 100%; min-height: 7.8rem; padding: 1.45rem 1rem;
+    color: var(--color-text-muted);
+  }
+  .logo-tile img { width: 100%; max-width: 9.5rem; height: 3.8rem; object-fit: contain; }
+  .logo-tile :global(.icon) {
+    position: absolute; inset: .5rem .5rem auto auto; width: .9rem; height: .9rem;
+    opacity: 0;
+  }
+  .logo-tile:focus-visible :global(.icon) { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .logo-tile:hover :global(.icon) { opacity: 1; }
+    .home-partners :is(.spotlight, .logo-tile):hover :global(.icon) { color: var(--color-accent); }
+  }
+  .logo-filter { position: absolute; pointer-events: none; }
+  .home-partners { --logo-invert: 0; margin-top:clamp(2rem,4vw,3rem); }
+  .home-partners .section-head { align-items: center; margin-bottom: 1.25rem; }
+  .home-partners h3 { margin:0; font-size:clamp(1.3rem,2vw,1.85rem); font-weight:550; }
+  @media (prefers-color-scheme: dark) {
+    .season-wall { --logo-invert: 1; }
+  }
+  .home-partners .season-wall { align-items:center; }
+  .home-partners :is(.spotlight, .logo-tile) {
+    color: var(--color-text);
+  }
+
+  .season-wall img { filter: url(#partner-ink) invert(var(--logo-invert, 0)); }
+  .home-partners .spotlight-art { min-height: 7rem; padding: 1rem; }
+  .home-partners .spotlight-art img { height: 4.5rem; }
+  .home-partners .spotlight-caption span { color: var(--color-text-muted); }
+  .home-partners .logo-tile { min-height: 5.5rem; padding: 1rem; }
+  .home-partners .logo-tile img { height: 2.8rem; }
+  .home-partners .compact-mark { padding-block: .35rem; }
+  .home-partners .compact-mark img { height: 4.5rem; }
+  @media (min-width: 57.01rem) {
+    .home-partners .season-wall { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--gutter); }
+    .home-partners .spotlight { grid-column:span 3; }
+    .home-partners .spotlight-caption { padding: .2rem 0; }
+    .home-partners .logo-wall { grid-column:span 9; }
+    .home-partners .spotlight-art { min-height: 0; }
+  }
+  @media (max-width: 42rem) {
+    .home-partners .spotlight { grid-template: auto / minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+    .home-partners .spotlight-caption { padding: .5rem; }
+    .spotlight-art { min-height: 8rem; padding: 1rem; }
+    .spotlight-art img { height: 6rem; }
+    .logo-wall li { flex-basis: 42%; }
+    .logo-tile { min-height: 6rem; }
+    .logo-tile img { height: 3rem; }
+  }
+</style>

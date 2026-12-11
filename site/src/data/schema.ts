@@ -19,7 +19,10 @@ export type TeamMember = {
   photo: string;
 };
 
+export type SponsorshipTier = 'major' | 'minor' | 'unrecorded' | 'turbo-platinum' | 'hyper-platinum';
+
 export type Partner = {
+  years: Record<string, SponsorshipTier>;
   /** Visible name, also the logo's alt text (the link text is the logo alone). */
   name: string;
   url: string;
@@ -172,6 +175,18 @@ export function validateTeam(file: string, raw: unknown, exists: ImageExists): T
   });
 }
 
+function sponsorshipYears(file: string, where: string, raw: unknown): Partner['years'] {
+  const values = asRecord(file, where, raw);
+  const years: Partner['years'] = {};
+  for (const [year, tier] of Object.entries(values)) {
+    if (!/^\d{4}$/.test(year) || (tier !== 'major' && tier !== 'minor' && tier !== 'unrecorded' && tier !== 'turbo-platinum' && tier !== 'hyper-platinum')) {
+      throw new DataError(file, where, `invalid sponsorship for ${year}`);
+    }
+    years[year] = tier;
+  }
+  return years;
+}
+
 export function validatePartners(file: string, raw: unknown, exists: ImageExists): Partner[] {
   const seen = new Set<string>();
   return asArray(file, raw).map((item, index) => {
@@ -185,6 +200,7 @@ export function validatePartners(file: string, raw: unknown, exists: ImageExists
       logo: imagePath(file, where, entry, 'logo', exists),
       width: positiveInt(file, where, entry, 'width'),
       height: positiveInt(file, where, entry, 'height'),
+      years: sponsorshipYears(file, where, entry.years),
     };
   });
 }

@@ -1,68 +1,44 @@
 ---
-import { t, type Lang } from '../../i18n';
-import {
-  EVENTBRITE_URL,
-  LINKEDIN_URL,
-  MEETUP_URL,
-  REPOSITORY_URL,
-} from '../../lib/site/links';
-import { communityPath } from '../../lib/site/paths';
-import ExternalLink from '../atoms/ExternalLink.astro';
-
+import type { Lang } from '../../i18n';
+import { EVENTBRITE_URL, MEETUP_URL, LINKEDIN_URL, REPOSITORY_URL } from '../../lib/site/links';
+import Icon from '../atoms/Icon.astro';
+import Logo from '../atoms/Logo.astro';
 type Props = { lang: Lang };
 const { lang } = Astro.props;
+const fr = lang === 'fr';
+const home = Astro.url.pathname === `/${lang}/`;
+const groups = [
+  {
+    title: fr ? 'Suivre les rencontres' : 'Follow the meetup',
+    links: [[MEETUP_URL, 'Meetup'], [EVENTBRITE_URL, 'Eventbrite'], [LINKEDIN_URL, 'LinkedIn']],
+  },
+  {
+    title: fr ? 'Revoir les talks' : 'Revisit the talks',
+    links: [[`/${lang}/events/`, fr ? 'Archives' : 'Archive'], ['https://www.youtube.com/@GenerativeAIFrance', 'YouTube'], [REPOSITORY_URL, 'GitHub']],
+  },
+];
 ---
-
-<footer class="footer">
-  <div class="inner">
-    <p class="community">{t(lang, 'footer.community')}</p>
-    <ul class="links">
-      <li><a href={communityPath(lang)} class="link">{t(lang, 'nav.community')}</a></li>
-      <li><ExternalLink href={MEETUP_URL}>{t(lang, 'link.meetup')}</ExternalLink></li>
-      <li><ExternalLink href={EVENTBRITE_URL}>{t(lang, 'link.eventbrite')}</ExternalLink></li>
-      <li><ExternalLink href={LINKEDIN_URL}>{t(lang, 'link.linkedin')}</ExternalLink></li>
-      <li><ExternalLink href={REPOSITORY_URL}>{t(lang, 'footer.source')}</ExternalLink></li>
-    </ul>
+<footer class="site-footer closing">
+  <div class="wrap">
+    {home && <div class="foot-invitation">
+      <h2>{fr ? 'On se retrouve à Nantes ?' : 'See you in Nantes?'}</h2>
+      <a class="btn" href={MEETUP_URL}>{fr ? 'Voir les dates sur Meetup' : 'See dates on Meetup'}<Icon name="arrow-up-right"/></a>
+    </div>}
+    <div class="footer-info"><div class="foot-inner">
+    <div>
+      <a class="wordmark" href={`/${lang}/`}><Logo size={32} loading="lazy" />GenAI Nantes</a>
+      <p>{fr ? 'Un meetup de l’association ' : 'A meetup by '}<a href="https://naomakers.com/">Naomakers</a>.</p>
+    </div>
+    {groups.map(({ title, links }) => (
+      <nav aria-label={title}>
+        <strong>{title}</strong>
+        {links.map(([href, label]) => (
+          <a href={href}>{label}<Icon name={href?.startsWith('/') ? 'arrow-right' : 'arrow-up-right'} /></a>
+        ))}
+      </nav>
+    ))}
+  </div>
+  {home && <p class="photo-credit">{fr ? 'Illustration des archives GenAI Nantes · Photographie du Palace, archives SHIFT.' : 'Artwork from the GenAI Nantes archive · Le Palace photograph from the SHIFT archive.'}</p>}
+    </div>
   </div>
 </footer>
-
-<style>
-  .footer {
-    margin-top: var(--space-section);
-    border-top: 1px solid var(--color-border);
-  }
-  .inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-8);
-    max-width: var(--page-max-width);
-    margin: 0 auto;
-    padding: var(--space-6) var(--page-gutter);
-    font-size: var(--font-size-small);
-  }
-  .community {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  /* 44px touch targets without growing the visual row: padding on the links themselves. */
-  .links :global(a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .links :global(a:hover) {
-    text-decoration: underline;
-  }
-</style>
