@@ -19,10 +19,10 @@ Event:
 Resources:
 - [Slides Hosting open-weight models](https://jlandure.dev/slides/2026-12-08-gemma-4-and-serverless-gpu-ou-comment-deployer-facilement-son-llm-at-gen-ai-nantes/)
 - [Slides Reverse engineering](./le-port-impossible/)
-- [Slides Lego]()
-- [Replay Hosting open-weight models]()
-- [Replay Reverse engineering]()
-- [Replay Lego]()
+- [Slides Lego](./des-ias-et-des-briques/)
+- [Replay Hosting open-weight models](https://www.youtube.com/watch?v=CpA4qlz0wi8)
+- [Replay Reverse engineering](https://www.youtube.com/watch?v=GvQESe_rM7A)
+- [Replay Lego](https://www.youtube.com/watch?v=4obmaJWgorg)
 
 Merci à Lucca pour l'accueil !
 
