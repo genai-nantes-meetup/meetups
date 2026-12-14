@@ -1,0 +1,151 @@
+---
+import { t, type Lang } from '../../i18n';
+import { MEETUP_URL } from '../../lib/site/links';
+import { BANNER_HEIGHT, BANNER_PATH, BANNER_WIDTH } from '../../lib/site/assets';
+import Button from '../atoms/Button.astro';
+
+type Props = {
+  lang: Lang;
+  /** Id of the events index the primary button jumps to. */
+  eventsAnchor: string;
+};
+const { lang, eventsAnchor } = Astro.props;
+---
+
+<section class="hero">
+  <div class="inner">
+    <h1 class="rise" style="--i: 0">{t(lang, 'hero.title')}</h1>
+    <div class="copy">
+      <p class="lead rise" style="--i: 1">{t(lang, 'hero.lead')}</p>
+      <div class="actions rise" style="--i: 2">
+        <Button href={`#${eventsAnchor}`} icon="arrow-down">{t(lang, 'hero.cta.replays')}</Button>
+        <Button href={MEETUP_URL} variant="secondary" icon="arrow-up-right" external lang={lang}>
+          {t(lang, 'hero.cta.follow')}
+        </Button>
+      </div>
+    </div>
+    <div class="media rise" style="--i: 3">
+      <img
+        src={BANNER_PATH}
+        alt={t(lang, 'banner.alt')}
+        width={BANNER_WIDTH}
+        height={BANNER_HEIGHT}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--gradient-hero);
+    /* The tilted banner's corners would otherwise overhang the viewport and add a horizontal scrollbar. */
+    overflow-x: clip;
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-content: center;
+    max-width: var(--page-max-width);
+    min-height: calc(100dvh - var(--header-height));
+    margin: 0 auto;
+    padding: var(--space-12) var(--page-gutter);
+  }
+  h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 0;
+    max-width: 34rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .media img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-media);
+  }
+
+  /* Below the desktop breakpoint the wrapper vanishes: the stack is title, lead, buttons, banner. */
+  .copy {
+    display: contents;
+  }
+
+  /*
+   * Desktop: the headline spans the full container on top (two lines, huge), and below it a
+   * split row: lead + buttons left, banner right (50%). Media queries cannot read custom
+   * properties: 64rem is the desktop breakpoint.
+   *
+   * Width budget for two lines: Geist at -0.035em tracking averages about 0.5em per character.
+   * The longest title is 35 characters (fr), 2 lines of at most ~20 characters need 20 * 0.5 *
+   * 88px = 880px, under the 1120px content width (992px at 1024px wide, where the type is 67px).
+   * Height budget at 1280x720 (656px under the header): 48 padding + 2 * 80 * 1.05 title +
+   * 24 gap + about 245 banner + 32 padding = about 520px.
+   */
+  @media (min-width: 64rem) {
+    .inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        'title title'
+        'copy media';
+      align-content: center;
+      column-gap: var(--space-12);
+      row-gap: var(--space-8);
+      padding-block: var(--space-12) var(--space-8);
+    }
+    h1 {
+      grid-area: title;
+      max-width: none;
+      font-size: clamp(3.5rem, 1rem + 5vw, 5.5rem);
+    }
+    .copy {
+      grid-area: copy;
+      display: grid;
+      align-content: center;
+      gap: var(--space-6);
+    }
+    .media {
+      grid-area: media;
+      align-self: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /*
+     * Hero entrance: hierarchy by stagger, opacity and transform only. The h1 is the LCP element,
+     * so the timing is capped: h1 done at 280ms (--duration-base), last element (i=3) at
+     * 3 * 90ms + 280ms = 550ms. Longer entrances would delay the largest contentful paint.
+     */
+    .rise {
+      animation: rise var(--duration-base) var(--ease-out) both;
+      animation-delay: calc(var(--i) * var(--stagger));
+    }
+    /* The banner image (not the animated wrapper) carries a slight tilt that straightens on hover. */
+    .media img {
+      transform: rotate(-1.5deg);
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+    .media:hover img {
+      transform: rotate(0deg);
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(var(--reveal-distance));
+      }
+    }
+  }
+</style>

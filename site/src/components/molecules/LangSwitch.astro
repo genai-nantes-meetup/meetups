@@ -1,0 +1,57 @@
+---
+import { t, type Lang } from '../../i18n';
+import { langSwitchItems } from '../../lib/site/lang-switch';
+import Flag from '../atoms/Flag.astro';
+
+type Props = {
+  lang: Lang;
+  /** Path of the current page in each language. */
+  pathByLang: Record<Lang, string>;
+};
+const { lang, pathByLang } = Astro.props;
+const items = langSwitchItems(lang, pathByLang);
+---
+
+<div role="group" aria-label={t(lang, 'lang.switch')} class="lang-switch">
+  {
+    items.map((item) => (
+      <a
+        href={item.href}
+        hreflang={item.lang}
+        lang={item.lang}
+        aria-label={item.label}
+        title={item.label}
+        aria-current={item.isCurrent ? 'true' : undefined}
+        class:list={['flag-link', { current: item.isCurrent }]}
+      >
+        <Flag lang={item.lang} />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .lang-switch {
+    display: flex;
+  }
+  /* 44 px is the minimum comfortable touch target (WCAG 2.5.5 advises it). */
+  .flag-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+    border-radius: var(--radius-pill);
+    opacity: 0.75;
+  }
+  .flag-link:hover {
+    opacity: 1;
+  }
+  .flag-link.current {
+    opacity: 1;
+  }
+  .flag-link.current :global(.flag) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+</style>

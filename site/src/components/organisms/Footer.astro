@@ -1,0 +1,68 @@
+---
+import { t, type Lang } from '../../i18n';
+import {
+  EVENTBRITE_URL,
+  LINKEDIN_URL,
+  MEETUP_URL,
+  REPOSITORY_URL,
+} from '../../lib/site/links';
+import { communityPath } from '../../lib/site/paths';
+import ExternalLink from '../atoms/ExternalLink.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="inner">
+    <p class="community">{t(lang, 'footer.community')}</p>
+    <ul class="links">
+      <li><a href={communityPath(lang)} class="link">{t(lang, 'nav.community')}</a></li>
+      <li><ExternalLink href={MEETUP_URL}>{t(lang, 'link.meetup')}</ExternalLink></li>
+      <li><ExternalLink href={EVENTBRITE_URL}>{t(lang, 'link.eventbrite')}</ExternalLink></li>
+      <li><ExternalLink href={LINKEDIN_URL}>{t(lang, 'link.linkedin')}</ExternalLink></li>
+      <li><ExternalLink href={REPOSITORY_URL}>{t(lang, 'footer.source')}</ExternalLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-section);
+    border-top: 1px solid var(--color-border);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-8);
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--page-gutter);
+    font-size: var(--font-size-small);
+  }
+  .community {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* 44px touch targets without growing the visual row: padding on the links themselves. */
+  .links :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .links :global(a:hover) {
+    text-decoration: underline;
+  }
+</style>

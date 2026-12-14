@@ -1,0 +1,217 @@
+/*
+ * Styles of the slide viewer island (SlideViewer, PdfViewer, HtmlDeckFrame). Tokens come from
+ * tokens.css. The buttons mirror atoms/Button.astro (an island cannot render Astro components).
+ */
+
+.sv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* One chooser: real links before hydration, toggle buttons after. */
+.sv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  min-height: 2.75rem; /* 44px touch target */
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sv-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.sv-tab[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.sv-tab-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sv-kind {
+  flex: none;
+  padding: 0 var(--space-2);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+}
+
+.sv-size {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.sv-btn,
+.sv-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sv-btn:hover,
+.sv-link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.sv-btn--primary {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.sv-btn--primary:hover {
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+.sv-btn:disabled {
+  border-color: var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-btn,
+  .sv-link,
+  .sv-tab {
+    transition:
+      transform var(--duration-fast) var(--ease-press),
+      background-color var(--duration-fast) var(--ease-press);
+  }
+
+  .sv-btn:active:not(:disabled),
+  .sv-link:active,
+  .sv-tab:active {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+.sv-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sv-hint {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+/* Large stage with the shared 20px card radius. */
+.sv-stage {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-alt);
+  box-shadow: var(--shadow-media);
+  overflow: hidden;
+}
+
+/* Placeholder shown until the slide is opened: same 16:9 footprint as the viewer, no layout jump. */
+.sv-poster {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: 14rem;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-6);
+  background: var(--gradient-panel);
+  text-align: center;
+}
+
+.sv-canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.sv-status {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.sv-error {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.sv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sv-counter {
+  min-width: 5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 20rem;
+  max-height: 85dvh;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--color-surface);
+}
+
+.sv-stage:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}

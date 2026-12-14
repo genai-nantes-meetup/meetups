@@ -1,0 +1,58 @@
+[
+  {
+    "name": "SII",
+    "url": "https://sii-group.com/fr-FR/sii-atlantique-devoile-ses-nouveaux-locaux",
+    "logo": "/community/partners/SII-optimized.webp",
+    "width": 320,
+    "height": 211
+  },
+  {
+    "name": "Lonestone",
+    "url": "https://www.lonestone.io/",
+    "logo": "/community/partners/lonestone-optimized.webp",
+    "width": 320,
+    "height": 48
+  },
+  {
+    "name": "Externatic",
+    "url": "https://www.externatic.fr/",
+    "logo": "/community/partners/externatic_horizontal-optimized.webp",
+    "width": 320,
+    "height": 55
+  },
+  {
+    "name": "Techtown",
+    "url": "https://techtown.fr/",
+    "logo": "/community/partners/techtown-optimized.webp",
+    "width": 320,
+    "height": 77
+  },
+  {
+    "name": "RCA",
+    "url": "https://rca.fr",
+    "logo": "/community/partners/RCA-optimized.webp",
+    "width": 320,
+    "height": 198
+  },
+  {
+    "name": "Zenika",
+    "url": "https://zenika.com/",
+    "logo": "/community/partners/zenika-optimized.webp",
+    "width": 320,
+    "height": 99
+  },
+  {
+    "name": "_icilundi",
+    "url": "https://icilundi.fr/",
+    "logo": "/community/partners/icilundi-optimized.webp",
+    "width": 320,
+    "height": 71
+  },
+  {
+    "name": "Sfeir",
+    "url": "https://sfeir.com/",
+    "logo": "/community/partners/sfeir-optimized.webp",
+    "width": 320,
+    "height": 108
+  }
+]

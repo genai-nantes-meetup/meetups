@@ -1,0 +1,45 @@
+---
+import { t, type Lang } from '../../i18n';
+import type { Link } from '../../lib/content/types';
+import Icon from './Icon.astro';
+
+type Props = { speaker: Link; lang: Lang };
+const { speaker, lang } = Astro.props;
+---
+
+<a class="chip" href={speaker.url} rel="noopener noreferrer" target="_blank">
+  <span>{speaker.label}</span>
+  <Icon name="linkedin" />
+  <span class="sr-only">{t(lang, 'link.newTab')}</span>
+</a>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-strong);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chip {
+      transition:
+        transform var(--duration-fast) var(--ease-press),
+        border-color var(--duration-fast) var(--ease-press);
+    }
+    .chip:active {
+      transform: translateY(1px) scale(0.98);
+    }
+  }
+</style>

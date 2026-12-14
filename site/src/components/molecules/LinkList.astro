@@ -1,0 +1,41 @@
+---
+import type { ComponentProps } from 'astro/types';
+import type { Lang } from '../../i18n';
+import type { Link } from '../../lib/content/types';
+import Button from '../atoms/Button.astro';
+
+type Props = {
+  links: Link[];
+  lang: Lang;
+  variant?: ComponentProps<typeof Button>['variant'];
+  icon?: ComponentProps<typeof Button>['icon'];
+};
+const { links, lang, variant = 'secondary', icon = 'arrow-up-right' } = Astro.props;
+---
+
+<ul class="links">
+  {
+    links.map((link) => (
+      <li>
+        <Button href={link.url} variant={variant} icon={icon} external lang={lang} wrap>
+          {link.label}
+        </Button>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links li {
+    min-width: 0;
+    max-width: 100%;
+  }
+</style>

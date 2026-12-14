@@ -1,0 +1,70 @@
+---
+import { DEFAULT_LANG, LANGS, t, type Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { pageTitle } from '../lib/site/page-title';
+import { homePath } from '../lib/site/paths';
+
+/**
+ * One bilingual page: the server cannot know the visitor's language for an unknown path, so both
+ * languages are shown, French first (the default). Not indexed, no canonical, no hreflang.
+ */
+const sections: Lang[] = [DEFAULT_LANG, ...LANGS.filter((l) => l !== DEFAULT_LANG)];
+const pathByLang = { fr: homePath('fr'), en: homePath('en') };
+---
+
+<Base
+  lang={DEFAULT_LANG}
+  title={pageTitle(DEFAULT_LANG, `${t('fr', 'notFound.title')} / ${t('en', 'notFound.title')}`)}
+  description={t(DEFAULT_LANG, 'notFound.body')}
+  pathByLang={pathByLang}
+  noindex
+>
+  <div class="wrap">
+    {
+      sections.map((lang) => (
+        <section lang={lang} class="msg">
+          <h1>{t(lang, 'notFound.title')}</h1>
+          <p>{t(lang, 'notFound.body')}</p>
+          <p>
+            <a class="home" href={homePath(lang)}>
+              {t(lang, 'notFound.home')}
+            </a>
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    display: grid;
+    gap: var(--space-12);
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-12) var(--page-gutter);
+  }
+  .msg {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 38rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-height-tight);
+  }
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-weight: 600;
+  }
+</style>

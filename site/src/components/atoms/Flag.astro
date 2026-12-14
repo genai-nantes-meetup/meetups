@@ -1,0 +1,47 @@
+---
+import type { Lang } from '../../i18n';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+
+// Both flags share the viewBox so they render at the same size; the UK flag is drawn
+// in simplified form (no counter-changed diagonals), which stays recognizable at 30x20 px.
+const FLAG_WIDTH = 30;
+const FLAG_HEIGHT = 20;
+---
+
+<!-- Decorative: the link around it carries the accessible name. -->
+<svg
+  class="flag"
+  viewBox="0 0 60 40"
+  width={FLAG_WIDTH}
+  height={FLAG_HEIGHT}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    lang === 'fr' ? (
+      <>
+        <rect width="20" height="40" fill="#0055a4" />
+        <rect x="20" width="20" height="40" fill="#ffffff" />
+        <rect x="40" width="20" height="40" fill="#ef4135" />
+      </>
+    ) : (
+      <>
+        <rect width="60" height="40" fill="#012169" />
+        <path d="M0 0L60 40M60 0L0 40" stroke="#ffffff" stroke-width="8" />
+        <path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3" />
+        <path d="M30 0V40M0 20H60" stroke="#ffffff" stroke-width="14" />
+        <path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .flag {
+    display: block;
+    border: 1px solid var(--color-flag-border);
+    border-radius: var(--radius-flag);
+  }
+</style>
